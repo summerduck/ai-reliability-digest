@@ -1,5 +1,6 @@
 # Digest archive
 
+- [2026-11-23 — A quiet week in AI reliability](2026-11-23.html)
 - [2026-11-16 — A quiet week in AI reliability](2026-11-16.html)
 - [2026-11-09 — A quiet week in AI reliability](2026-11-09.html)
 - [2026-11-02 — The Harness Becomes the Headline: Agent Reliability, Regression Testing, and Real-Time Oversight Take Center Stage](2026-11-02.html)
