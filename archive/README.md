@@ -1,5 +1,6 @@
 # Digest archive
 
+- [2026-12-07 — A quiet week in AI reliability](2026-12-07.html)
 - [2026-11-30 — A quiet week in AI reliability](2026-11-30.html)
 - [2026-11-23 — A quiet week in AI reliability](2026-11-23.html)
 - [2026-11-16 — A quiet week in AI reliability](2026-11-16.html)
