@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Десять карточек</title>
+<meta name="claude:search" content="Конечная вертикальная лента из 10 карточек о том, как устроены вещи: кофе, звук, железо, AI, книги и идеи. Листаешь на весь экран, как короткие видео, слушаешь звуковые примеры, отмечаешь «ещё такое» или «мимо», в конце записываешь одну мысль. Яркие цветные поля, крупные рисунки. Прототип замены соцсети, mindful feed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:17px/1.5 Onest,system-ui,sans-serif;background:#f4c430;color:#1b1512;overflow:hidden}
+#bar{position:fixed;z-index:2;top:0;left:0;right:0;display:flex;gap:4px;padding:10px 16px;pointer-events:none}
+#bar i{flex:1;height:4px;border-radius:2px;background:#0004;box-shadow:0 0 0 1px #fff3}
+#bar i.on{background:#fff;box-shadow:0 0 0 1px #0005}
+main{height:100%;overflow-y:auto;scroll-snap-type:y proximity;overscroll-behavior:contain}
+section{min-height:100%;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--b);color:var(--i)}
+.pic{flex:1 1 40vh;min-height:220px;display:grid;place-items:center;padding:30px 0 0;background:var(--p)}
+.pic svg{width:100%;height:100%;max-height:48vh;display:block}
+.txt{padding:20px max(16px,5vw) 22px;max-width:720px;width:100%}
+.txt small{font-size:14px;font-weight:500}
+h1,h2{font-weight:800;font-size:clamp(27px,7.2vw,42px);line-height:1.08;margin:4px 0 10px;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0 0 14px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.src{font:500 16px/1.2 Onest,system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:23px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true],.play{background:var(--i);color:var(--b);border-color:var(--i)}
+.src{border:0;padding:12px 4px;text-underline-offset:4px;margin-left:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.demo{margin-bottom:14px}
+textarea{width:100%;font:16px/1.5 Onest,system-ui,sans-serif;padding:12px 14px;border:2px solid #1b1512;border-radius:14px;background:#fff;color:#1b1512;min-height:88px;resize:vertical}
+label{display:block;font-weight:500;margin:20px 0 8px}
+#end{justify-content:center}
+#end .txt{margin:auto;padding-top:44px}
+#note{font-size:14px;margin:14px 0 0}
+.cap circle{transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.flip .w{transform:translateY(58px)}.flip .k{transform:translateY(-58px)}
+.h{transition:opacity .2s}
+@media(min-width:900px){section:not(#end){flex-direction:row;align-items:stretch}.pic{flex:1 1 50%}.pic svg{max-height:70vh}.txt{flex:1 1 50%;align-self:center;padding:60px 5vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="bar" aria-hidden="true"></div>
+<main id="feed" tabindex="0" aria-label="Лента">
+<div id="cards"></div>
+<section id="end" style="--b:#f4c430;--i:#1b1512"><div class="txt">
+<h2>Всё, лента закончилась</h2><p>Дальше листать нечего.</p>
+<div id="sum"></div>
+<label for="thought">Одна мысль, которую хочется оставить себе</label>
+<textarea id="thought" placeholder="Можно пропустить"></textarea>
+<label id="ml">Как ты сейчас?</label>
+<div class="row" id="mood" role="group" aria-labelledby="ml"><button data-m="fresh">Бодро</button><button data-m="same">Как было</button><button data-m="tired">Устала</button></div>
+<p id="note" role="status"></p>
+</div></section>
+</main>
+<script>
+{
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const svg=(t,s)=>`<svg viewBox="0 0 400 300" role="img" aria-label="${t}">${s}</svg>`;
+const beans=[[120,60,-25],[178,42,15],[236,58,40],[282,40,-15],[150,98,60],[212,100,-40],[262,96,10]];
+const cards=[
+{id:'coffee-static',k:'Кофе, физика',c:['#c9502c','#fff6ea','#a93d1e'],t:'Кофемолка делает маленькую молнию',
+ x:'Зёрна при помоле трутся и ломаются, частицы заряжаются и слипаются в комки. Вода идёт мимо комков, и чашка выходит разной от раза к разу. Исследователи добавили к зёрнам немного воды перед помолом: заряд упал, комков стало меньше, а эспрессо повторялся точнее.',
+ u:'https://www.eurekalert.org/news-releases/1009566',s:'EurekAlert',
+ p:svg('Зёрна, искра и молотый кофе',beans.map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="27" ry="18" fill="#3a1a0e"/><path d="M-25-5Q0-17 24-6Q8-14-25-5" fill="#7a4026"/><path d="M-24 2Q-8-8 2 1T25-1" stroke="#c98a5e" stroke-width="3" fill="none"/></g>`).join('')+`<path d="M214 118l-46 70h32l-18 56 62-78h-34l24-48z" fill="#ffd93b"/><path d="M60 300Q200 190 340 300z" fill="#3a1a0e"/>`+R(34,i=>`<circle cx="${90+(i*67)%222}" cy="${262+(i*29)%36}" r="${3+i%4}" fill="${i%3?'#5a2c18':'#8a5030'}"/>`))},
+{id:'missing-bass',k:'Звук, психоакустика',c:['#1f3fd1','#ffffff','#1732ab'],t:'Ты слышишь бас, которого нет',
+ x:'Маленький динамик не может сыграть низкую ноту. Но если оставить только её обертоны, мозг сам достроит основу, и высота почти для всех останется прежней. Послушай оба варианта: во втором самой ноты 110 Гц нет.',
+ d:'<div class="row demo"><button class="play" data-a="full">Нота целиком</button><button class="play" data-a="miss">Без основы</button></div>',
+ u:'https://en.wikipedia.org/wiki/Missing_fundamental',s:'Wikipedia',
+ p:svg('Основной тон и пять обертонов',[190,150,120,96,76,60].map((h,i)=>`<g class="${i?'':'h'}" ${i?'':'id="fund"'}><rect x="${38+i*56}" y="${245-h}" width="42" height="${h}" rx="6" fill="${i?'#fff':'#ff7a59'}"/></g><text x="${59+i*56}" y="270" fill="#fff" font-size="14" text-anchor="middle">${110*(i+1)}</text>`).join('')+'<text x="200" y="292" fill="#fff" font-size="14" text-anchor="middle">частота, Гц</text>')},
+{id:'game-boy',k:'Hardware, ideas',l:'en',c:['#d9d4c5','#23212b','#a9a48f'],t:'The Game Boy won by using old parts',
+ x:'Gunpei Yokoi called it “lateral thinking with withered technology”: take something cheap and well understood, then find a strange new use for it. The Game Boy had a dull monochrome screen while rivals had colour. It also ran for up to about 30 hours on four batteries. The Game Gear managed three to five.',
+ u:'https://en.wikipedia.org/wiki/Gunpei_Yokoi',s:'Wikipedia',
+ p:svg('Портативная консоль','<rect x="118" y="14" width="176" height="290" rx="14" fill="#6f6b5e"/><rect x="110" y="8" width="176" height="290" rx="14" fill="#e9e6da"/><rect x="126" y="28" width="144" height="118" rx="10" fill="#5b5a68"/><rect x="150" y="42" width="98" height="90" fill="#9bab2a"/><path d="M160 122h12v-12h12v-14h12v26h40v6h-76z" fill="#3c4a14"/><circle cx="226" cy="62" r="9" fill="#3c4a14"/><circle cx="138" cy="80" r="4" fill="#e8344a"/><path d="M146 178h20v18h18v20h-18v18h-20v-18h-18v-20h18z" fill="#2b2a33"/><circle cx="222" cy="212" r="15" fill="#a3164f"/><circle cx="258" cy="194" r="15" fill="#a3164f"/><g stroke="#8c887a" stroke-width="7" stroke-linecap="round"><path d="M160 262l20-8M192 262l20-8"/><path d="M236 280l14-26M252 284l14-26"/></g>')},
+{id:'claude-rhyme',k:'AI, интерпретируемость',c:['#f2a7b8','#2a1020','#e88aa0'],t:'Модель выбирает рифму раньше, чем пишет строку',
+ x:'Языковая модель выдаёт текст по слову, поэтому исследователи Anthropic ждали, что рифму она подберёт в последний момент. Оказалось, Claude наметил rabbit ещё до начала строки. Когда это понятие внутри модели приглушили, он дописал строку с другой рифмой: habit. Метод видит лишь часть вычислений, так что это не вся картина.',
+ u:'https://www.anthropic.com/research/tracing-thoughts-language-model',s:'Anthropic',
+ p:svg('Стрелка от будущей рифмы к началу строки','<g font-family="Onest,sans-serif" font-size="21" font-weight="500" fill="#2a1020"><text x="28" y="112">He saw a carrot and had to grab it,</text><text x="28" y="222">His hunger was like a starving</text></g><rect x="232" y="240" width="140" height="46" rx="23" fill="#2a1020"/><text x="302" y="271" text-anchor="middle" font-family="Onest,sans-serif" font-weight="800" font-size="25" fill="#ffd2dc">rabbit</text><path d="M346 236C350 140 90 125 48 190" fill="none" stroke="#c2183f" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><path d="M40 176l6 22 18-13" fill="none" stroke="#c2183f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')},
+{id:'espresso-coarse',k:'Кофе, математика',c:['#f6ead7','#2b170e','#e5c9a0'],t:'Мельче не значит крепче',
+ x:'Чем тоньше помол, тем больше поверхность, и логично ждать большей экстракции. Модель и опыты показали предел: в слишком плотной таблетке вода течёт неравномерно, и часть кофе почти не работает. Авторы брали 15 г вместо 20, мололи крупнее и получали тот же процент экстракции. Вкус при этом другой, так что это не рецепт «лучше», а рецепт «стабильнее».',
+ u:'https://www.technologynetworks.com/analysis/news/secret-ingredient-to-better-espresso-maths-329762',s:'Technology Networks',
+ p:svg('Вода идёт через мелкий и крупный помол','<g font-family="Onest,sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#2b170e"><text x="110" y="40">мелкий, 20 г</text><text x="290" y="40">крупнее, 15 г</text></g><rect x="40" y="96" width="140" height="120" fill="#4a2413"/>'+R(170,i=>`<circle cx="${45+(i*37)%131}" cy="${101+(i*53)%111}" r="3" fill="${i%2?'#6b3a20':'#33170b'}"/>`)+'<rect x="220" y="126" width="140" height="90" fill="#4a2413"/>'+R(40,i=>`<circle cx="${229+(i%8)*17.5}" cy="${135+(i/8|0)*18}" r="7.5" fill="${i%2?'#80492a':'#6b3a20'}"/>`)+'<g stroke="#2f8fd0" fill="none" stroke-linecap="round"><path d="M60 60v30M110 60v30M160 60v30" stroke-width="6"/><path d="M150 96Q168 150 154 216v44" stroke-width="13"/>'+R(6,i=>`<path d="M${238+i*21} 66v${50}M${238+i*21} 126v90v40" stroke-width="4"/>`)+'</g><path d="M36 92v128h148V92M216 92v128h148V92" stroke="#2b170e" stroke-width="7" fill="none"/>')},
+{id:'bad-guy',k:'Music production',l:'en',c:['#121212','#f3f3ee','#1e8a4c'],t:'That hi-hat in “bad guy” is a pedestrian crossing',
+ x:'Billie Eilish recorded an Australian crossing signal on her phone while out walking, Sydney by most accounts. FINNEAS compressed the memo, sped it up slightly and put it in the chorus, where most people hear a hi-hat. The takeaway for a producer: a sound’s job in the mix matters more than where it came from.',
+ u:'https://faroutmagazine.co.uk/whats-that-sound-the-australian-street-noise-in-billie-eilishs-bad-guy/',s:'Far Out',
+ p:svg('Светофор и звуковая дорожка','<rect x="46" y="20" width="104" height="206" rx="16" fill="#121212"/><circle cx="98" cy="72" r="36" fill="#4a1512"/><circle cx="98" cy="170" r="36" fill="#5dff9b"/><g stroke="#0d3a20" stroke-width="8" stroke-linecap="round" fill="none"><path d="M98 158v18l-10 18M98 176l12 16M84 172l14-10 14 8"/></g><circle cx="98" cy="149" r="6" fill="#0d3a20"/><rect x="90" y="226" width="16" height="80" fill="#121212"/>'+R(17,i=>{const h=i%4==0?130:i%4==1?64:26;return`<rect x="${178+i*12.5}" y="${150-h/2}" width="7" height="${h}" rx="3.5" fill="${i%4==0?'#fff':'#bff5d3'}"/>`}))},
+{id:'extended-mind',k:'Гипотеза, философия',c:['#6a3fa0','#fff7e8','#57318a'],t:'Твоя записная книжка может быть частью разума',
+ x:'Инга помнит, что музей на 53-й улице. У Отто болезнь Альцгеймера, и адрес он смотрит в блокноте. Кларк и Чалмерс в 1998 году спросили: если блокнот делает для Отто то же, что память для Инги, почему одно считается разумом, а другое нет? Возражение: пользоваться вещью постоянно ещё не значит, что она стала частью тебя.',
+ u:'https://1000wordphilosophy.com/2014/05/19/the-extended-mind/',s:'1000-Word Philosophy',
+ p:svg('Голова, соединённая с блокнотом','<path d="M60 300v-52C22 210 18 110 78 66S216 40 222 128l20 44-20 8v34q0 22-24 22h-24v64z" fill="#ffcf5a"/><path d="M78 160c-14-46 30-86 74-70 40 14 40 60 12 74s-22-26-46-18-20 34-40 14z" fill="#e8582f"/><g transform="rotate(8 316 170)"><rect x="262" y="94" width="110" height="150" rx="8" fill="#2a1546"/><rect x="256" y="88" width="110" height="150" rx="8" fill="#fff7e8"/><path d="M276 122h70M276 146h70M276 170h46" stroke="#6a3fa0" stroke-width="5" stroke-linecap="round"/><text x="276" y="212" font-size="22" font-weight="800" fill="#e8582f" font-family="Onest,sans-serif">53rd St</text></g><path d="M168 126C220 60 250 70 268 128" fill="none" stroke="#e8582f" stroke-width="8" stroke-linecap="round"/>')},
+{id:'e-ink',k:'Hardware, physics',l:'en',c:['#e4e4df','#161616','#c9c9c2'],t:'An e-reader page is real pigment, moved by a field',
+ x:'Inside the screen are millions of capsules about as wide as a hair, holding black and white particles with opposite charges. A voltage pulls one colour to the top. Then the power can go: the particles stay put. That is why a page costs energy to turn but almost none to read.',
+ d:'<div class="row demo"><button class="play" data-e>Flip the voltage</button></div>',
+ u:'https://www.eink.com/what-is-e-paper.html',s:'E Ink',
+ p:svg('Капсулы с чёрными и белыми частицами','<g id="caps" class="cap">'+R(3,c=>`<circle cx="${76+c*124}" cy="150" r="57" fill="#9fc4cf" stroke="#161616" stroke-width="4"/>`+R(10,i=>`<circle class="w" cx="${46+c*124+(i%5)*15}" cy="${114+(i/5|0)*14}" r="6.5" fill="#fff"/><circle class="k" cx="${46+c*124+(i%5)*15}" cy="${172+(i/5|0)*14}" r="6.5" fill="#161616"/>`))+'</g><rect x="10" y="70" width="380" height="12" fill="#161616"/><rect x="10" y="218" width="380" height="12" fill="#161616"/><text x="200" y="58" text-anchor="middle" font-size="16" font-family="Onest,sans-serif" fill="#161616">you look from here</text>')},
+{id:'tempered-third',k:'Теория музыки',c:['#0f6b6b','#fdf6e3','#0b5656'],t:'Пианино фальшивит, и это сделано нарочно',
+ x:'Сложи 12 чистых квинт, и ты промахнёшься мимо 7 октав примерно на четверть полутона. Замкнуть круг идеально нельзя, поэтому ошибку размазали по всем квинтам. Квинты почти не пострадали, а большие терции стали заметно шире чистых. Послушай: чистая стоит ровно, темперированная дрожит.',
+ d:'<div class="row demo"><button class="play" data-a="pure">Чистая терция</button><button class="play" data-a="temp">Как на пианино</button></div>',
+ u:'https://en.wikipedia.org/wiki/Pythagorean_comma',s:'Wikipedia',
+ p:svg('Клавиатура с выделенной терцией',R(8,i=>`<rect x="${8+i*48}" y="50" width="46" height="260" rx="5" fill="${i==0||i==2?'#ffb03a':'#fdf6e3'}"/>`)+[0,1,3,4,5].map(i=>`<rect x="${41+i*48}" y="50" width="29" height="150" rx="4" fill="#0a2626"/>`).join('')+'<g font-family="Onest,sans-serif" font-size="20" font-weight="800" fill="#0a2626" text-anchor="middle"><text x="31" y="280">C</text><text x="127" y="280">E</text></g>')},
+{id:'locke-index',k:'Books, notes',l:'en',c:['#b5231f','#fff3df','#951a17'],t:'John Locke’s search engine fit on two pages',
+ x:'Commonplace books collected quotes and ideas, and finding anything again was the hard part. Locke’s fix, published in 1685, was an index by first letter plus the vowel that follows. “Epistle” goes under E-i. Look up the pair, get the page numbers. No alphabetising, and the book can grow in any order.',
+ u:'https://publicdomainreview.org/collection/john-lockes-method-for-common-place-books-1685',s:'Public Domain Review',
+ p:svg('Раскрытая книга с указателем','<path d="M200 60Q110 24 20 52v214q90-26 180 10z" fill="#fff3df"/><path d="M200 60q90-36 180-8v214q-90-26-180 10z" fill="#f3dfbd"/><g font-family="Georgia,serif" fill="#3a1210">'+['A','B','C','D'].map((L,r)=>`<text x="38" y="${104+r*42}" font-size="30">${L}</text>`+[...'aeiou'].map((v,i)=>`<text x="${76+i*23}" y="${102+r*42}" font-size="16">${v}</text>`).join('')).join('')+['E','F','G','H'].map((L,r)=>`<text x="222" y="${104+r*42}" font-size="30">${L}</text>`+[...'aeiou'].map((v,i)=>`<text x="${262+i*23}" y="${102+r*42}" font-size="16">${v}</text>`).join('')).join('')+'</g><circle cx="311" cy="97" r="14" fill="none" stroke="#b5231f" stroke-width="4"/><path d="M200 60v216" stroke="#c9a67a" stroke-width="4"/>')}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#cards').style.display='contents';
+$('#cards').innerHTML=cards.map((c,n)=>`<section id="${c.id}" lang="${c.l||'ru'}" style="--b:${c.c[0]};--i:${c.c[1]};--p:${c.c[2]}"><div class="pic">${c.p}</div><div class="txt"><small>${c.k}</small><h2>${c.t}</h2><p>${c.x}</p>${c.d||''}<div class="row" lang="ru"><button data-v="more" aria-pressed="false">Ещё такое</button><button data-v="skip" aria-pressed="false">Мимо</button><a class="src" href="${c.u}" target="_blank" rel="noopener">${c.s}</a></div></div></section>`).join('');
+$('#bar').innerHTML=R(10,()=>'<i></i>');
+
+// storage: this browser first, the artifact database when available
+const K='ten-cards-1';
+let st={votes:{},thought:'',mood:null};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch{}
+const local=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const sid='s'+Date.now(),dwell={};
+let db=null,q=Promise.resolve();
+const put=(path,data)=>{local();q=q.then(async()=>{if(db)await db.doc(path).set({...data,at:new Date().toISOString()})}).catch(()=>{$('#note').textContent='Сохранилось только в этом браузере.'})};
+const session=()=>put('sessions/'+sid,{deck:1,mood:st.mood,thought:st.thought,dwell:{...dwell}});
+
+const paint=()=>{
+  for(const c of cards)for(const b of $$('#'+c.id+' [data-v]'))b.setAttribute('aria-pressed',st.votes[c.id]===b.dataset.v);
+  for(const b of $$('[data-m]'))b.setAttribute('aria-pressed',st.mood===b.dataset.m);
+  const up=cards.filter(c=>st.votes[c.id]==='more');
+  $('#sum').innerHTML=up.length?`<p>Тебя зацепило: ${up.map(c=>c.k.toLowerCase().replace(/^ai/,'AI')).join('; ')}.</p>`:'';
+};
+$('#thought').value=st.thought;paint();
+
+// sound
+let ctx,live;
+const play=(freqs,ms=2600)=>{
+  ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+  live?.gain.cancelScheduledValues(ctx.currentTime);live?.gain.setTargetAtTime(0,ctx.currentTime,.02);
+  const g=ctx.createGain(),t=ctx.currentTime;live=g;g.connect(ctx.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.04);g.gain.setValueAtTime(.22,t+ms/1e3-.3);g.gain.linearRampToValueAtTime(0,t+ms/1e3);
+  for(const [f,a] of freqs){const o=ctx.createOscillator(),v=ctx.createGain();o.frequency.value=f;v.gain.value=a;o.connect(v).connect(g);o.start(t);o.stop(t+ms/1e3)}
+};
+const tone=(f,from,to)=>Array.from({length:to-from+1},(_,i)=>[f*(from+i),.6/(from+i)**.5]);
+const sounds={full:()=>tone(110,1,6),miss:()=>tone(110,2,6),
+  pure:()=>[...tone(261.63,1,6),...tone(261.63*1.25,1,6)].map(([f,a])=>[f,a*.6]),
+  temp:()=>[...tone(261.63,1,6),...tone(261.63*2**(1/3),1,6)].map(([f,a])=>[f,a*.6])};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.a){play(sounds[d.a](),d.a==='pure'||d.a==='temp'?4000:2600);if(d.a==='full'||d.a==='miss')$('#fund').style.opacity=d.a==='miss'?.12:1}
+  if('e' in d)$('#caps').classList.toggle('flip');
+  if(d.v){const id=b.closest('section').id;st.votes[id]=st.votes[id]===d.v?null:d.v;put('reactions/'+id,{vote:st.votes[id],deck:1});paint()}
+  if(d.m){st.mood=d.m;session();paint();$('#note').textContent='Записала. Можно закрывать.'}
+});
+$('#thought').addEventListener('input',e=>{st.thought=e.target.value;local()});
+$('#thought').addEventListener('change',session);
+
+// progress and time per card
+let cur=0,since=Date.now();
+const tick=()=>{const c=cards[cur];if(c&&!document.hidden)dwell[c.id]=(dwell[c.id]||0)+Math.round((Date.now()-since)/1e3);since=Date.now()};
+const secs=$$('main section');
+const see=n=>{if(n!==cur){tick();cur=n;if(n===10)session()}$$('#bar i').forEach((x,i)=>x.classList.toggle('on',i<=n))};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)see(secs.indexOf(e.target))},{root:$('#feed'),rootMargin:'-50% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){const c=cards[cur];if(c)dwell[c.id]=(dwell[c.id]||0)+Math.round((Date.now()-since)/1e3)}since=Date.now()});
+see(0);
+
+(async()=>{try{
+  const d=await window.claude?.use?.('db');if(!d)return;
+  const s=await d.collection('reactions').get();
+  const seen=new Set();
+  for(const x of s.docs){const v=x.data().vote;seen.add(x.id);if(!(x.id in st.votes)&&(v==='more'||v==='skip'))st.votes[x.id]=v}
+  db=d;
+  for(const [id,v] of Object.entries(st.votes))if(!seen.has(id)&&v)put('reactions/'+id,{vote:v,deck:1});
+  local();paint();
+}catch{}})();
+}
+</script></body></html>

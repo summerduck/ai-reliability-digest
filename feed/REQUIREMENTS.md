@@ -29,3 +29,11 @@ Thresholds are starting guesses, not benchmarks. Stop if it isn't opened on 4 da
 
 The prototype holds one hand-made deck, so it tests format and topics, not return visits.
 Those need a fresh deck every day.
+
+## Deck 2 changes
+
+- Seven longer stories instead of ten cards; about two thirds on testing and AI, drawn from `feeds.yaml`.
+- The opening is always visible and the full retelling opens in place. Opening a story is the interest signal.
+- Retell from the full article, never from search snippets. State the source's weak points. Label anything added.
+- Writing: plain descriptive headlines, connected prose, no hooks, slogans or tidy closing lines.
+- `deck-1.html` keeps the first version.
