@@ -77,3 +77,15 @@ Rules:
 - If an article is about a physical object, draw a cutaway.
 
 Figure credits: `img/brew-fig4a.jpg` and `img/brew-fig4c.jpg` from Batali et al. 2020 (CC BY 4.0, cropped), `img/groove-fig1a.jpg` from Witek et al. 2014 (CC BY, cropped).
+
+### Format: covers and pages
+
+Feedback: one long feed makes skipping an article slow; turning pages like in a book appeals, so does choosing by cover. Issues should hold about ten articles, as first agreed.
+
+- The issue opens on covers, one at a time or all at once. A cover opens one article.
+- An article reads as book pages (swipe, tap near an edge, arrows, keys) or as one scroll. All four combinations use the same articles, so they can be compared. The choice is remembered.
+- Turning past the last page moves to the next cover. After the tenth cover the issue ends.
+- An unfinished article reopens where it was left.
+- Mix: four long reads (3 to 4 min) and six short ones (1 to 2 min).
+
+More figure credits: `img/dog-fig1a.jpg`, `img/dog-fig1b.jpg` from Hart et al. 2013 (CC BY 2.0, cropped).
