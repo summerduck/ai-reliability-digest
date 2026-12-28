@@ -1,93 +1,117 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><title>Десять карточек</title>
-<meta name="claude:search" content="Конечная лента для чтения: семь подробных пересказов статей о тестировании, AI-агентах, кофе и музыкальном строе, на русском и английском. Начало каждой истории видно сразу, полный текст раскрывается по нажатию; есть графики, звуковые примеры, оценка и поле для одной мысли. Белая страница, книжный шрифт, похоже на литературный журнал. Прототип замены соцсети.">
+<meta name="claude:search" content="Конечная лента для чтения: семь подробных пересказов статей о тестировании, AI-агентах, кофе и музыкальном строе, на русском и английском. Каждая история начинается с большого интерактивного графика или схемы на своём цветном поле; текст раскрывается по нажатию. Есть звуковые примеры, рисунки из научной статьи, оценка и заметка в конце. Визуальный журнал, прототип замены соцсети.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#161616,#e6e4df);--dim:light-dark(#5c5c5c,#a3a19b);--line:light-dark(#161616,#e6e4df);--hair:light-dark(#d2d2d2,#3a3a3a);--mark:light-dark(#1d3fbb,#9db4ff);--bar2:light-dark(#c9cede,#444a5e)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#141414,#ececea);--dim:light-dark(#595959,#a9a9a5);--hair:light-dark(#dcdcdc,#383838);--soft:light-dark(#f2f2f0,#222)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.62 Literata,Georgia,serif;overflow-x:clip}
-main{max-width:680px;margin:0 auto;padding:0 20px 80px}
-header{padding:34px 0 22px}
-h1{font-size:19px;font-weight:600;margin:0}
-header p{margin:4px 0 0;color:var(--dim);font-size:16px;line-height:1.5}
-article{border-top:2px solid var(--line);padding:18px 0 44px}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:15px;color:var(--dim);margin:0 0 20px}
-h2{font-size:clamp(28px,6.6vw,38px);font-weight:400;line-height:1.16;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:720px;margin:0 auto;padding-inline:20px}
+header{padding:26px 0 20px}
+h1{font:700 22px/1.2 Geologica,system-ui,sans-serif;margin:0}
+header p{margin:4px 0 0;color:var(--dim);font-size:16px}
+.hero{background:var(--f);color:var(--t);padding:26px 0 24px}
+.hero small{font-size:15px;font-weight:500}
+h2{font:700 clamp(28px,7vw,44px)/1.08 Geologica,system-ui,sans-serif;letter-spacing:-.025em;margin:6px 0 22px;text-wrap:balance}
+#end h2{margin-top:36px}
+.cap{font-size:14.5px;line-height:1.45;margin:14px 0 0}
+.body{padding-block:24px 52px}
 p{margin:0 0 1em}
-em{font-style:italic}
-a{color:var(--mark);text-underline-offset:3px}
-button{font:600 16px/1.3 Literata,Georgia,serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:3px;padding:11px 16px;min-height:46px;cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.open{border:0;padding:10px 0;color:var(--mark);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.foot{margin-top:26px}
-.foot p{width:100%;margin:0 0 4px;font-size:16px;color:var(--dim)}
-figure{margin:26px 0;padding:16px 0;border-block:1px solid var(--hair)}
-figcaption{font-size:15px;line-height:1.45;color:var(--dim);margin-bottom:12px}
-.b{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px;line-height:1.3;margin:9px 0}
-.b i{display:block;height:9px;background:var(--bar2)}.b i+i{background:var(--mark);margin-top:3px}.b i.one{background:var(--mark)}
-.b b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
-pre{overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace;margin:22px 0;padding:14px 0;border-block:1px solid var(--hair)}
-textarea{width:100%;min-height:92px;font:17px/1.5 Literata,Georgia,serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:3px;padding:12px;resize:vertical}
-label,.lab{display:block;margin:22px 0 8px}
-#note{color:var(--dim);font-size:16px;min-height:1.6em;margin-top:14px}
-</style></head><body><main>
-<header><h1>Второй выпуск</h1><p>Семь историй: пять про работу, одна про кофе, одна про музыку. Начало видно сразу, целиком открываются те, что нажмёшь.</p></header>
+a{color:inherit;text-underline-offset:3px}
+button{font:600 15.5px/1.25 "Golos Text",system-ui,sans-serif;color:inherit;background:none;border:1.5px solid currentColor;border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero button[aria-pressed=true]{background:var(--t);color:var(--f);border-color:var(--t)}
+.open{display:block;width:100%;background:var(--ink);color:var(--bg);border-color:var(--ink);margin-top:20px;padding:14px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{margin-bottom:16px}
+.foot{margin-top:28px}.foot p{width:100%;margin:0;color:var(--dim)}
+.src{font-size:15px;line-height:1.5;color:var(--dim);margin-top:22px}
+figure{margin:28px 0;padding:18px;background:var(--soft);border-radius:14px}
+figcaption{font-weight:600;font-size:16px;line-height:1.35;margin-bottom:14px}
+figcaption span,.n{display:block;font-weight:400;font-size:14.5px;line-height:1.45;color:var(--dim);margin-top:4px}
+.n{margin:12px 0 0}
+figure .scroll{overflow-x:auto;background:#fff;border-radius:8px}
+figure img{display:block;width:100%;min-width:620px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:"Golos Text",system-ui,sans-serif;font-size:13.5px;fill:currentColor}
+[data-tip]{cursor:default}
+.b{display:grid;grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;line-height:1.3;margin:10px 0}
+.b i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c)}
+.b i.g{background:var(--dim);opacity:.45}.b i+i{margin-top:2px}
+.b b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;line-height:1.4;margin-top:12px}
+.lg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:var(--k,transparent);box-shadow:inset 0 0 0 1.5px var(--o,transparent)}
+.grid{display:grid;grid-template-columns:repeat(39,1fr);gap:2px}
+.grid i{aspect-ratio:1;border-radius:2px;transition:background .3s}
+.seg{display:flex;gap:2px;height:28px}
+.seg i{border-radius:4px;font-style:normal;font-size:14px;line-height:28px;padding-left:8px;white-space:nowrap}
+.waf{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}.waf i{aspect-ratio:1;border-radius:3px}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:15px;line-height:1.3}
+.sim b{font-weight:600}.sim div{padding:9px 11px;border-radius:8px;min-height:40px;background:#fff2}
+.sim div.do{background:#fff;color:#8e1410;font-weight:600}.sim div.x{background:#1a0504;color:#fff;font-weight:600}.sim div.e{background:none}
+.hero svg[viewBox="0 0 360 372"],#h-wolf{max-width:440px;margin-inline:auto}
+.res{font:700 25px/1.15 Geologica,system-ui,sans-serif;margin:16px 0 0}
+pre{overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace;margin:22px 0;padding:16px;background:var(--soft);border-radius:14px}
+details{font-size:14.5px;margin-top:14px}summary{cursor:pointer;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:4px 8px 4px 0;font-weight:400;border-bottom:1px solid #8886}
+textarea{width:100%;min-height:92px;font:17px/1.5 "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid var(--dim);border-radius:10px;padding:12px;resize:vertical}
+label,.lab{display:block;font-weight:600;margin:22px 0 8px}
+#note{color:var(--dim);min-height:1.6em;margin-top:14px}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#141414;color:#fff;font-size:14.5px;line-height:1.35;padding:8px 11px;border-radius:8px;max-width:240px;box-shadow:0 0 0 1px #fff4;white-space:pre-line}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="in"><h1>Второй выпуск</h1><p>Семь историй. Графики можно нажимать.</p></header><main>
 
-<article id="twenty-runs" lang="ru"><h2>Двадцать одинаковых попыток</h2>
-<div class="lead"><p>Покупательница пишет в поддержку: прибор за 745 долларов пятнадцать дней лежит на сортировке в Нэшвилле. Агент делает девять вызовов инструментов. Находит заказ, проверяет трекинг, дважды читает правила возврата, верно заключает, что компенсация по её тарифу не положена, заводит тикет. Потом закрывает его как решённый и спрашивает, чем ещё помочь.</p>
+<article id="twenty-runs" lang="ru" style="--f:#2430d8;--t:#fff;--c:light-dark(#2430d8,#8f97ff)"><div class="hero"><div class="in"><small>Агенты, надёжность</small><h2>Двадцать одинаковых попыток</h2><div class="row sw"><button data-g="k" aria-pressed="true">Kimi-K3</button><button data-g="o" aria-pressed="false">Claude Opus 5</button></div><div class="grid" id="g-box" role="img" aria-label="507 задач по числу успешных прогонов, цифры ниже"></div><div class="lg" id="l-box"></div><p class="cap">Каждый квадрат это одна из 507 задач, и каждую модель решала 20 раз. Переключи: Kimi хоть раз справляется с большим числом задач, зато у Opus намного больше решённых все 20 раз.</p></div></div>
+<div class="in body"><div class="lead"><p>Покупательница пишет в поддержку: прибор за 745 долларов пятнадцать дней лежит на сортировке в Нэшвилле. Агент делает девять вызовов инструментов. Находит заказ, проверяет трекинг, дважды читает правила возврата, верно заключает, что компенсация по её тарифу не положена, заводит тикет. Потом закрывает его как решённый и спрашивает, чем ещё помочь.</p>
 <p>Посылка по-прежнему в Нэшвилле. Тикет должен был остаться в статусе <em>hold</em>, а стоит <em>solved</em>. По журналу вызовов этого не видно, видно только по базе.</p></div>
 <div class="more" hidden><p>С этого случая начинается статья Microsoft о бенчмарке ThinkingBox. В нём 507 рабочих сценариев: розница, автострахование, путешествия, банк, консалтинг. Агент получает изолированную копию бэкенда, разговаривает с симулированным клиентом, а оценивают его по состоянию базы в конце. Маршрут может быть любым, лишь бы нужные записи изменились, а лишние нет.</p>
 <p>Отдельный замер охватил 121 680 прогонов на двенадцати моделях. Провалились 79 853. Две трети провалов (67,24%) внешне выглядели нормально: агент завершил работу, вызвал инструмент, меняющий данные, и не получил ошибки на последнем шаге. Если внутри таких прогонов смотреть на базу, в 78% случаев там неверное значение поля, в 43% есть изменение, о котором никто не просил.</p>
 <p>Вторая половина работы про повторяемость. Каждую задачу запускали двадцать раз с чистого состояния и считали, сколько задач модель решила все двадцать. Обычный рейтинг при этом рассыпается. Kimi-K3 хотя бы однажды справилась с 476 задачами из 507, это лучший охват среди всех. Стабильно она решает 68.</p>
-<figure><figcaption>Доля успешных попыток (серым) и доля задач, решённых все 20 раз из 20 (синим), %</figcaption>
-<div class="b"><span>Claude Opus 5.5</span><span><i style="width:67.2%"></i><i style="width:47.5%"></i></span><b>67 / 48</b></div>
-<div class="b"><span>GPT-6 Astra</span><span><i style="width:58.3%"></i><i style="width:45.6%"></i></span><b>58 / 46</b></div>
-<div class="b"><span>GPT-5.4</span><span><i style="width:65.4%"></i><i style="width:25.2%"></i></span><b>65 / 25</b></div>
-<div class="b"><span>Kimi-K3</span><span><i style="width:57.4%"></i><i style="width:13.4%"></i></span><b>57 / 13</b></div></figure>
+<figure><figcaption>Одна попытка и двадцать подряд<span>Девять моделей с лучшей ценой стабильно решённой задачи. Чем длиннее линия, тем меньше стоит верить среднему.</span></figcaption><div id="c-dumb" data-label="Доля успеха с одной попытки и доля задач, решённых 20 раз из 20"></div><div class="lg"><span style="--o:var(--dim)">успех с одной попытки</span><span style="--k:var(--c)">решено 20 из 20</span></div></figure>
 <p>Есть и сравнение двух соседних версий. Opus 5.5 обходит Opus 5 по средней доле успеха, 67,16% против 66,50%, но число задач, решённых двадцать раз подряд, у них одинаковое: 241. По средней цифре вышел прогресс, по надёжности его нет.</p>
 <p>Причины провалов авторы разметили автоматически, и около 80% попали в категорию «работа с инструментами». Агент доходит до нужного места, получает ошибку, пустой ответ или невыполненное предусловие и дальше не выкарабкивается. Их практический вывод скромный: проверять итоговое состояние до фиксации, отделять ошибки, которые стоит повторить, от остальных и давать агенту меньше инструментов. Помогает ли это, они не измеряли и прямо об этом пишут.</p>
+<figure><figcaption>Из чего складываются провалы<span>Доля провалов, среднее по моделям</span></figcaption><div class="b"><span>Инструменты</span><span><i class="" style="width:100%"></i></span><b>79,9%</b></div><div class="b"><span>Неверные записи</span><span><i class="" style="width:12.9%"></i></span><b>10,3%</b></div><div class="b"><span>Вопрос не закрыт</span><span><i class="" style="width:8.8%"></i></span><b>7,0%</b></div><div class="b"><span>Ничего не изменил</span><span><i class="" style="width:3.6%"></i></span><b>2,9%</b></div></figure>
 <p>К цифрам есть две оговорки. Все сценарии синтетические, хотя и списаны с реальных процессов. И 477 задач из 507 проверяются только по базе, поэтому агент, который всё сделал верно, но сообщил клиенту неправду, получит зачёт. На это указал один из комментаторов под статьёй, сославшись на приложение к работе.</p>
 <p>Для собственных эвалов отсюда следует конкретный вопрос: что означает ваш <em>pass@k</em>? «Хотя бы раз из k» и «все k раз» дают почти противоположные рейтинги, а пишутся часто одинаково.</p></div>
-<div class="src">Tuhin Kundu и соавторы, Microsoft, 3 октября 2026. <a href="https://huggingface.co/blog/microsoft/thinkingbox" target="_blank" rel="noopener">Оригинал в блоге Hugging Face</a></div></article>
+<div class="src">Tuhin Kundu и соавторы, Microsoft, 3 октября 2026. <a href="https://huggingface.co/blog/microsoft/thinkingbox" target="_blank" rel="noopener">Оригинал в блоге Hugging Face</a></div></div></article>
 
-<article id="coffee-water" lang="ru"><h2>Зачем капать воду в кофемолку</h2>
-<div class="lead"><p>Бариста давно знают приём: перед помолом добавить к зёрнам каплю воды, тогда кофе меньше липнет к стенкам и не разлетается. Называется он Ross droplet technique. Почему он работает и меняет ли что-нибудь в чашке, долго оставалось делом вкуса.</p>
+<article id="coffee-water" lang="ru" style="--f:#3a1c11;--t:#fff;--c:light-dark(#1f7fb8,#7fd4ff)"><div class="hero"><div class="in"><small>Кофе, физика</small><h2>Зачем капать воду в кофемолку</h2><div id="h-coffee" data-label="Средний размер частиц в зависимости от количества воды"></div><p class="cap">Средний размер частиц помола, мкм, при разном количестве воды на грамм зёрен. До 50 мкл/г помол мельчает, потом частицы снова слипаются. Значения сняты на глаз с рисунка 4B в статье.</p></div></div>
+<div class="in body"><div class="lead"><p>Бариста давно знают приём: перед помолом добавить к зёрнам каплю воды, тогда кофе меньше липнет к стенкам и не разлетается. Называется он Ross droplet technique. Почему он работает и меняет ли что-нибудь в чашке, долго оставалось делом вкуса.</p>
 <p>Группа из Портленда и Орегонского университета измерила это на Mahlkönig EK43, с цилиндром Фарадея под жёлобом. Заряд молотого кофе, пишут они, бывает сравним с зарядом вулканического пепла и льда в грозовых облаках. На одной из фотографий между стаканом с помолом и пальцем первого автора проскакивает искра, по их оценке около 7,5 киловольта.</p></div>
 <div class="more" hidden><p>Заряд берётся из двух источников: трение зёрен о жернова и друг о друга и сам разлом. Знак зависит главным образом от остаточной влаги. Там, где её меньше примерно 2%, частицы заряжаются отрицательно, и это обычно тёмная обжарка. Более влажные светлые зёрна уходят в плюс. Около границы заряд близок к нулю.</p>
+<figure><figcaption>Как измеряли заряд и как он возникает<span>На телефоне рисунок листается вбок.</span></figcaption><div class="scroll" tabindex="0"><img src="img/coffee-fig1.jpg" alt="Схема кофемолки и цилиндра Фарадея, распределение частиц, кривые заряда, фото искры" loading="lazy"></div><p class="n">Справа внизу та самая искра между стаканом и пальцем. Рисунок 1 из статьи Méndez Harper, Bumbaugh, Hendon (iScience, 2024), CC BY-NC-ND 4.0, без изменений.</p></figure>
 <p>Авторы сравнили несколько способов от него избавиться. Можно подождать: у светлой обжарки заряд спадает с характерным временем около 15 секунд, у тёмной около 65. Но комки к этому моменту уже слиплись, а ароматика улетает за сопоставимое время. Можно поставить у выхода ионизатор на 12 киловольт. Заряд он снимает хорошо, хотя настраивать его надо под конкретный кофе: если поднести слишком близко, знак просто перевернётся.</p>
+<figure><figcaption>Заряд уходит сам, но с водой его меньше сразу<span>На телефоне рисунок листается вбок.</span></figcaption><div class="scroll" tabindex="0"><img src="img/coffee-fig2.jpg" alt="Спад заряда со временем и заряд при разном количестве воды" loading="lazy"></div><p class="n">Слева внизу спад после помола, справа шесть кофе при разном количестве воды: ноль на оси означает отсутствие заряда. Рисунок 2 из статьи Méndez Harper, Bumbaugh, Hendon (iScience, 2024), CC BY-NC-ND 4.0, без изменений.</p></figure>
 <p>Вода действует раньше, ещё внутри кофемолки, и разница видна по тому, сколько кофе там остаётся.</p>
-<figure><figcaption>Сколько помола застряло в кофемолке, % (приблизительно)</figcaption>
-<div class="b"><span>Без обработки</span><span><i class="one" style="width:96%"></i></span><b>12</b></div>
-<div class="b"><span>Ионизатор</span><span><i class="one" style="width:96%"></i></span><b>12</b></div>
-<div class="b"><span>Вода, 10 мкл/г</span><span><i class="one" style="width:20%"></i></span><b>2,5</b></div></figure>
+<figure><figcaption>Сколько помола застряло в кофемолке<span>Приблизительные значения из текста статьи</span></figcaption><div class="b"><span>Без обработки</span><span><i class="g" style="width:96%"></i></span><b>12%</b></div><div class="b"><span>Ионизатор</span><span><i class="g" style="width:96%"></i></span><b>12%</b></div><div class="b"><span>Вода, 10 мкл/г</span><span><i class="" style="width:20%"></i></span><b>2,5%</b></div><p class="n">На рисунке 4D ниже столбцы чуть выше: около 13% и 3%. Почему текст и график расходятся, авторы не объясняют. Соотношение то же.</p></figure>
 <p>Застревает в основном мелкая фракция. При одинаковом заряде отношение притяжения к весу обратно пропорционально пятой степени радиуса, так что пыль держится крепче всего. Вода возвращает её в общий помол, средний размер частиц падает, таблетка становится плотнее, и эспрессо течёт дольше. При прочих равных концентрация выросла на 16%. С ионизатором статистически значимой разницы не получилось.</p>
+<figure><figcaption>Размер частиц и остаток в кофемолке<span>На телефоне рисунок листается вбок.</span></figcaption><div class="scroll" tabindex="0"><img src="img/coffee-fig4.jpg" alt="Распределения размеров частиц, влияние воды и ионов, остаток в кофемолке" loading="lazy"></div><p class="n">Рисунок 4 из статьи Méndez Harper, Bumbaugh, Hendon (iScience, 2024), CC BY-NC-ND 4.0, без изменений.</p></figure>
 <p>Польза воды кончается примерно на 50 микролитрах на грамм. Дальше частицы снова слипаются, теперь уже капиллярными силами. На порцию в 18 граммов это 0,9 мл как верхний предел, а заметный эффект даёт уже 0,2 мл.</p>
+<figure><figcaption>Что происходит в чашке<span>На телефоне рисунок листается вбок.</span></figcaption><div class="scroll" tabindex="0"><img src="img/coffee-fig5.jpg" alt="Масса напитка и скорость потока с водой, с ионизатором и без обработки" loading="lazy"></div><p class="n">Сверху вода, снизу ионизатор. С водой пролив медленнее, а концентрация выше: 9,05% против 7,76%. Рисунок 5 из статьи Méndez Harper, Bumbaugh, Hendon (iScience, 2024), CC BY-NC-ND 4.0, без изменений.</p></figure>
 <p>Всё сказанное про чашку относится к тёмной обжарке. На светлой версии того же кофе ни вода, ни ионизатор заметно эспрессо не изменили: она и без того слабо заряжается. Для специалти, где обжарка чаще светлая, это важная деталь, и в пересказах она обычно теряется. Для фильтра авторы ожидают похожего эффекта, но не проверяли. Концентрация при этом ничего не говорит о вкусе, его здесь не оценивали.</p></div>
-<div class="src">Méndez Harper, Bumbaugh, Hendon. iScience, 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11402325/" target="_blank" rel="noopener">Статья в открытом доступе</a></div></article>
+<div class="src">Méndez Harper, Bumbaugh, Hendon. iScience, 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11402325/" target="_blank" rel="noopener">Статья в открытом доступе</a></div></div></article>
 
-<article id="tdd-loop" lang="en"><h2>Does TDD do anything for a coding agent?</h2>
-<div class="lead"><p>Telling an agent to work test-first has become a common instruction. Birgitta Böckeler, who works on AI-assisted delivery and writes on Martin Fowler’s site, wanted to know whether it changes the result when the whole loop, red step included, happens with no human looking.</p>
+<article id="tdd-loop" lang="en" style="--f:#ffcf33;--t:#17130a;--c:light-dark(#c41230,#ff7a8c)"><div class="hero"><div class="in"><small>Testing, coding agents</small><h2>Does TDD do anything for a coding agent?</h2><div id="h-tdd" data-label="Opus score against tokens used, 18 graded runs"></div><div class="lg"><span style="--k:#c41230">TDD</span><span style="--o:#17130a">no TDD</span><span style="--k:#17130a">test-first only</span></div><p class="cap">Opus’s average score for each solution against tokens spent. Tasks were judged separately, so compare points loosely. Two medium solutions appear twice because they were graded in both rounds.</p><details><summary>All 18 points as a table</summary><table id="t-tdd"></table></details></div></div>
+<div class="in body"><div class="lead"><p>Telling an agent to work test-first has become a common instruction. Birgitta Böckeler, who works on AI-assisted delivery and writes on Martin Fowler’s site, wanted to know whether it changes the result when the whole loop, red step included, happens with no human looking.</p>
 <p>She set up a small comparison: greenfield Python tasks in three sizes, Sonnet 4.6 writing the code, and Opus 4.8 ranking the solutions without being told how each was made. In the small task and in most rounds of the medium one, the runs without TDD came out ahead.</p></div>
 <div class="more" hidden><p>There was one exception. After she rewrote the prompt to insist on design review and refactoring, a TDD run ranked first. The other TDD run in that batch, given the identical prompt, ranked last. On the largest task the two TDD runs sat in the middle and the untutored ones took both ends. Mutation scores showed no meaningful difference anywhere.</p>
+<figure><figcaption>Share of mutants each test suite caught<span>One dot per graded suite, all task sizes together</span></figcaption><div id="c-mut" data-label="Mutation scores with and without TDD"></div></figure>
 <p>What did differ was cost.</p>
-<figure><figcaption>Total tokens with TDD instructions, relative to the same task without them</figcaption>
-<div class="b"><span>Small task</span><span><i class="one" style="width:100%"></i></span><b>8.5×</b></div>
-<div class="b"><span>Medium</span><span><i class="one" style="width:35%"></i></span><b>3.0×</b></div>
-<div class="b"><span>Larger</span><span><i class="one" style="width:57.5%"></i></span><b>4.9×</b></div></figure>
+<figure><figcaption>What the instructions cost<span>Total tokens with TDD, relative to the same task without</span></figcaption><div class="b"><span>Small task</span><span><i class="" style="width:100%"></i></span><b>8.5×</b></div><div class="b"><span>Medium</span><span><i class="" style="width:35%"></i></span><b>3.0×</b></div><div class="b"><span>Larger</span><span><i class="" style="width:57.5%"></i></span><b>4.9×</b></div></figure>
 <p>These totals count cached tokens at full weight, so the bill would grow by less than the chart suggests. She calls the multipliers directional.</p>
 <p>Reading the transcripts offers a possible reason. Without TDD, the agent laid out the whole design first: data types, edge cases, contracts. With TDD it made a string of locally minimal decisions and rarely went back, so the architecture settled into whatever shape the first test had suggested. Behaviour nobody wrote a test for was never built.</p>
 <p>The more useful half of the piece goes through what TDD is for and asks which parts survive. Watching a test go red is evidence when somebody checks why it is red. An agent that writes the test and then reports the failure has only shown that something failed. Some of the TDD runs skipped the red step or faked it. In one, the tests produced their expected value by running the same code they were meant to check.</p>
 <p>Other benefits were always about the person: having to sit with a half-formed idea of the interface, or, in Kent Beck’s phrase, “managing fear”. An agent gets nothing from either.</p>
 <p>Böckeler has stopped asking her agents for test-first work. She puts the effort into mutation testing, which measures whether the suite catches regressions however it was written, plus static analysis and regular structural review. She is also trying “approved scenarios”, where a person confirms a set of expected behaviours once and has to re-approve them if they change.</p>
 <p>The sample is five batches, all small business logic with no legacy code, and “quality” means whatever Opus took it to mean. She says as much. The result is weak evidence against TDD in the loop, and somewhat better evidence that a coverage number tells you little: nearly every solution scored between 98 and 100 per cent, including the ones that added headcount to a dollar total.</p></div>
-<div class="src">Birgitta Böckeler, martinfowler.com, 2026. <a href="https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html" target="_blank" rel="noopener">Original, with full result tables</a></div></article>
+<div class="src">Birgitta Böckeler, martinfowler.com, 2026. <a href="https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html" target="_blank" rel="noopener">Original, with full result tables</a></div></div></article>
 
-<article id="wolf-fifth" lang="ru"><h2>Волчья квинта</h2>
-<div class="lead"><p>Если от любой ноты двенадцать раз подняться на чистую квинту, то есть двенадцать раз умножить частоту на 3/2, получится почти та же нота семью октавами выше. Почти: промах составляет около 1,4% по частоте. Он называется пифагоровой коммой, и убрать его нельзя, потому что никакая степень тройки не равна степени двойки.</p>
+<article id="wolf-fifth" lang="ru" style="--f:#0b5a55;--t:#fff;--c:light-dark(#0b7a72,#5cc9bf)"><div class="hero"><div class="in"><small>Теория музыки</small><h2>Волчья квинта</h2><div class="row sw"><button data-t="p" aria-pressed="true">Пифагоров</button><button data-t="m" aria-pressed="false">Среднетоновый</button><button data-t="e" aria-pressed="false">Равномерный</button></div><div id="h-wolf"></div><p class="cap">Двенадцать квинт по кругу. Чем толще дуга, тем дальше квинта от чистой, оранжевая и есть волк. Нажми на дугу, чтобы услышать. Отклонения посчитаны по определениям строёв.</p></div></div>
+<div class="in body"><div class="lead"><p>Если от любой ноты двенадцать раз подняться на чистую квинту, то есть двенадцать раз умножить частоту на 3/2, получится почти та же нота семью октавами выше. Почти: промах составляет около 1,4% по частоте. Он называется пифагоровой коммой, и убрать его нельзя, потому что никакая степень тройки не равна степени двойки.</p>
 <p>Математик Джон Баэз написал об этом длинную серию заметок. История европейского строя в ней выглядит как несколько веков споров о том, куда эту ошибку спрятать.</p></div>
 <div class="more" hidden><p>В пифагоровом строе, который господствовал примерно до 1300 года, её прятали целиком в один интервал. Одиннадцать квинт чистые, двенадцатая заметно уже остальных. Её прозвали волчьей, потому что она воет. Средневековой музыке это почти не мешало: гармония держалась на квинтах и октавах, тональность меняли редко, и волка можно было обходить.</p>
 <div class="row"><button data-a="pure5">Чистая квинта</button><button data-a="wolf">Волчья</button></div><br>
@@ -95,24 +119,26 @@ label,.lab{display:block;margin:22px 0 8px}
 <div class="row"><button data-a="pure3">Терция 5/4</button><button data-a="pyth3">Пифагорова, 81/64</button></div><br>
 <p>Ответом стал среднетоновый строй. Его однозначно описал Пьетро Арон в 1523 году, а с середины XVI века до конца XVII он был в Европе основным. Каждую квинту чуть сужают, до корня четвёртой степени из пяти, это примерно 1,4953 вместо 1,5. Квинты страдают мало, зато многие терции становятся точными. Баэз предполагает, что придумать это раньше мешала философия: в пифагорейской традиции гармония описывалась отношениями целых чисел, а здесь понадобилось иррациональное.</p>
 <p>Волк, однако, никуда не делся, и когда композиторы стали чаще менять тональность, он снова оказался на дороге. Примерно с 1690 по 1790 год соперничали «хорошо темперированные» строи. Квинты в них сужены неодинаково, играть можно во всех тональностях, но звучат тональности по-разному. Около 1790 года победил равномерный: ошибка поделена на двенадцать равных частей, чистыми остались одни октавы.</p>
+<figure><figcaption>Какой строй когда господствовал<span>Границы приблизительные, по Баэзу</span></figcaption><div id="c-era" data-label="Периоды господства строёв"></div></figure>
 <p>Отсюда поправка к распространённому рассказу о Бахе. «Хорошо темперированный клавир» назван не в честь равномерной темперации. В одном из текстов, которые цитирует Баэз, сказано, что Бах, вероятно, пользовался разными строями и точных указаний не оставил. Его ученик Кирнбергер придумал несколько своих, и один из них какое-то время принимали за баховский.</p>
 <p>Если пишешь музыку в DAW, то работаешь внутри решения 1790-х. Большая терция там шире чистой примерно на 14 центов, это слышно на долгих аккордах без вибрато. Попробуй на синтезаторе с микротональной настройкой опустить терцию на эти 14 центов: аккорд перестанет дрожать. Стоит сменить аккорд, и настройку придётся менять тоже.</p></div>
-<div class="src">По заметкам Джона Баэза, UC Riverside. <a href="https://math.ucr.edu/home/baez/tuning_book/" target="_blank" rel="noopener">The Mathematics of Tuning Systems</a>. Совет про 14 центов добавлен к пересказу.</div></article>
+<div class="src">По заметкам Джона Баэза, UC Riverside. <a href="https://math.ucr.edu/home/baez/tuning_book/" target="_blank" rel="noopener">The Mathematics of Tuning Systems</a>. Совет про 14 центов добавлен к пересказу.</div></div></article>
 
-<article id="meta-jit" lang="ru"><h2>Meta пишет тесты, которые должны упасть</h2>
-<div class="lead"><p>Ночью, на свободных мощностях, система в Meta берёт вчерашние диффы, отбирает рискованные и генерирует к ним тесты. Прошедший тест никого не интересует. Интересен упавший: возможно, он нашёл баг до того, как код попал в продакшн.</p>
+<article id="meta-jit" lang="ru" style="--f:#dcd5ff;--t:#1c1147;--c:light-dark(#5a35d6,#ab96ff)"><div class="hero"><div class="in"><small>Автотесты, мутации</small><h2>Meta пишет тесты, которые должны упасть</h2><svg viewBox="0 0 360 372" role="img" aria-label="Схема: рискованные диффы, два потока генерации, упавшие тесты, отсев, инженер"><g fill="none" stroke="#1c1147" stroke-width="2"><path d="M180 44V64M180 64H86V82M180 64H274V82M86 158V178H180M274 158V178H180V196M180 240V262M180 306V326"/></g><g fill="#fff"><rect x="60" y="2" width="240" height="42" rx="10"/><rect x="2" y="82" width="168" height="76" rx="10"/><rect x="190" y="82" width="168" height="76" rx="10"/><rect x="60" y="262" width="240" height="44" rx="10"/></g><rect x="60" y="196" width="240" height="44" rx="10" fill="#5a35d6"/><rect x="60" y="326" width="240" height="44" rx="10" fill="#1c1147"/><g text-anchor="middle" style="font-size:15px"><text x="180" y="28">Рискованные диффы за вчера</text><text x="86" y="112" style="font-weight:600">Дифф как мутант</text><text x="86" y="134">намерение не важно</text><text x="274" y="112" style="font-weight:600">От намерения</text><text x="274" y="134">риски, потом мутанты</text><text x="180" y="223" style="fill:#fff;font-weight:600">Упавшие тесты</text><text x="180" y="289">Модели-судьи и правила</text><text x="180" y="353" style="fill:#fff;font-weight:600">Инженер: так задумано?</text></g></svg></div></div>
+<div class="in body"><div class="lead"><p>Ночью, на свободных мощностях, система в Meta берёт вчерашние диффы, отбирает рискованные и генерирует к ним тесты. Прошедший тест никого не интересует. Интересен упавший: возможно, он нашёл баг до того, как код попал в продакшн.</p>
 <p>Называется это Catching JiTTests. Сгенерировать падающий тест легко, поэтому почти вся инженерия здесь ушла на другой вопрос: какие падения стоит показывать человеку.</p></div>
 <div class="more" hidden><p>Тесты приходят из двух потоков. Первый в Meta называют <em>dodgy diff</em>: любое изменение считается мутантом, и модель пишет тест, который отличит новое поведение от старого. Намерение автора здесь игнорируется, цель в том, чтобы собрать побольше кандидатов.</p>
 <p>Второй поток начинает с намерения. Модель читает код, заголовок и описание диффа, формулирует, чего хотел автор, и перечисляет, как это можно было сделать неправильно. Под каждый риск строится мутант, под каждого мутанта тест, который его ловит. Потом все тесты запускают на настоящем диффе. Если тест, написанный против воображаемой ошибки, падает на реальном коде, это повод присмотреться.</p>
 <p>Дальше отсев. Ансамбль моделей смотрит на код теста, трассировку, дифф и предполагаемое намерение и решает, похоже ли падение на настоящий баг. Рядом работает обычный набор правил под названием RubFake. Авторы объясняют соседство так: у моделей богаче понимание, но их решения недетерминированы и плохо проверяемы, а правила предсказуемы. Общая оценка задаёт порядок, и до инженера доходит только верх списка.</p>
 <p>Инженеру при этом почти не нужно читать код теста. Его спрашивают, задумано ли такое изменение поведения. На этот вопрос автор диффа обычно может ответить быстро.</p>
 <p>По данным Meta, откликнулись 589 инженеров, 64% тех, к кому обратились, и доля настоящих находок составила 60%. За первую половину 2026 года система сыграла «ключевую роль» в поимке 74 серьёзных багов приватности ещё на стадии диффа, а число таких инцидентов снизилось на 20%.</p>
+<figure><figcaption>Из ста обращений к инженерам<span>При заявленной Meta доле 60%</span></figcaption><div class="waf" role="img" aria-label="60 настоящих находок и 40 ложных"><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i><i style="background:var(--dim);opacity:.4"></i></div><div class="lg"><span style="--k:var(--c)">настоящие находки: 60</span><span style="--k:var(--dim)">ложные: 40</span></div></figure>
 <p>Это корпоративный блог, и читать цифры стоит соответственно. 60% точности означают, что четыре обращения из десяти были напрасными. Неизвестно, сколько багов система пропустила. Снижение на 20% приведено без контрольной группы, так что доля самой системы в нём неясна. Подробности обещаны в статье, представленной на FSE 2026.</p>
 <p>Сама схема переносится и на команды поменьше. Мутационное тестирование обычно спрашивает, хороши ли тесты. Здесь его развернули и спрашивают, хорош ли дифф. Для пробы хватит одного рискованного модуля и одной модели, которая по описанию PR перечислит возможные ошибки и напишет тест на каждую.</p></div>
-<div class="src">Thummala, Zeng, Harman, W. Liu, E. Liu. Engineering at Meta, 29 октября 2026. <a href="https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/" target="_blank" rel="noopener">Оригинал</a>. Последний абзац добавлен к пересказу.</div></article>
+<div class="src">Thummala, Zeng, Harman, W. Liu, E. Liu. Engineering at Meta, 29 октября 2026. <a href="https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/" target="_blank" rel="noopener">Оригинал</a>. Последний абзац добавлен к пересказу.</div></div></article>
 
-<article id="fm-theater" lang="en"><h2>Hillel Wayne loses patience with “formally verified”</h2>
-<div class="lead"><p>Now that agents can grind through the tedious parts of a proof, a lot of people have begun announcing that their code is formally verified. Hillel Wayne, who says he built his career on TLA+, might be expected to be pleased. His December newsletter is a list of ways to tell that the announcement means nothing.</p>
+<article id="fm-theater" lang="en" style="--f:#c9281f;--t:#fff;--c:light-dark(#c9281f,#ff8d84)"><div class="hero"><div class="in"><small>Formal methods</small><h2>Hillel Wayne loses patience with “formally verified”</h2><div class="row sw"><button data-s="one" aria-pressed="false">One worker</button><button data-s="two" aria-pressed="true">Two workers</button><button data-s="crash" aria-pressed="false">A crash</button></div><div id="h-fm"></div><p class="cap">The same “proved” function under three sets of conditions. Time runs downward; the code is in the story.</p></div></div>
+<div class="in body"><div class="lead"><p>Now that agents can grind through the tedious parts of a proof, a lot of people have begun announcing that their code is formally verified. Hillel Wayne, who says he built his career on TLA+, might be expected to be pleased. His December newsletter is a list of ways to tell that the announcement means nothing.</p>
 <p>The one he has seen “way too many times” goes like this: someone asks an AI to prove their code correct, the AI says it has, and they publish a post about it.</p></div>
 <div class="more" hidden><p>What may have happened, he suggests, is that the model lifted one function out of the codebase, rewrote it in Lean, encoded a single unit test as a theorem and proved that. The proof is valid. It says that one example works.</p>
 <p>His main test is whether you can say what was proved. Formal methods show that code meets a specification, so “correct” has no content until someone states the properties. Many generated specs contain only what he calls unit properties, refutable by a single step, such as a counter never increasing by two. A few of these are normal in a beginner’s spec. A great many suggest that nobody chose them.</p>
@@ -126,50 +152,129 @@ label,.lab{display:block;margin:22px 0 8px}
 <p>The list is a polemic and he says it shouldn’t be applied mechanically, since some of these things can be done responsibly by people who know the field. He even admits to holding some signs back, to keep them out of training data.</p>
 <p>A reader asked in the comments how to get past the theater, and his answer works as an exercise. Take a system you know well and have an AI write its specification. Learn to read the properties, and only those, by sight. Ask whether they are the ones you care about. Then say what you do care about, have the AI express it formally, and check the syntax again.</p>
 <p>Much of this carries over to generated test suites. Another commenter describes finding tests which assert that a boolean function returns true or false.</p></div>
-<div class="src">Hillel Wayne, Computer Things, 10 December 2026. <a href="https://buttondown.com/hillelwayne/archive/formal-methods-theater/" target="_blank" rel="noopener">Original</a></div></article>
+<div class="src">Hillel Wayne, Computer Things, 10 December 2026. <a href="https://buttondown.com/hillelwayne/archive/formal-methods-theater/" target="_blank" rel="noopener">Original</a></div></div></article>
 
-<article id="spotify-quality" lang="ru"><h2>Spotify ищет виноватого в инцидентах</h2>
-<div class="lead"><p>В августе 2025 года инженеры Spotify вмержили около 8100 изменений. В августе 2026-го около 17 000. Между этими датами у компании было несколько заметных сбоев, и напрашивалось объяснение: код пишет AI, вот качество и упало.</p>
+<article id="spotify-quality" lang="ru" style="--f:#ffb3cb;--t:#2a0716;--c:light-dark(#b8114e,#ff86ad)"><div class="hero"><div class="in"><small>Качество, инциденты</small><h2>Spotify ищет виноватого в инцидентах</h2><p style="margin:0 0 4px;font-weight:600">Август 2025: 8100 изменений</p><div class="seg" style="width:47.6%"><i style="width:27%;background:#a30f45;color:#fff" data-tip="Качество и оптимизация
+27%, около 2190">27%</i><i style="width:31%;background:#fff" data-tip="Поддержка и конфигурация
+31%, около 2510">31%</i><i style="width:42%;background:#2a0716;color:#fff" data-tip="Функции и документация
+42%, около 3400">42%</i></div><p style="margin:18px 0 4px;font-weight:600">Август 2026: 17 000</p><div class="seg"><i style="width:31%;background:#a30f45;color:#fff" data-tip="Качество и оптимизация
+31%, около 5270">31%</i><i style="width:25%;background:#fff" data-tip="Поддержка и конфигурация
+25%, около 4250">25%</i><i style="width:44%;background:#2a0716;color:#fff" data-tip="Функции и документация
+44%, около 7480">44%</i></div><div class="lg"><span style="--k:#a30f45">качество</span><span style="--k:#fff">поддержка</span><span style="--k:#2a0716">функции и документация</span></div><p class="cap">Длина полосы показывает число изменений. Функции и документация посчитаны как остаток до 100%.</p></div></div>
+<div class="in body"><div class="lead"><p>В августе 2025 года инженеры Spotify вмержили около 8100 изменений. В августе 2026-го около 17 000. Между этими датами у компании было несколько заметных сбоев, и напрашивалось объяснение: код пишет AI, вот качество и упало.</p>
 <p>Тайсон Сингер, который отвечает там за технологии и платформы, пишет, что при разборе крупных инцидентов стали отдельно спрашивать, был ли причиной код, написанный AI. Среди разобранных случаев существенной прямой причиной он пока не оказался ни разу.</p></div>
 <div class="more" hidden><p>Причины нашлись другие. 24 июня выпуски подкастов, которые обычно публикуются за минуты, задержались на часы. Совпали три вещи: плановая пакетная задача заняла те же мощности, недавнее улучшение качества сделало обработку каждого выпуска дороже, а ошибка в планировщике снизила пропускную способность примерно на 10%. Каждое по отдельности, видимо, прошло бы незаметно. К тому же часть сбоев обработки никого не будила, потому что алерта на них не было.</p>
 <p>В другом случае автоматическое обновление зависимости прошло все проверки и сломалось в продакшне. Теперь такие изменения раскатывают в рабочие часы команды-владельца.</p>
 <p>Третья причина связана с AI косвенно. Спрос на вычисления вырос по всей отрасли, и свободных мощностей у облаков стало меньше. Раньше при отказе региона трафик переводили в соседний, и никто этого не замечал. В этом году при переключении мощностей не хватило, и пользователи заметили. Теперь в Spotify исходят из того, что при аварии сервисам низкого приоритета места может не достаться.</p>
 <p>Сингер приводит и данные о самом коде. Доля изменений, посвящённых качеству и оптимизации, выросла с 27% до 31% при удвоенном общем числе. Переделка недавнего кода не участилась. При этом растут сложность кода и размер PR, и здесь он честно пишет, что не знает, как это понимать. Возможно, человек с агентом просто берут куски побольше. Возможно, это ранний признак беды. Пороги решили не менять, «чтобы не успокаивать самих себя».</p>
+<figure><figcaption>Рост по видам работы, август к августу<span>Во сколько раз больше изменений</span></figcaption><div class="b"><span>Качество</span><span><i class="" style="width:100%"></i></span><b>2,4×</b></div><div class="b"><span>Функции и док.</span><span><i class="" style="width:91.7%"></i></span><b>2,2×</b></div><div class="b"><span>Поддержка</span><span><i class="" style="width:70.8%"></i></span><b>1,7×</b></div><p class="n">Посчитано по долям и округлённым итогам из статьи.</p></figure>
 <p>Вывод статьи: производить изменения стало легко, и узким местом оказалась проверка. Ревью, тесты, раскатка и откат не успели ускориться вместе с кодом.</p>
 <p>Формулировка про отсутствие вины AI осторожная, и в ней есть зазор. «Прямой причиной» код не был, но второй вопрос на разборах звучал так: не создал ли возросший объём давления на ревью и тестирование? На него ответ утвердительный. Кроме того, оценивала себя сама компания, а методику описала коротко.</p>
 <p>Для тестировщика это, пожалуй, аргумент в разговоре о ресурсах. Если поток изменений удвоился, а время на проверку осталось прежним, то проверять каждое стали вдвое меньше, даже если никто такого решения не принимал.</p></div>
-<div class="src">Tyson Singer, Spotify Engineering, 16 сентября 2026. <a href="https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity/" target="_blank" rel="noopener">Оригинал</a>. Последний абзац добавлен к пересказу.</div></article>
-
-<article id="end"><h2>На этом всё</h2>
+<div class="src">Tyson Singer, Spotify Engineering, 16 сентября 2026. <a href="https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity/" target="_blank" rel="noopener">Оригинал</a>. Последний абзац добавлен к пересказу.</div></div></article>
+<article id="end"><div class="in body"><h2>На этом всё</h2>
 <label for="thought">Если что-то хочется запомнить, запиши здесь</label><textarea id="thought"></textarea>
 <p class="lab" id="ml">Как ты после чтения?</p>
 <div class="row" role="group" aria-labelledby="ml"><button data-m="fresh">Бодро</button><button data-m="same">Как было</button><button data-m="tired">Устала</button></div>
-<p id="note" role="status"></p><p><a href="deck-1.html">Первый выпуск</a></p></article>
+<p id="note" role="status"></p><p><a href="deck-1.html">Первый выпуск</a></p></div></article>
 </main>
+<div id="tip" hidden></div>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const V={},draws=[];
+const chart=(id,h,f)=>draws.push(()=>{const e=$('#'+id);if(!e||!e.clientWidth)return;const w=e.clientWidth;e.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${e.dataset.label}">${f(w,h)}</svg>`});
+const tipA=t=>`data-tip="${t}" tabindex="0"`;
+
+// 507 tasks
+const cover={k:{all:68,some:408,none:31},o:{all:241,some:160,none:106}};
+const grid=m=>{const c=cover[m];$('#g-box').innerHTML=R(507,i=>`<i style="background:${i<c.all?'#ffd84a':i<c.all+c.some?'#8f97ff':'#141b7a'}"></i>`);
+  $('#l-box').innerHTML=`<span style="--k:#ffd84a">все 20 раз: ${c.all}</span><span style="--k:#8f97ff">иногда: ${c.some}</span><span style="--k:#141b7a">ни разу: ${c.none}</span>`};
+grid('k');
+
+// single attempt vs 20 of 20
+const mods=[['Claude Opus 5.5',67.16,47.53],['Claude Opus 5',66.5,47.53],['GPT-5.4',65.36,25.25],['GPT-5.6 Sol',61.91,16.17],['Claude Sonnet 4.6',59.19,20.12],['GPT-6 Astra',58.31,45.56],['Kimi-K3',57.37,13.41],['Qwen3.8-27B',51.7,7.5],['GPT-5.2',46.28,8.68]];
+chart('c-dumb',9*36+30,(w)=>{const L=132,x=v=>L+v/70*(w-L-14);
+  return [0,35,70].map(v=>`<path d="M${x(v)} 0V324" stroke="var(--hair)"/><text x="${x(v)}" y="346" text-anchor="middle">${v}%</text>`).join('')+
+  mods.map(([n,a,b],i)=>{const y=i*36+18;return`<g ${tipA(`${n}\nодна попытка: ${a}%\n20 из 20: ${b}%`)}><rect x="0" y="${y-17}" width="${w}" height="34" fill="transparent"/><text x="0" y="${y+5}">${n}</text><path d="M${x(b)} ${y}H${x(a)}" stroke="var(--dim)" stroke-width="2"/><circle cx="${x(a)}" cy="${y}" r="6" fill="var(--soft)" stroke="var(--dim)" stroke-width="2"/><circle cx="${x(b)}" cy="${y}" r="7" fill="var(--c)"/></g>`}).join('')});
+
+// particle size vs water, read off figure 4B
+const sz=[[0,356],[10,333.5],[30,331],[50,316],[60,320],[100,333]];
+chart('h-coffee',270,(w)=>{const x=v=>38+v/100*(w-60),y=v=>20+(360-v)/50*200;
+  return [320,340,360].map(v=>`<path d="M38 ${y(v)}H${w}" stroke="#fff3"/><text x="0" y="${y(v)+5}">${v}</text>`).join('')+
+  `<path d="M${sz.map(p=>x(p[0])+' '+y(p[1])).join('L')}" fill="none" stroke="#7fd4ff" stroke-width="3" stroke-linejoin="round"/>`+
+  sz.map(([a,b])=>`<g ${tipA(`${a} мкл воды на грамм\nсредний размер около ${Math.round(b)} мкм`)}><circle cx="${x(a)}" cy="${y(b)}" r="18" fill="transparent"/><circle cx="${x(a)}" cy="${y(b)}" r="7" fill="#7fd4ff" stroke="#3a1c11" stroke-width="2"/></g>`).join('')+
+  `<text x="${x(0)+14}" y="${y(356)+3}">сухой помол</text><text x="${x(50)}" y="${y(316)+28}" text-anchor="middle">мельче всего</text>`+
+  [0,50,100].map(v=>`<text x="${x(v)}" y="264" text-anchor="${v==100?'end':'middle'}">${v}${v==100?' мкл/г':''}</text>`).join('')});
+
+// tokens vs score, appendix tables
+const S=[['small',.122108,8.67,0],['small',.117522,8,0],['small',.894451,7.33,1],['small',1.142039,6.67,1],
+['medium, round 2',.703159,8,0],['medium, round 2',.619531,8,2],['medium, round 2',.769814,7.5,0],['medium, round 2',2.09928,6.5,1],['medium, round 2',.268323,6,2],['medium, round 2',2.017739,6,1],
+['medium, round 3',3.447283,7.67,1],['medium, round 3',.703159,7.33,0],['medium, round 3',.769814,7,0],['medium, round 3',1.421671,6.67,1],
+['larger',.322148,8.25,0],['larger',1.225517,7.5,1],['larger',1.2533,7.5,1],['larger',.185094,6.75,0]];
+const kn=['no TDD','TDD','test-first only'];
+chart('h-tdd',300,(w)=>{const x=v=>30+v/3.6*(w-44),y=v=>14+(9-v)/3.3*240;
+  return [6,7,8,9].map(v=>`<path d="M30 ${y(v)}H${w}" stroke="#0003"/><text x="0" y="${y(v)+5}">${v}</text>`).join('')+
+  S.map(([t,a,b,k])=>`<g ${tipA(`${t}, ${kn[k]}\nscore ${b}\n${a.toFixed(2)}M tokens`)}><circle cx="${x(a)}" cy="${y(b)}" r="14" fill="transparent"/>${k==1?`<circle cx="${x(a)}" cy="${y(b)}" r="8" fill="#c41230" stroke="#ffcf33" stroke-width="2"/>`:k==0?`<circle cx="${x(a)}" cy="${y(b)}" r="7" fill="#ffcf33" stroke="#17130a" stroke-width="2.5"/>`:`<rect x="${x(a)-6}" y="${y(b)-6}" width="12" height="12" fill="#17130a" stroke="#ffcf33" stroke-width="2"/>`}</g>`).join('')+
+  [0,1,2,3].map(v=>`<text x="${x(v)}" y="290" text-anchor="middle">${v?v+'M':0}</text>`).join('')+`<text x="${w}" y="290" text-anchor="end">tokens</text>`});
+$('#t-tdd').innerHTML='<tr><th>Task</th><th>Run</th><th>Tokens</th><th>Score</th></tr>'+S.map(([t,a,b,k])=>`<tr><td>${t}</td><td>${kn[k]}</td><td>${a.toFixed(2)}M</td><td>${b}</td></tr>`).join('');
+const mut=[['No TDD',[89.6,92.3,84.2,89.6,86.9,89.4]],['TDD',[93.6,93.2,81,77.3,90.2,81.1,85.6,85.2]]];
+chart('c-mut',130,(w)=>{const x=v=>66+(v-75)/20*(w-80);
+  return [75,85,95].map(v=>`<path d="M${x(v)} 0V100" stroke="var(--hair)"/><text x="${x(v)}" y="122" text-anchor="middle">${v}%</text>`).join('')+
+  mut.map(([n,a],i)=>`<text x="0" y="${33+i*44}">${n}</text>`+a.map(v=>`<g ${tipA(`${n}\n${v}% of mutants killed`)}><circle cx="${x(v)}" cy="${28+i*44}" r="13" fill="transparent"/><circle cx="${x(v)}" cy="${28+i*44}" r="7" fill="${i?'var(--c)':'var(--soft)'}" stroke="${i?'var(--soft)':'var(--dim)'}" stroke-width="2"/></g>`).join('')).join('')});
+
+// circle of fifths
+const N=['C','G','D','A','E','B','F♯','C♯','G♯','E♭','B♭','F'];
+const T={p:{d:0,w:-23.46,t:'Пифагоров'},m:{d:-5.38,w:35.68,t:'Среднетоновый'},e:{d:-1.955,w:-1.955,t:'Равномерный'}};
+let tun='p';
+const wheel=()=>{const t=T[tun],P=(a,r)=>[200+r*Math.sin(a),180-r*Math.cos(a)];
+  $('#h-wolf').innerHTML=`<svg viewBox="0 0 400 360" role="group" aria-label="Квинтовый круг">`+R(12,i=>{const c=i==8?t.w:t.d,a=i*Math.PI/6+.13,b=(i+1)*Math.PI/6-.13,[x1,y1]=P(a,132),[x2,y2]=P(b,132),wf=Math.abs(c)>10;
+    return`<g data-f="${c}" role="button" tabindex="0" style="cursor:pointer" aria-label="Квинта ${N[i]}–${N[(i+1)%12]}"><path d="M${x1} ${y1}A132 132 0 0 1 ${x2} ${y2}" fill="none" stroke="transparent" stroke-width="44"/><path d="M${x1} ${y1}A132 132 0 0 1 ${x2} ${y2}" fill="none" stroke="${wf?'#ff9a62':'#fff'}" stroke-width="${4+Math.abs(c)*.6}" stroke-linecap="round"/></g>`})+
+  N.map((n,i)=>{const[x,y]=P(i*Math.PI/6,164);return`<text x="${x}" y="${y+6}" text-anchor="middle" style="font-size:18px;font-weight:600">${n}</text>`}).join('')+
+  `<text x="200" y="168" text-anchor="middle" style="font-size:20px;font-weight:600">${t.t}</text><text id="w-c" x="200" y="196" text-anchor="middle" style="font-size:16px">нажми на дугу</text></svg>`};
+wheel();
+const eras=[['Пифагоров',1000,1300],['Чистый (5/4)',1300,1550],['Среднетоновый',1550,1690],['Хорошо темперир.',1690,1790],['Равномерный',1790,2026]];
+chart('c-era',5*34+28,(w)=>{const x=v=>(v-1000)/1026*w;
+  return [1000,1300,1600,1900].map(v=>`<path d="M${x(v)} 0V170" stroke="var(--hair)"/><text x="${x(v)}" y="192">${v}</text>`).join('')+
+  eras.map(([n,a,b],i)=>`<g ${tipA(`${n}\n${a}–${b==2026?'сейчас':b}`)}><rect x="${x(a)}" y="${i*34+6}" width="${x(b)-x(a)}" height="22" rx="4" fill="var(--c)"/><text x="${i<3?x(b)+8:x(a)-8}" y="${i*34+22}" text-anchor="${i<3?'start':'end'}">${n}</text></g>`).join('')});
+
+// do_thing scenarios
+const sims={one:[['A: checks, not done',''],['A: marks it done',''],['A: does the thing!','']],
+ two:[['A: checks, not done',''],['','B: checks, not done'],['A: marks it done',''],['','B: marks it done'],['A: does the thing!',''],['','B: does the thing!']],
+ crash:[['A: checks, not done',''],['A: marks it done',''],['A: crashes#',''],['','B: checks, already done']]};
+const res={one:'Done once, as proved',two:'Done twice',crash:'Never done, marked as done'};
+const sim=k=>{$('#h-fm').innerHTML=`<div class="sim"><b>Worker A</b><b>Worker B</b>${sims[k].flat().map(s=>`<div class="${!s?'e':s.endsWith('!')?'do':s.endsWith('#')?'x':''}">${s.replace(/^[AB]: |[!#]$/g,'')}</div>`).join('')}</div><p class="res" role="status">${res[k]}</p>`};
+sim('two');
+
+const all=()=>draws.forEach(f=>f());all();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;all()}});
+
+// tooltip
+const tip=$('#tip');
+const show=(el,x,y)=>{tip.textContent=el.dataset.tip;tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x-r.width/2))+'px';tip.style.top=Math.max(8,y-r.height-16)+'px'};
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]');t?show(t,e.clientX,e.clientY):tip.hidden=true});
+document.addEventListener('focusin',e=>{const t=e.target.closest?.('[data-tip]');if(t){const r=t.getBoundingClientRect();show(t,r.x+r.width/2,r.y)}else tip.hidden=true});
+document.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+
+// stories
 const arts=$$('article').filter(a=>a.id!=='end');
 for(const a of arts){
-  const en=a.lang==='en',src=$('.src',a),min=Math.max(1,Math.round((($('.lead',a).textContent+$('.more',a).textContent).trim().split(/\s+/).length)/190));
-  const m=document.createElement('div');m.className='meta';m.append(src);
-  a.append(m);
+  const en=a.lang==='en',more=$('.more',a),min=Math.max(1,Math.round((($('.lead',a).textContent+more.textContent).trim().split(/\s+/).length)/190));
   const o=document.createElement('button');o.className='open';o.dataset.o='';o.setAttribute('aria-expanded','false');
-  o.textContent=en?`Read the rest, about ${min} min in all`:`Читать целиком, около ${min} мин`;
-  $('.more',a).before(o);
+  o.textContent=en?`Read on, ${min} min`:`Читать дальше, ${min} мин`;more.before(o);
   const f=document.createElement('div');f.className='row foot';f.lang='ru';
-  f.innerHTML='<p>Стоило времени?</p><button data-v="worth" aria-pressed="false">Да</button><button data-v="not" aria-pressed="false">Нет</button>';
-  $('.more',a).append(f);m.style.margin='22px 0 0';
+  f.innerHTML='<p>Стоило времени?</p><button data-v="worth" aria-pressed="false">Да</button><button data-v="not" aria-pressed="false">Нет</button>';more.append(f);
 }
 // storage: this browser first, the artifact database when available
 const K='ten-cards-2';
 let st={votes:{},opened:{},thought:'',mood:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch{}
 const local=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
-const sid='s'+Date.now(),dwell={};
+const sid='s'+Date.now(),dwell={},now={};
 let db=null,q=Promise.resolve();
-const put=(p,d)=>{local();q=q.then(async()=>{if(db)await db.doc(p).set({...d,deck:2,at:new Date().toISOString()})}).catch(()=>{$('#note').textContent='Сохранилось только в этом браузере.'})};
-const session=()=>put('sessions/'+sid,{mood:st.mood,thought:st.thought,opened:Object.keys(st.opened),dwell:{...dwell}});
+const put=(p,d)=>{local();q=q.then(async()=>{if(db)await db.doc(p).set({...d,deck:2,design:2,at:new Date().toISOString()})}).catch(()=>{$('#note').textContent='Сохранилось только в этом браузере.'})};
+const session=()=>put('sessions/'+sid,{mood:st.mood,thought:st.thought,opened:Object.keys(now),dwell:{...dwell}});
 const paint=()=>{
   for(const b of $$('[data-v]'))b.setAttribute('aria-pressed',st.votes[b.closest('article').id]===b.dataset.v);
   for(const b of $$('[data-m]'))b.setAttribute('aria-pressed',st.mood===b.dataset.m);
@@ -185,9 +290,16 @@ const play=r=>{
   for(const f of [220,220*r])for(let i=1;i<7;i++){const o=ctx.createOscillator(),v=ctx.createGain();o.frequency.value=f*i;v.gain.value=.5/i;o.connect(v).connect(g);o.start(t);o.stop(t+4.5)}
 };
 const ratio={pure5:3/2,wolf:2**18/3**11,pure3:5/4,pyth3:81/64};
+const fifth=g=>{const c=+g.dataset.f;play(1.5*2**(c/1200));$('#w-c').textContent=c?`${c>0?'+':'−'}${Math.abs(c).toFixed(0)} центов от чистой`:'чистая, 3/2'};
+const pick=b=>{for(const x of $$('button',b.parentElement))x.setAttribute('aria-pressed',x===b)};
+document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-f]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fifth(g)}});
 document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-f]');if(g)return fifth(g);
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=b.closest('article');
-  if('o' in d){const m=$('.more',a);m.hidden=false;b.remove();st.opened[a.id]=1;session();m.tabIndex=-1;m.focus({preventScroll:true})}
+  if(d.g){pick(b);grid(d.g)}
+  if(d.t){pick(b);tun=d.t;wheel()}
+  if(d.s){pick(b);sim(d.s)}
+  if('o' in d){const m=$('.more',a);m.hidden=false;b.remove();st.opened[a.id]=now[a.id]=1;all();session();m.tabIndex=-1;m.style.outline='none';m.focus({preventScroll:true})}
   if(d.a)play(ratio[d.a]);
   if(d.v){st.votes[a.id]=st.votes[a.id]===d.v?null:d.v;put('reactions/'+a.id,{vote:st.votes[a.id]});paint();session()}
   if(d.m){st.mood=d.m;session();paint();$('#note').textContent='Записано.'}
@@ -196,15 +308,15 @@ $('#thought').addEventListener('input',e=>{st.thought=e.target.value;local()});
 $('#thought').addEventListener('change',session);
 // time per story
 let cur=null,since=Date.now();
-const tick=()=>{if(cur&&!document.hidden)dwell[cur]=(dwell[cur]||0)+Math.round((Date.now()-since)/1e3);since=Date.now()};
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target.id!==cur){tick();cur=e.target.id;if(cur==='end')session()}},{rootMargin:'-50% 0px -50% 0px'});
+const add=()=>{if(cur)dwell[cur]=(dwell[cur]||0)+Math.round((Date.now()-since)/1e3);since=Date.now()};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target.id!==cur){add();cur=e.target.id;if(cur==='end')session()}},{rootMargin:'-50% 0px -50% 0px'});
 $$('article').forEach(a=>io.observe(a));
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)dwell[cur]=(dwell[cur]||0)+Math.round((Date.now()-since)/1e3);since=Date.now()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)add();else since=Date.now()});
 (async()=>{try{
   const d=await window.claude?.use?.('db');if(!d)return;
   const s=await d.collection('reactions').get();
   for(const x of s.docs){const v=x.data().vote;if(!(x.id in st.votes)&&(v==='worth'||v==='not')&&arts.some(a=>a.id===x.id))st.votes[x.id]=v}
-  db=d;local();paint();if(Object.keys(st.opened).length)session();
+  db=d;local();paint();if(Object.keys(now).length)session();
 }catch{}})();
 }
 </script></body></html>

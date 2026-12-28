@@ -37,3 +37,10 @@ Those need a fresh deck every day.
 - Retell from the full article, never from search snippets. State the source's weak points. Label anything added.
 - Writing: plain descriptive headlines, connected prose, no hooks, slogans or tidy closing lines.
 - `deck-1.html` keeps the first version.
+
+## Design 2 changes
+
+- Every story opens with one large chart or diagram on its own colour field; it carries the story, not decoration.
+- At least one more figure inside. Use the source's own figures when the licence allows, unmodified and credited.
+- Say on the chart when values were read off a figure or calculated. Never plot invented data.
+- `img/` holds figures from Méndez Harper, Bumbaugh and Hendon, iScience 2024 (doi 10.1016/j.isci.2024.110639), CC BY-NC-ND 4.0, unmodified.
