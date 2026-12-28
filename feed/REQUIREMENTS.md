@@ -89,3 +89,11 @@ Feedback: one long feed makes skipping an article slow; turning pages like in a 
 - Mix: four long reads (3 to 4 min) and six short ones (1 to 2 min).
 
 More figure credits: `img/dog-fig1a.jpg`, `img/dog-fig1b.jpg` from Hart et al. 2013 (CC BY 2.0, cropped).
+
+## Voice: the original, shortened
+
+- An article is an abridgement of the paper, not a popular-science retelling: the authors' order, terms, tone and "we".
+- Openly licensed papers (CC BY, CC0): the text is made of the authors' own sentences with cuts marked by "…". Russian pieces are a translation of exactly those sentences, with a switch to the English original.
+- Papers without a confirmed open licence: a retelling with short quotations, labelled as such.
+- Editor's comments (caveats, updates, term definitions) sit in a separate block labelled "Комментарий" / "Note", never mixed into the authors' text.
+- The build fails if an English quotation is not found verbatim in the source text. Translations are not covered by this check and need reading.
