@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Read(./feed/telegram/**)",
+      "Edit(./feed/telegram/posts/**)",
+      "Bash(python3 feed/telegram/article.py https:*)",
+      "Bash(python3 feed/telegram/check.py feed/telegram/posts/*)",
+      "Bash(python3 feed/telegram/covers.py search *)",
+      "Bash(python3 feed/telegram/covers.py sheet *)",
+      "Bash(python3 feed/telegram/covers.py make feed/telegram/posts/*)"
+    ],
+    "deny": ["Read(//proc/**)", "Read(~/**/.claude/**)", "Read(//etc/**)"]
+  }
+}

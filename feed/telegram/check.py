@@ -1,0 +1,105 @@
+"""The gate between writing and sending: python3 check.py posts/work/2027-01-04.yaml [--drop]
+
+A post passes when its article opens, the title and the evidence quotes are really in it, and
+every number written in digits comes from it. --drop removes the posts that fail.
+"""
+import re
+import sys
+from pathlib import Path
+
+import article
+import yaml
+
+import feed
+
+MIN_WORDS = 300
+
+
+def plain(s):
+    """Same letters whatever the quotes, dashes, markup or line breaks."""
+    s = re.sub(r"\]\([^)]*\)", "", s)  # markdown link targets
+    s = re.sub(r"[‐-―−]", "-", s)
+    return re.sub(r"[^\w-]+", "", s.lower().replace("_", ""))
+
+
+def numbers(s):
+    """(value, decimals) of each number; '70 000', '70,000', '12,5' and '12.5' are all understood."""
+    s = re.sub(r"\\,|\{,\}|[\u00a0\u202f\u2009]", " ", s)
+    s = re.sub(r"(?<=\d)[ ,](?=\d{3}(?!\d))", "", s)
+    s = re.sub(r"(?<=\d),(?=\d)", ".", s)
+    return [(float(n), len(n.partition(".")[2])) for n in re.findall(r"\d+(?:\.\d+)?", s)]
+
+
+def unsupported(post_text, source):
+    have = {n for n, _ in numbers(source)}
+    have |= {n * 100 for n in have if n < 1}  # 0.39 in a table, 39% in the post
+    return [n for n, d in numbers(post_text)
+            if not any(abs(h - n) <= 0.5 * 10**-d + 1e-9 for h in have)]
+
+
+def shape(post):
+    """Problems visible without opening the article."""
+    bad = [f"no {k}" for k in ("url", "title", "text", "evidence", "cover") if not post.get(k)]
+    if bad:
+        return bad
+    if not str(post["url"]).startswith("https://"):
+        bad.append("link is not https")
+    if not 200 <= len(post["text"]) <= 750:
+        bad.append(f"text is {len(post['text'])} characters, want 200-750")
+    if len(feed.caption(post)) > 1024:
+        bad.append("caption is over Telegram's 1024")
+    if len(post["evidence"]) < 2 or any(len(q) < 40 for q in post["evidence"]):
+        bad.append("want two or more evidence quotes of at least 40 characters")
+    c = post["cover"]
+    if not re.fullmatch(r"\d+-\d+", str(c.get("id"))):
+        bad.append("cover id looks like 8-198")
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(c.get("paper"))):
+        bad.append("cover paper is a colour like #a9c3d9")
+    if c.get("mode", "fill") not in ("fill", "fit"):
+        bad.append("cover mode is fill or fit")
+    return bad
+
+
+def problems(post, taken=()):
+    bad = shape(post)
+    if bad:
+        return bad
+    if post["url"] in taken:
+        bad.append("already in the channel or the queue")
+    try:
+        source = article.text(post.get("source") or post["url"])
+    except Exception as e:  # noqa: BLE001 - any failure to read means the post cannot be checked
+        return [*bad, f"cannot read the article: {e}"]
+    if len(source.split()) < MIN_WORDS:
+        bad.append(f"only {len(source.split())} words of the article are readable")
+    flat = plain(source)
+    if post.get("source") and plain(post["url"].split("doi.org/")[-1]) not in flat:
+        bad.append("url and source are not the same article: the source does not name the url's DOI")
+    if plain(post["title"]) not in flat:
+        bad.append("the title is not in the article")
+    bad += [f"quote not in the article: {q[:70]}" for q in post["evidence"] if plain(q) not in flat]
+    if lost := unsupported(post["text"], source):
+        bad.append(f"numbers not in the article: {lost}")
+    return bad
+
+
+def main(path, drop):
+    path = Path(path)
+    posts = yaml.safe_load(path.read_text()) or []
+    taken = feed.known_urls(skip=path)
+    good = []
+    for p in posts:
+        bad = problems(p, taken)
+        print("ok  " if not bad else "FAIL", p.get("title"), *(f"\n       {b}" for b in bad))
+        if not bad:
+            good.append(p)
+            taken.add(p["url"])
+    if drop and len(good) < len(posts):
+        path.write_text(yaml.safe_dump(good, allow_unicode=True, sort_keys=False, width=100))
+    return len(good), len(posts)
+
+
+if __name__ == "__main__":
+    ok, total = main(sys.argv[1], "--drop" in sys.argv)
+    print(f"{ok} of {total} passed")
+    sys.exit(ok == 0 if "--drop" in sys.argv else ok < total)

@@ -1,0 +1,5 @@
+PyYAML>=6.0
+requests>=2.31
+pillow>=10
+numpy>=1.26
+pyarrow>=15

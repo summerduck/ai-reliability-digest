@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    paths-ignore: ["archive/**"]
+    paths-ignore: ["archive/**", "feed/telegram/posts/**", "feed/telegram/state.json"]
   pull_request:
-    paths-ignore: ["archive/**"]
+    paths-ignore: ["archive/**", "feed/telegram/posts/**", "feed/telegram/state.json"]
 
 jobs:
   test:
@@ -19,10 +19,10 @@ jobs:
           cache: pip
 
       - name: Install
-        run: pip install -e ".[dev]"
+        run: pip install -e ".[dev]" -r feed/telegram/requirements.txt
 
       - name: Lint
-        run: ruff check src tests
+        run: ruff check src tests feed/telegram
 
       - name: Test
         run: pytest --cov=digest --cov-report=term-missing

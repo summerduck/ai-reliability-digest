@@ -1,0 +1,155 @@
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "feed" / "telegram"))
+import article
+import check
+
+import feed
+
+TUESDAY = dt.datetime(2026, 12, 29, 13, 0, tzinfo=dt.UTC)
+QUOTE = "a sentence long enough to count as evidence, number one"
+SOURCE = f"A Title — Here\n{QUOTE}\n{QUOTE.replace('one', 'two')}\n70,000 rows, 12.46% " + "word " * 400
+
+
+def post(n=1, **kw):
+    return {"url": f"https://example.com/{n}", "title": "A Title – Here",
+            "text": "Проверили 70 000 строк, вышло 12,5%. " + "текст " * 40,
+            "evidence": [QUOTE, QUOTE.replace("one", "two")],
+            "cover": {"id": "1-2", "paper": "#a9c3d9"}, **kw}
+
+
+@pytest.fixture
+def channel(tmp_path, monkeypatch):
+    monkeypatch.setattr(feed, "D", tmp_path)
+    monkeypatch.setattr(feed, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(feed, "CHANNELS", {"work": {
+        "chat": -1, "slots": {"weekday": ["12:41", "19:41"], "weekend": []}, "below": 2}})
+    (tmp_path / "posts" / "work").mkdir(parents=True)
+    (tmp_path / "posts" / "work" / "a.yaml").write_text(yaml.safe_dump([post(1), post(2)]))
+    calls = []
+
+    def telegram(method, photo=None, **data):
+        calls.append((method, data))
+        return [] if method == "getUpdates" else {"message_id": 100 + len(calls)}
+
+    monkeypatch.setattr(feed, "telegram", telegram)
+    monkeypatch.setattr(feed, "cover_bytes", lambda p: b"jpg")
+    monkeypatch.setattr(feed, "publish", lambda m: calls.append(("publish", m)))
+    return calls
+
+
+def sent(calls):
+    return [d for m, d in calls if m == "sendPhoto"]
+
+
+@pytest.mark.parametrize("time,last,want", [
+    ("12:40", "", None),
+    ("12:41", "", "2026-12-29 12:41"),
+    ("15:00", "2026-12-29 12:41", None),
+    ("23:00", "", "2026-12-29 19:41"),  # the missed noon slot is skipped
+])
+def test_slot_due(channel, time, last, want):
+    h, m = map(int, time.split(":"))
+    assert feed.slot_due("work", TUESDAY.replace(hour=h, minute=m), last) == want
+
+
+def test_no_weekend_slots(channel):
+    assert feed.slot_due("work", dt.datetime(2027, 1, 2, 22, 0, tzinfo=dt.UTC), "") is None
+
+
+def test_tick_sends_one_post_per_slot(channel):
+    assert not feed.tick(TUESDAY)
+    assert not feed.tick(TUESDAY.replace(minute=30))
+    assert len(sent(channel)) == 1 and "example.com/1" in sent(channel)[0]["caption"]
+    feed.tick(TUESDAY.replace(hour=20))
+    assert "example.com/2" in sent(channel)[1]["caption"]
+
+
+def test_claim_is_published_before_sending(channel):
+    feed.tick(TUESDAY)
+    kinds = [m for m, _ in channel]
+    assert kinds.index("publish") < kinds.index("sendPhoto")
+
+
+def test_failed_claim_sends_nothing(channel, monkeypatch):
+    def refuse(message):
+        raise RuntimeError("someone else pushed")
+    monkeypatch.setattr(feed, "publish", refuse)
+    with pytest.raises(RuntimeError):
+        feed.tick(TUESDAY)
+    assert not sent(channel)
+
+
+def test_failed_send_is_tried_again_then_left_for_the_next_slot(channel, monkeypatch):
+    ok = feed.telegram
+
+    def down(method, photo=None, **data):
+        if method == "sendPhoto":
+            raise feed.SendError("down")
+        return ok(method, photo, **data)
+
+    monkeypatch.setattr(feed, "telegram", down)
+    assert [feed.tick(TUESDAY) for _ in range(4)] == [True, True, True, False]
+    monkeypatch.setattr(feed, "telegram", ok)
+    feed.tick(TUESDAY.replace(hour=20))
+    assert "example.com/1" in sent(channel)[0]["caption"]
+
+
+def test_empty_queue_is_reported_once(channel):
+    for hour, minute in ((13, 0), (20, 0), (20, 30)):
+        feed.tick(TUESDAY.replace(hour=hour, minute=minute))
+    feed.tick(TUESDAY.replace(day=30))
+    feed.tick(TUESDAY.replace(day=30, hour=20))
+    assert len([m for m, _ in channel if m == "sendMessage"]) == 1
+
+
+def test_reactions_are_stored(channel, monkeypatch):
+    feed.tick(TUESDAY)
+    s = json.loads(feed.STATE.read_text())
+    message = s["work"]["sent"][0]["id"]
+    monkeypatch.setattr(feed, "telegram", lambda *a, **k: [{"update_id": 5, "message_reaction_count": {
+        "chat": {"id": -1}, "message_id": message,
+        "reactions": [{"type": {"type": "emoji", "emoji": "👍"}, "total_count": 1}]}}])
+    assert feed.read_reactions(s)
+    assert s["work"]["sent"][0]["reactions"] == {"👍": 1} and s["updates"] == 6
+
+
+def test_caption_escapes_html():
+    text = feed.caption(post(title="A <b> & B", text="x < y"))
+    assert "A &lt;b&gt; &amp; B" in text and "x &lt; y" in text
+
+
+@pytest.mark.parametrize("change,problem", [
+    ({}, None),
+    ({"title": "Another title"}, "title"),
+    ({"evidence": [QUOTE, "words nobody wrote in that article, not at all"]}, "quote"),
+    ({"text": "Вышло 31%. " + "текст " * 40}, "numbers"),
+    ({"url": "http://example.com/1"}, "https"),
+    ({"cover": {}}, "cover"),
+])
+def test_check(monkeypatch, change, problem):
+    monkeypatch.setattr(article, "text", lambda url: SOURCE)
+    bad = check.problems(post(**change))
+    assert (not bad) if problem is None else any(problem in b for b in bad)
+
+
+def test_check_refuses_repeats_and_unreadable(monkeypatch):
+    monkeypatch.setattr(article, "text", lambda url: SOURCE)
+    assert check.problems(post(), {"https://example.com/1"})
+    monkeypatch.setattr(article, "text", lambda url: "a cookie wall")
+    assert check.problems(post())
+
+
+def test_real_queue_is_well_formed():
+    urls = []
+    for f in (Path(check.__file__).parent / "posts").glob("*/*.yaml"):
+        for p in yaml.safe_load(f.read_text()):
+            assert check.shape(p) == [], p["title"]
+            urls.append(p["url"])
+    assert len(urls) == len(set(urls))

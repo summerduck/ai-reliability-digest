@@ -1,0 +1,105 @@
+name: Feed collect
+
+# Claude finds and writes the week's posts on the owner's subscription (CLAUDE_CODE_OAUTH_TOKEN,
+# made with `claude setup-token`). Sunday is a second chance: a full queue is left alone.
+on:
+  schedule:
+    - cron: "17 13 * * 6"
+    - cron: "17 13 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feed-collect
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [work, life]
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: feed/telegram/requirements.txt
+      - run: pip install -q -r feed/telegram/requirements.txt
+      - name: Is the queue short?
+        id: need
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::warning::No CLAUDE_CODE_OAUTH_TOKEN secret, nothing is collected"
+          else
+            echo "${{ matrix.channel }}=$(python feed/telegram/feed.py need ${{ matrix.channel }})"
+            echo "need=$(python feed/telegram/feed.py need ${{ matrix.channel }})" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Write the posts
+        if: steps.need.outputs.need == 'yes'
+        run: |
+          npm install -g --silent @anthropic-ai/claude-code
+          feed/telegram/collect.sh ${{ matrix.channel }}
+      - uses: actions/upload-artifact@v4
+        if: steps.need.outputs.need == 'yes'
+        with:
+          name: posts-${{ matrix.channel }}
+          path: feed/telegram/posts/
+
+  # The writer reads the open web, so it can neither push nor send. This job takes only its post
+  # files, checks them again with the code from main, and commits them.
+  publish:
+    needs: write
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: feed/telegram/requirements.txt
+      - run: pip install -q -r feed/telegram/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/new
+      - name: Check again and commit
+        env:
+          NEW: ${{ runner.temp }}/new
+        run: |
+          mkdir -p "$NEW"
+          for channel in work life; do
+            for f in "$NEW/posts-$channel/$channel"/*.yaml; do
+              [ -f "$f" ] || continue
+              to=feed/telegram/posts/$channel/$(basename "$f")
+              [ -e "$to" ] && continue
+              cp "$f" "$to"
+              python feed/telegram/check.py "$to" --drop || { rm "$to"; continue; }
+              git add "$to"
+            done
+          done
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "feed: new posts"
+          git push || { git pull --rebase && git push; }
+      - name: Tell the channel when collecting failed
+        if: ${{ (failure() || needs.write.result == 'failure') && env.TELEGRAM_BOT_TOKEN != '' }}
+        run: |
+          python feed/telegram/feed.py say work "Сбор статей не прошёл: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

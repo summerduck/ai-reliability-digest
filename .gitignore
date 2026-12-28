@@ -10,5 +10,5 @@ sample-digest.html
 .pytest_cache/
 .ruff_cache/
 feed/build/sources/
-feed/telegram/.sent
 feed/telegram/covers/
+feed/telegram/.articles/

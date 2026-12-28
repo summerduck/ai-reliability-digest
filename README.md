@@ -3,7 +3,7 @@
 **Issue archive:** <https://summerduck.github.io/ai-reliability-digest/>
 
 Personal weekly news digest for the **AI Reliability & Test Automation Engineer** field.
-Every Monday morning a GitHub Actions job pulls ~45 curated RSS feeds, has Claude rank every
+On demand a GitHub Actions job pulls ~45 curated RSS feeds, has Claude rank every
 article against the target role profile, writes an analyst-style briefing (top stories, quick
 hits, weekly trends, career implications), and emails it via Gmail.
 
@@ -45,8 +45,9 @@ feeds.yaml ──▶ fetch   (feedparser, 7-day window, failures collected)
 
 ## Schedule
 
-`.github/workflows/digest.yml` runs Mondays at `0 5 * * 1` (05:00 UTC = 08:00 UTC+3 / 07:00 UTC+2).
-GitHub cron is always UTC — edit that one line to shift the time.
+The weekly run is switched off; start it from the Actions tab. To bring it back, add
+`schedule: [{cron: "0 5 * * 1"}]` under `on:` in `.github/workflows/digest.yml` (GitHub cron is UTC).
+The daily replacement is the Telegram feed in [`feed/telegram`](feed/telegram/README.md).
 
 ## Local development
 

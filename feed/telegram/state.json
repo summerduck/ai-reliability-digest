@@ -1,0 +1,86 @@
+{
+ "updates": 574356673,
+ "work": {
+  "slot": "",
+  "tries": 0,
+  "warned": false,
+  "sent": [
+   {
+    "url": "https://huggingface.co/papers/2503.15223",
+    "title": "Are “Solved Issues” in SWE-bench Really Solved Correctly? An Empirical Study",
+    "id": 7,
+    "slot": "trial"
+   },
+   {
+    "url": "https://huggingface.co/papers/2507.09089",
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "id": 9,
+    "slot": "trial"
+   },
+   {
+    "url": "https://huggingface.co/papers/2505.06120",
+    "title": "LLMs Get Lost In Multi-Turn Conversation",
+    "id": 11,
+    "slot": "trial",
+    "reactions": {
+     "👍": 1
+    }
+   }
+  ]
+ },
+ "life": {
+  "slot": "",
+  "tries": 0,
+  "warned": false,
+  "sent": [
+   {
+    "url": "https://doi.org/10.1186/1742-9994-10-80",
+    "title": "Dogs are sensitive to small variations of the Earth’s magnetic field",
+    "id": null,
+    "slot": "trial"
+   },
+   {
+    "url": "https://doi.org/10.1371/journal.pone.0032800",
+    "title": "Repeatability and Reproducibility of Decisions by Latent Fingerprint Examiners",
+    "id": null,
+    "slot": "trial"
+   },
+   {
+    "url": "https://doi.org/10.1371/journal.pone.0083676",
+    "title": "E-Readers and Visual Fatigue",
+    "id": null,
+    "slot": "trial"
+   },
+   {
+    "url": "https://doi.org/10.1038/s41598-020-73341-4",
+    "title": "Brew temperature, at fixed brew strength and extraction, has little impact on the sensory profile of drip brew coffee",
+    "id": null,
+    "slot": "trial"
+   },
+   {
+    "url": "https://doi.org/10.1371/journal.pone.0269597",
+    "title": "Emotional responses in Papua New Guinea show negligible evidence for a universal effect of major versus minor music",
+    "id": null,
+    "slot": "trial"
+   },
+   {
+    "url": "https://doi.org/10.3390/ijerph6031235",
+    "title": "How the Mid-Victorians Worked, Ate and Died",
+    "id": null,
+    "slot": "trial",
+    "reactions": {
+     "❤‍🔥": 1
+    }
+   },
+   {
+    "url": "https://doi.org/10.1371/journal.pone.0094446",
+    "title": "Syncopation, Body-Movement and Pleasure in Groove Music",
+    "id": null,
+    "slot": "trial",
+    "reactions": {
+     "👎": 1
+    }
+   }
+  ]
+ }
+}

@@ -1,10 +1,6 @@
 name: Weekly digest
 
 on:
-  schedule:
-    # Monday 05:00 UTC. GitHub cron is UTC — adjust for your timezone
-    # (05:00 UTC = 08:00 in UTC+3, 07:00 in UTC+2). Edit this one line to change.
-    - cron: "0 5 * * 1"
   workflow_dispatch:
     inputs:
       dry_run:
