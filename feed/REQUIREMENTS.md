@@ -1,0 +1,31 @@
+# Finite feed: requirements
+
+**Job:** in a bored minute, give me something interesting within a second, and stop before I get tired.
+
+| Finding | Requirement |
+|---|---|
+| Trigger is any idle minute, not a set time | Opens straight on card 1: no login, menu or topic picker |
+| Endless scrolling ends in fatigue | Exactly 10 cards, then a real end. No "load more" |
+| Limits alone don't hold | Replace the habit; no blocking or guilt |
+| Nothing sticks afterwards | One optional "thought to keep" at the end |
+| Interest is in how things work inside | Every card explains a mechanism or tests an idea |
+| Mixed card types, two languages | Stories, sound demos, interactive drawings; Russian and English |
+
+**Topics:** specialty coffee processes and physics, music theory and production, hardware (single-purpose, retro, e-ink), AI, books and notes, hypotheses.
+
+**Never show:** war, other people's success stories, productivity advice.
+
+**Out of scope:** friends' stories, comments, followers, streaks, notifications, accounts.
+
+**Every card** links its source and states its caveat.
+
+## Test: 7 days
+
+- Finished feeds ending in "fresh" or "same" rather than "tired": at least 70%.
+- Opened instead of a social app on at least 4 of 7 days.
+- At least 4 of 10 cards marked "more like this"; topics below that get replaced.
+
+Thresholds are starting guesses, not benchmarks. Stop if it isn't opened on 4 days.
+
+The prototype holds one hand-made deck, so it tests format and topics, not return visits.
+Those need a fresh deck every day.
