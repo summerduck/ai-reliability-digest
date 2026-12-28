@@ -113,3 +113,12 @@ More figure credits: `img/dog-fig1a.jpg`, `img/dog-fig1b.jpg` from Hart et al. 2
 ## Telegram version (trial)
 
 One post per article: an old engraving on coloured paper as the cover, linked original title, then two or three sentences with the main caveat. Posted silently by `feed/telegram/send.py`. The bot token is never committed.
+
+### Work channel (from 29 December 2026)
+
+- For a reader moving towards Applied AI Engineer: building on top of ready models, not training them.
+- Two posts each weekday, about 12:41 and 19:41 London time. Fewer if there are not enough good articles.
+- Per ten posts, roughly: 4 on building (agents, RAG, context, tools), 2 on evals and quality, 2 on software engineering (architecture, reliability, incidents), 2 on company cases. No test automation.
+- Take pieces with data, an experiment, code or a real incident, from about the last two months; older ones only if they stand out. No announcements, product promotion, tips lists or funding news.
+- Read the whole article before writing. Every number comes from it, and the main caveat is stated. Upvotes are not a selection criterion.
+- One file a week, `feed/telegram/week-<first day>.txt`; `send.py <file> --slot` posts the one due. General interests get a separate channel later.

@@ -20,6 +20,16 @@ ISSUES={'issue-4':{
   'victorian-plate':((2,55),'#e3a273','fill',0.3,(0.05, 0.02, 0.95, 0.98),1), # Steinlen, Théophile-Alexandre, Dans la vie, 1901
   'llm-lost':((3,305),'#92b4d8','fit',0.5,(0, 0, 1, 1),1), # Burne-Jones, Edward Coley, The works of Geoffrey Chaucer, 1896
   'groove-u':((1,155),'#dccfb9','fit',0.5,(0.03, 0.27, 0.97, 0.86),1), # Gavarni, Paul, Les symphonies de l'hiver, 1858
+},
+ 'week-2026-12-29':{
+  'durable-agents':((10,104),'#a9c3d9','fill',0.45,(0.01, 0.01, 0.99, 0.93),1), # Courcy, Frédéric de, Shipwrecked, Aventures de Robert-Robert et de son fidèle compagnon Toussaint Lavenette, n.d. (First published 1839)
+  'offline-evals':((10,112),'#e0a458','fill',0.43,(0.02, 0.01, 0.98, 0.94),0.8), # Courcy, Frédéric de, Great Judge and Little Monkey, Aventures de Robert-Robert et de son fidèle compagnon Toussaint Lavenette, n.d. (First published 1839)
+  'vertical-exploit':((4,4),'#d98a94','fill',0.5,(0.05, 0.05, 0.95, 0.94),1), # Cruikshank, George, The Burglary, Oliver Twist, vol. 2, 1839
+  'login-outage':((3,285),'#e2875f','fill',0.5,(0.015, 0.02, 0.985, 0.98),1), # Vallotton, Félix, Paris Crowd, Félix Vallotton; biographie, 1898
+  'ads-agents':((4,146),'#a8c39a','fill',0.3,(0.02, 0.02, 0.98, 0.95),0.85), # Gavarni, Paul, Scholars of Lorbrulgrud, Voyages de Gulliver (4th edition), n.d. (after 1862)
+  'context-layer':((8,198),'#d9bd6a','fill',0.12,(0.02, 0.01, 0.98, 0.98),0.85), # Keulemans, John Gerrard, Little Owl, Coloured figures of the birds of the British islands, vol. 1, 1885-1897
+  'hidden-positives':((5,210),'#9dc7b8','fill',.03,(0,0,1,1),.8), # Unknown, Indian Chameleon, Bilder-Atlas zur wissenschaftlich-populären Naturgeschichte der Wirbelthiere, 1867
+  'proof-theater':((1,102),'#c3b5dc','fit',0.5,(0, 0, 1, 1),1), # Grandville, J.-J., Puppet Dancers with Movable Joints, Un autre monde, 1844
 }}
 N='c0326990f575dee4 a511e1086f17189a ae73a77722dcbfc1 35d02b418784cb80 0ad17a1426c919f8 3cbbb7c7b88a3446 7726144afc1519a0 f77d0704c5619450 e768b38e3eb38e4d 7e18348b50d9c8a3 dc5f8380886ecc24 2e765ba2d2b35132 cf490ec155e3b8a4'.split()
 class F(io.RawIOBase):
