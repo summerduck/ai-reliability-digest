@@ -52,3 +52,28 @@ Those need a fresh deck every day.
 - Pieces are clearly separate: numbered, own colour, listed at the top, with a "next topic" line between them.
 - Each piece ends with a check that takes about a minute, works on a phone inside the page and gives an answer at once. No computer or equipment, nothing to save for later, no task list.
 - Statistics pieces are original implementations inspired by Seeing Theory, linked to the matching chapter; no code or visuals copied.
+
+## Deck 4: reading first
+
+Feedback on deck 3: the context works, but no topic list at the top, not everything should be a game, and there should be papers.
+
+What people who study interactive reading recommend, and how it is used here:
+
+| Source | Idea | In deck 4 |
+|---|---|---|
+| Bret Victor, [Explorable Explanations](https://worrydream.com/ExplorableExplanations/) | numbers in the prose react to the reader | draggable numbers inside sentences |
+| Hohman, Conlen, Heer, Chau, [Communicating with Interactive Articles](https://distill.pub/2020/communicating-with-interactive-articles/) | prediction before data, details on demand; interactivity can also distract | one optional forecast, original quotes behind a tap |
+| Archie Tse and Gregor Aisch, New York Times graphics ([Aisch's post](https://vis4.net/blog/in-defense-of-interactive-graphics)) | readers scroll; never hide the important part behind a click | the brewer cutaway follows the scroll, the forecast chart reveals itself |
+| Nicky Case, Andy Matuschak | sandboxes, questions embedded in text | considered, not used: too close to games |
+
+Rules:
+
+- An article must make full sense with nothing tapped.
+- At most two or three interactive spots per article, each inside the sentence or figure it explains.
+- Built on a primary paper that was actually read. Byline, year and link under the title.
+- Quotes are checked against the paper's text when the page is built. Values read off a figure are labelled as such.
+- Reuse original figures only under CC BY or CC0, with credit. Otherwise redraw.
+- No tasks at the end.
+- If an article is about a physical object, draw a cutaway.
+
+Figure credits: `img/brew-fig4a.jpg` and `img/brew-fig4c.jpg` from Batali et al. 2020 (CC BY 4.0, cropped), `img/groove-fig1a.jpg` from Witek et al. 2014 (CC BY, cropped).

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Десять карточек</title>
+<meta name="claude:search" content="Конечная лента из шести отдельных интерактивных историй на русском и английском: сравнение двух AI-агентов, ложные тревоги, среднее и длинный хвост, выбор скилла в Claude, тембр звука, экстракция эспрессо. В каждой вступление, игра, объяснение и минутная проверка прямо на странице с телефона: вопрос, замер реакции, угадывание звука или оттенка. Заданий на потом нет.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#141414,#ececea);--dim:light-dark(#595959,#a9a9a5);--hair:light-dark(#dcdcdc,#383838);--soft:light-dark(#f2f2f0,#222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:720px;margin:0 auto;padding-inline:20px}
+header{padding:26px 0 20px}
+h1{font:700 22px/1.2 Geologica,system-ui,sans-serif;margin:0}
+header p{margin:4px 0 0;color:var(--dim);font-size:16px}
+.hero{background:var(--f);color:var(--t);padding:26px 0 24px}
+.hero small{font-size:15px;font-weight:500}
+h2{font:700 clamp(28px,7vw,44px)/1.08 Geologica,system-ui,sans-serif;letter-spacing:-.025em;margin:6px 0 22px;text-wrap:balance}
+#end h2{margin-top:36px}
+.cap{font-size:14.5px;line-height:1.45;margin:14px 0 0}
+.body{padding-block:24px 52px}
+p{margin:0 0 1em}
+a{color:inherit;text-underline-offset:3px}
+button{font:600 15.5px/1.25 "Golos Text",system-ui,sans-serif;color:inherit;background:none;border:1.5px solid currentColor;border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero button[aria-pressed=true]{background:var(--t);color:var(--f);border-color:var(--t)}
+.open{display:block;width:100%;background:var(--ink);color:var(--bg);border-color:var(--ink);margin-top:20px;padding:14px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{margin-bottom:16px}
+.foot{margin-top:28px}.foot p{width:100%;margin:0;color:var(--dim)}
+.src{font-size:15px;line-height:1.5;color:var(--dim);margin-top:22px}
+figure{margin:28px 0;padding:18px;background:var(--soft);border-radius:14px}
+figcaption{font-weight:600;font-size:16px;line-height:1.35;margin-bottom:14px}
+figcaption span,.n{display:block;font-weight:400;font-size:14.5px;line-height:1.45;color:var(--dim);margin-top:4px}
+.n{margin:12px 0 0}
+figure .scroll{overflow-x:auto;background:#fff;border-radius:8px}
+figure img{display:block;width:100%;min-width:620px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:"Golos Text",system-ui,sans-serif;font-size:13.5px;fill:currentColor}
+[data-tip]{cursor:default}
+.b{display:grid;grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;line-height:1.3;margin:10px 0}
+.b i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--c)}
+.b i.g{background:var(--dim);opacity:.45}.b i+i{margin-top:2px}
+.b b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;line-height:1.4;margin-top:12px}
+.lg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:var(--k,transparent);box-shadow:inset 0 0 0 1.5px var(--o,transparent)}
+.grid{display:grid;grid-template-columns:repeat(39,1fr);gap:2px}
+.grid i{aspect-ratio:1;border-radius:2px;transition:background .3s}
+.seg{display:flex;gap:2px;height:28px}
+.seg i{border-radius:4px;font-style:normal;font-size:14px;line-height:28px;padding-left:8px;white-space:nowrap}
+.waf{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}.waf i{aspect-ratio:1;border-radius:3px}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:15px;line-height:1.3}
+.sim b{font-weight:600}.sim div{padding:9px 11px;border-radius:8px;min-height:40px;background:#fff2}
+.sim div.do{background:#fff;color:#8e1410;font-weight:600}.sim div.x{background:#1a0504;color:#fff;font-weight:600}.sim div.e{background:none}
+.hero svg[viewBox="0 0 360 372"],#h-wolf{max-width:440px;margin-inline:auto}
+.res{font:700 25px/1.15 Geologica,system-ui,sans-serif;margin:16px 0 0}
+pre{overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace;margin:22px 0;padding:16px;background:var(--soft);border-radius:14px}
+details{font-size:14.5px;margin-top:14px}summary{cursor:pointer;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:4px 8px 4px 0;font-weight:400;border-bottom:1px solid #8886}
+textarea{width:100%;min-height:92px;font:17px/1.5 "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid var(--dim);border-radius:10px;padding:12px;resize:vertical}
+label,.lab{display:block;font-weight:600;margin:22px 0 8px}
+#note{color:var(--dim);min-height:1.6em;margin-top:14px}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#141414;color:#fff;font-size:14.5px;line-height:1.35;padding:8px 11px;border-radius:8px;max-width:240px;box-shadow:0 0 0 1px #fff4;white-space:pre-line}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--t);background:none;cursor:pointer}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:500;font-size:15.5px;margin:10px 0 0}.ctl b{font-variant-numeric:tabular-nums}
+.say{font-size:16px;line-height:1.45;margin:14px 0 0;min-height:2.9em}
+.ag{margin:0 0 16px}.ag p{display:flex;justify-content:space-between;margin:0 0 6px;font-weight:600}
+.tr{position:relative;height:26px;border-radius:6px;background:#fff3}.tr i{position:absolute;top:0;bottom:0;border-radius:6px;background:#ffd84a}.tr u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#fff}.tr s{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:#ff8fb0}
+.ax{display:flex;justify-content:space-between;font-size:14px;margin-top:5px}
+.dots{display:grid;grid-template-columns:repeat(40,1fr);gap:2px}.dots i{aspect-ratio:1;border-radius:50%}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius:10px}
+.sk{display:grid;gap:8px}.sk div{padding:12px 14px;border-radius:10px;border:1.5px solid currentColor;opacity:.8}.sk div.on{background:var(--t);color:var(--f);opacity:1}.sk b{display:block}.sk span{font-size:15px;line-height:1.4;display:block}
+.eq{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:12px 0 6px}.eq div{text-align:center;font-size:14px}.eq input{writing-mode:vertical-lr;direction:rtl;width:100%;height:120px}
+.try{background:var(--f);color:var(--t);border-radius:14px;padding:18px;margin:26px 0 0}.try h3{font:700 20px/1.2 Geologica,system-ui,sans-serif;margin:0 0 4px}.try .w{font-size:15px;margin:0 0 10px}.try ol{margin:0 0 14px;padding-left:22px}.try li{margin:5px 0}.try code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.try button[aria-pressed=true]{background:var(--t);color:var(--f);border-color:var(--t)}
+.fld{display:grid;gap:4px;margin:12px 0}.fld label{margin:0;font-size:15.5px}.fld input,.fld textarea{width:100%;font:16px/1.45 "Golos Text",system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--dim);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#mine li{margin:6px 0}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}nav a{background:var(--f);color:var(--t);border-radius:10px;padding:12px;min-height:64px;font-weight:600;font-size:15.5px;line-height:1.25;text-decoration:none}
+article{scroll-margin-top:0;margin-top:64px}article:first-child{margin-top:12px}#end{margin-top:20px}
+.intro{font-size:17px;line-height:1.5;margin:-8px 0 14px}.do{font-weight:600;font-size:17px;line-height:1.45;margin:0 0 20px}
+.body h3{font:700 22px/1.2 Geologica,system-ui,sans-serif;margin:0 0 12px}
+.try{margin-top:32px}.try p{margin:0 0 12px}.try .row{margin:12px 0}.try .ans{font-weight:500;margin:12px 0 0}.try .ans:empty{display:none}
+.try button[disabled]{opacity:.65;cursor:default}
+.try .opt{display:grid;gap:8px}.try .opt button{text-align:left;font-weight:500}.try .opt button.ok{background:var(--t);color:var(--f);opacity:1}
+.pad{display:block;width:100%;min-height:150px;font-size:20px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.pad.go{background:#c41230;color:#fff;border-color:#c41230}
+.cups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cups button{aspect-ratio:1;border-radius:50%;border:5px solid #fff;padding:0}
+.nx{margin:28px 0 0;font-size:16px}
+@media(max-width:340px){nav{grid-template-columns:1fr}}
+</style></head><body>
+<header class="in"><h1>Третий выпуск</h1><p>Шесть отдельных историй, между собой они не связаны. В каждой три части: сначала игра, потом объяснение, потом проверка на минуту. Всё делается здесь, с телефона.</p></header><main>
+
+<article id="ab-game" lang="ru" style="--f:#2430d8;--t:#fff;--c:light-dark(#2430d8,#8f97ff)"><div class="hero"><div class="in"><small>1 из 6. Статистика, эвалы</small><h2>Какой агент лучше?</h2><p class="intro">Два AI-агента решают одни и те же задачи. Один справляется чаще, но насколько, неизвестно: видно только, сколько попыток удалось. Так сравнивают модели и промпты.</p><p class="do">Нажимай «+10 прогонов», смотри на полосы и выбери, кто лучше. Чем меньше прогонов тебе хватит, тем лучше.</p><div id="ab"></div><p class="cap">Синяя черта: сколько получилось в твоих прогонах. Жёлтая полоса: где, скорее всего, находится настоящее значение.</p><br>
+<div class="row" id="ab-b"><button data-run="10">+10 прогонов</button><button data-run="100">+100</button><button data-win="0">Лучше A</button><button data-win="1">Лучше B</button><button data-new hidden>Новая пара</button></div>
+<p class="say" id="ab-s" role="status"></p></div></div>
+<div class="in body"><h3>Что тут произошло</h3><p>Пока прогонов мало, жёлтые полосы широкие и перекрываются. Лидер в этот момент может оказаться лидером случайно. С каждым прогоном полосы сужаются, и рано или поздно расходятся.</p><p>Сужаются они медленно. Если прошло 14 попыток из 20, настоящая доля успеха может быть и 48%, и 85%. Чтобы уверенно отличить агента с 75% от агента с 70%, нужно около 1250 прогонов на каждого.</p><p>Поэтому к рейтингам моделей, где соседей разделяет один процент, стоит относиться спокойно. Сначала посмотри, на скольких задачах их сравнивали.</p>
+<div class="try"><h3>Проверь себя: один вопрос</h3><p>Коллега пишет: «Новый промпт прошёл 18 раз из 20, старый 15 из 20. Переключаемся?» Что ответишь?</p><div class="opt" data-quiz="ab"><button data-o="0">Да, новый явно лучше</button><button data-o="1">Пока непонятно, нужно больше прогонов</button><button data-o="2">Нет, они одинаковые</button></div><p class="ans" role="status"></p></div>
+<div class="src">По мотивам главы <a href="https://seeing-theory.brown.edu/frequentist-inference/index.html" target="_blank" rel="noopener">Frequentist Inference</a> на Seeing Theory. Интервалы Уилсона, случайность честная.</div>
+<div class="row foot" lang="ru"><p>Стоило времени?</p><button data-v="worth" aria-pressed="false">Да</button><button data-v="not" aria-pressed="false">Нет</button></div><p class="nx" lang="ru">Дальше другая тема: <a href="#false-alarm">Когда верить тревоге</a></p></div></article>
+
+<article id="false-alarm" lang="ru" style="--f:#dcd5ff;--t:#1c1147;--c:#5a35d6"><div class="hero"><div class="in"><small>2 из 6. Байес, тесты</small><h2>Тревога сработала. Верить?</h2><p class="intro">Представь автоматическую проверку, которая смотрит каждое изменение в коде и кричит, если видит баг. Она ловит 90% багов и редко ошибается. Насколько ей верить, когда она закричала?</p><p class="do">Каждая точка это одно изменение, всего их 1000. Подвигай ползунки и следи за последней строкой: сколько тревог настоящие.</p><div class="dots" id="dots" role="img" aria-label="Тысяча изменений, раскрашенных по результату проверки"></div>
+<div class="lg"><span style="--k:#5a35d6">баг, пойман</span><span style="--k:#1c1147">баг, пропущен</span><span style="--k:#e8447a">ложная тревога</span><span style="--k:#fff">чисто</span></div>
+<div class="ctl"><label for="b-p">Диффы с багом <b id="o-p"></b></label><input type="range" id="b-p" min="1" max="50" value="2"><label for="b-s">Сколько багов ловит проверка <b id="o-s"></b></label><input type="range" id="b-s" min="10" max="100" value="90"><label for="b-f">Ложно ругается на чистые <b id="o-f"></b></label><input type="range" id="b-f" min="0" max="30" value="5"></div>
+<p class="say" id="b-r" role="status"></p></div></div>
+<div class="in body"><h3>Что тут произошло</h3><p>В начальном положении проверка ловит почти все баги, но настоящих среди тревог всего около четверти. Дело в том, что изменений без багов намного больше. Проверка ошибается на них редко, всего в 5% случаев, но 5% от 980 это 49 ложных тревог. А настоящих багов нашлось 18.</p><p>Если научить её ловить 100% багов, почти ничего не изменится. А если снизить ложные срабатывания с 5% до 1%, настоящими станут почти две трети тревог.</p><p>То же верно для любых поисков редкого: спам-фильтров, антифрода, датчиков дыма. Чем реже событие, тем важнее, как часто сигнал врёт, а не сколько он ловит.</p>
+<div class="try"><h3>Проверь себя: угадай число</h3><p>Банк ищет мошеннические платежи. Их 1 на 100. Система ловит 99% из них и ошибочно блокирует 1% обычных. Твой платёж заблокировали. С какой вероятностью он и правда мошеннический?</p><div class="ctl"><label for="gs">Твоя догадка <b id="o-gs">80%</b></label><input type="range" id="gs" min="0" max="100" value="80"></div><div class="row"><button data-guess>Проверить</button></div><p class="ans" role="status"></p></div>
+<div class="src">По мотивам главы <a href="https://seeing-theory.brown.edu/bayesian-inference/index.html" target="_blank" rel="noopener">Bayesian Inference</a> на Seeing Theory. Числа в примере придуманы, расчёт точный.</div>
+<div class="row foot" lang="ru"><p>Стоило времени?</p><button data-v="worth" aria-pressed="false">Да</button><button data-v="not" aria-pressed="false">Нет</button></div><p class="nx" lang="ru">Дальше другая тема: <a href="#draw-dist">Почему среднее обманывает</a></p></div></article>
+
+<article id="draw-dist" lang="ru" style="--f:#ffcf33;--t:#17130a;--c:#c41230"><div class="hero"><div class="in"><small>3 из 6. Распределения</small><h2>Почему среднее обманывает</h2><p class="intro">Среднее время ответа сайта, средний чек, средняя оценка: средние числа ведут себя странно предсказуемо, даже если исходные данные выглядят как угодно.</p><p class="do">Нарисуй сверху любые данные или возьми готовые. Потом нажми «Ещё 500»: страница 500 раз возьмёт из них несколько случайных чисел и отметит внизу их среднее.</p><p style="margin:0 0 8px;font-weight:600">Рисуй пальцем прямо здесь</p><canvas id="dr" height="150" tabindex="0" aria-label="Поле для рисования распределения. Готовые формы есть на кнопках ниже"></canvas>
+<div class="row" style="margin:10px 0"><button data-shape="two">Две горы</button><button data-shape="tail">Длинный хвост</button><button data-shape="flat">Ровное</button></div>
+<div class="ctl"><label for="cl-n">Сколько значений усреднять <b id="o-n"></b></label><input type="range" id="cl-n" min="1" max="50" value="10"></div>
+<div class="row"><button data-smp="1">Одно среднее</button><button data-smp="500">Ещё 500</button><button data-smp="0">Очистить</button></div>
+<canvas id="cl" height="170" style="margin-top:12px;cursor:default" role="img" aria-label="Гистограмма средних"></canvas><p class="say" id="cl-s" role="status"></p></div></div>
+<div class="in body"><h3>Что тут произошло</h3><p>Почти любой рисунок сверху даёт внизу одну и ту же форму, колокол. Высокие и низкие числа в каждой горсти уравновешивают друг друга, поэтому средние собираются около центра. Это называется центральной предельной теоремой.</p><p>Поставь усреднение на 1, и внизу появится копия твоего рисунка. Увеличивай, и колокол будет становиться всё уже.</p><p>Отсюда и ловушка. Нажми «Длинный хвост»: большинство значений маленькие, но изредка попадаются огромные. Так часто выглядит время загрузки страниц. После усреднения огромных уже не видно, хотя именно эти люди и ждали дольше всех. Поэтому смотрят ещё на медиану и на самые медленные случаи.</p>
+<div class="try"><h3>Проверь на себе: реакция</h3><p>Семь попыток, меньше минуты. Нажми на поле и жди. Когда оно станет красным, нажми снова как можно быстрее.</p><button class="pad" id="pad">Начать</button><p class="ans" role="status"></p></div>
+<div class="src">По мотивам главы <a href="https://seeing-theory.brown.edu/probability-distributions/index.html" target="_blank" rel="noopener">Probability Distributions</a> на Seeing Theory.</div>
+<div class="row foot" lang="ru"><p>Стоило времени?</p><button data-v="worth" aria-pressed="false">Да</button><button data-v="not" aria-pressed="false">Нет</button></div><p class="nx" lang="ru">Дальше другая тема: <a href="#skill-anatomy">Как Claude выбирает скилл</a></p></div></article>
+
+<article id="skill-anatomy" lang="en" style="--f:#c9281f;--t:#fff;--c:#c9281f"><div class="hero"><div class="in"><small>4 of 6. Claude, tooling</small><h2>How Claude picks a skill</h2><p class="intro">A skill is a set of instructions you save once so that Claude can reuse them, say, how your team investigates a failing test. You may have dozens. Claude does not read them all up front, so how does it find the right one?</p><p class="do">Tap the three buttons in order. White blocks are what Claude has read by that point.</p><div class="row sw"><button data-k="0" aria-pressed="true">Session starts</button><button data-k="1" aria-pressed="false">A request matches</button><button data-k="2" aria-pressed="false">A step needs detail</button></div>
+<div class="sk" id="sk"><div><b>Name and description</b><span>Every installed skill, roughly 100 tokens each</span></div><div><b>The body of SKILL.md</b><span>Your instructions; Anthropic suggests under 500 lines</span></div><div><b>Bundled files</b><span>references/, scripts/, assets/, opened one at a time</span></div></div><p class="say" id="sk-s" role="status"></p></div></div>
+<div class="in body"><h3>What just happened</h3><p>At the start Claude sees only a name and a short description of each skill. It’s like looking at book spines on a shelf. When your request resembles a description, Claude opens that skill and reads the instructions. Extra files stay closed until a step needs one.</p><p>That keeps dozens of skills cheap to have around. It also means a good skill with a vague description may never be opened. The description has to say what the skill does and when to use it, in words close to the ones people type.</p>
+<div class="try"><h3>Try it: be Claude for a minute</h3><p id="sq-r"></p><div class="opt" id="sq"></div><p class="ans" role="status"></p></div>
+<div class="src">Based on Anthropic’s <a href="https://claude.com/blog/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Equipping agents for the real world with Agent Skills</a> and the <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">platform docs</a>.</div>
+<div class="row foot" lang="ru"><p>Стоило времени?</p><button data-v="worth" aria-pressed="false">Да</button><button data-v="not" aria-pressed="false">Нет</button></div><p class="nx" lang="ru">Дальше другая тема: <a href="#timbre">Из чего сделан звук</a></p></div></article>
+
+<article id="timbre" lang="en" style="--f:#0b5a55;--t:#fff;--c:#0b7a72"><div class="hero"><div class="in"><small>5 of 6. Sound design</small><h2>What a sound is made of</h2><p class="intro">A flute and a guitar can play the same note and still sound different. That difference is called timbre, and much of it comes down to a recipe: how much of each higher tone is mixed in with the main one. Synthesizers let you edit the recipe directly.</p><p class="do">Press Square, then Saw, and listen. Then press “Hear target” and move the sliders until the white curve matches the orange one. Turn silent mode off first.</p><svg id="wv" height="130" role="img" aria-label="Target waveform and yours"></svg>
+<div class="lg"><span style="--k:#ff9a62">target</span><span style="--k:#fff">yours</span></div>
+<div class="eq" id="eq"></div><div class="row"><button data-snd="t">Hear target</button><button data-snd="m">Hear yours</button><button data-nt>New target</button></div>
+<div class="row" style="margin-top:8px"><button data-pre="sq">Square</button><button data-pre="saw">Saw</button><button data-pre="org">Organ</button></div><p class="say" id="tb-s" role="status"></p><p class="cap">Slider 1 is the note itself. Slider 2 is a tone twice as high, slider 3 three times as high, and so on.</p></div></div>
+<div class="in body"><h3>What just happened</h3><p>The pitch never changed while you moved the sliders. The main tone stayed at 110 Hz, and you were only changing how loud the tones above it were. These are called harmonics, and the ear blends them into one sound.</p><p>A saw contains every harmonic, so it sounds bright and buzzy. A square contains only the odd ones, 1, 3, 5, 7, and sounds hollow, a bit like a clarinet. Many synth basses and pads start from one of these two, and a filter then removes some of the top.</p>
+<div class="try"><h3>Try it: square or saw?</h3><p>Five sounds, by ear only. Play each one as many times as you like.</p><div class="row"><button data-ear="p">Play sound</button><button data-ear="sq">Square</button><button data-ear="saw">Saw</button></div><p class="ans" role="status"></p></div>
+<div class="src">Written for this feed. Phase is ignored here, and the ear mostly ignores it too in steady tones like these.</div>
+<div class="row foot" lang="ru"><p>Стоило времени?</p><button data-v="worth" aria-pressed="false">Да</button><button data-v="not" aria-pressed="false">Нет</button></div><p class="nx" lang="ru">Дальше другая тема: <a href="#espresso-calc">Крепость и экстракция кофе</a></p></div></article>
+
+<article id="espresso-calc" lang="ru" style="--f:#3a1c11;--t:#fff;--c:light-dark(#1f7fb8,#7fd4ff)"><div class="hero"><div class="in"><small>6 из 6. Кофе</small><h2>Крепкий и экстрагированный: в чём разница</h2><p class="intro">Про эспрессо говорят «крепкий» и «переэкстрагированный», будто это одно и то же. На деле это две разные величины: сколько кофе растворено в чашке и какую часть молотого кофе вода успела забрать.</p><p class="do">Подвигай ползунки и смотри на оранжевую точку. Вверх значит крепче, вправо значит больше взято из зерна.</p><div id="ex" data-label="Экстракция и концентрация"></div>
+<div class="ctl"><label for="e-d">Кофе, г <b id="o-d"></b></label><input type="range" id="e-d" min="14" max="22" step="0.5" value="18"><label for="e-y">Напиток, г <b id="o-y"></b></label><input type="range" id="e-y" min="18" max="60" value="36"><label for="e-t">Концентрация (TDS), % <b id="o-t"></b></label><input type="range" id="e-t" min="5" max="14" step="0.1" value="10"></div><p class="say" id="e-s" role="status"></p></div></div>
+<div class="in body"><h3>Что тут произошло</h3><p>Концентрация (TDS) это крепость: доля растворённого кофе в напитке. Экстракция это доля сухого кофе, которая перешла в чашку. Можно получить крепкий эспрессо с низкой экстракцией, если пролить мало воды: он будет густым и, скорее всего, кислым.</p><p>Связаны они так: концентрация × вес напитка ÷ вес кофе. Светлая полоса, 18–22%, это распространённый ориентир, а не правило.</p><p>Голубые точки взяты из исследования, где в зёрна перед помолом добавляли немного воды. Кофе и напитка было поровну, 18 и 45 г, но с водой экстракция вышла около 23% вместо 19%. Проценты я посчитала по числам из статьи.</p>
+<div class="try"><h3>Проверь себя: найди лишнюю чашку</h3><p>Так проверяют дегустаторов: две чашки одинаковые, одна отличается. Здесь вместо вкуса цвет. Шесть раундов, разница всё меньше. Нажми на ту, что светлее.</p><div class="cups" id="cups"></div><p class="ans" role="status"></p></div>
+<div class="src">Méndez Harper, Bumbaugh, Hendon, iScience, 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11402325/" target="_blank" rel="noopener">Статья</a></div>
+<div class="row foot" lang="ru"><p>Стоило времени?</p><button data-v="worth" aria-pressed="false">Да</button><button data-v="not" aria-pressed="false">Нет</button></div><p class="nx" lang="ru">Это была последняя история.</p></div></article>
+<article id="end"><div class="in body"><h2>На этом всё</h2><p>Доделывать ничего не нужно.</p>
+<label for="thought">Если что-то хочется запомнить, запиши здесь</label><textarea id="thought"></textarea>
+<p class="lab" id="ml">Как ты сейчас?</p><div class="row" role="group" aria-labelledby="ml"><button data-m="fresh">Бодро</button><button data-m="same">Как было</button><button data-m="tired">Устала</button></div>
+<p id="note" role="status"></p><p><a href="deck-2.html">Второй выпуск</a>, <a href="deck-1.html">первый выпуск</a></p></div></article>
+</main>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pc=v=>Math.round(v*100)+'%',ru=(v,d=1)=>v.toFixed(d).replace('.',',');
+const pick=b=>{for(const x of $$('button',b.parentElement))x.setAttribute('aria-pressed',x===b)};
+
+// storage: this browser first, the artifact database when available
+const K='ten-cards-3';
+let st={votes:{},thought:'',mood:null};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch{}
+const local=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const sid='s'+Date.now(),dwell={},plays={};
+let db=null,q=Promise.resolve();
+const put=(p,d)=>{local();q=q.then(async()=>{if(db)await db.doc(p).set({...d,deck:3,at:new Date().toISOString()})}).catch(()=>{$('#note').textContent='Сохранилось только в этом браузере.'})};
+const session=()=>put('sessions/'+sid,{mood:st.mood,thought:st.thought,plays:{...plays},dwell:{...dwell}});
+
+// 1. two agents
+const wil=(k,n)=>{if(!n)return[0,1];const z=1.96,p=k/n,d=1+z*z/n,c=(p+z*z/2/n)/d,h=z*Math.sqrt(p*(1-p)/n+z*z/4/n/n)/d;return[Math.max(0,c-h),Math.min(1,c+h)]};
+let g,score={r:0,n:0};
+const fresh=()=>{const lo=.5+Math.random()*.3,d=.05+Math.random()*.12,p=Math.random()<.5?[lo,lo+d]:[lo+d,lo];g={p,k:[0,0],n:0,end:false}};
+const ab=()=>{
+  $('#ab').innerHTML=[0,1].map(i=>{const[a,b]=wil(g.k[i],g.n);return`<div class="ag"><p><span>Агент ${'AB'[i]}</span><span>${g.n?`${g.k[i]} из ${g.n}, ${pc(g.k[i]/g.n)}`:'ещё не запускали'}</span></p><div class="tr">${g.n?`<i style="left:${a*100}%;width:${(b-a)*100}%"></i><u style="left:${g.k[i]/g.n*100}%;background:#2430d8"></u>`:''}${g.end?`<s style="left:${g.p[i]*100}%"></s>`:''}</div></div>`}).join('')+'<div class="ax"><span>0%</span><span>доля успеха</span><span>100%</span></div><br>';
+  for(const b of $$('#ab-b button'))b.hidden=('new' in b.dataset)!==g.end;
+  if(!g.end)$('#ab-s').textContent=g.n?'Продолжай или выбирай, когда уверена.':'Один из них лучше. Запускай, пока не решишь, и постарайся потратить поменьше прогонов.';
+};
+const win=i=>{if(!g.n){$('#ab-s').textContent='Сначала запусти хотя бы десять раз.';return}
+  g.end=true;const[a,b]=g.p,ok=g.p[i]>g.p[1-i];score.n++;score.r+=ok;ab();
+  const need=Math.ceil(7.84*(a*(1-a)+b*(1-b))/(a-b)**2/10)*10;
+  $('#ab-s').textContent=`${ok?'Верно':'Нет'}: у A на самом деле ${pc(a)}, у B ${pc(b)} (розовые метки). Ты потратила ${g.n} прогонов на каждого. Чтобы замечать такую разницу в 8 случаях из 10, нужно около ${need}. Счёт: ${score.r} из ${score.n}.`};
+fresh();ab();
+
+// 2. base rates
+const val=id=>+$('#'+id).value;
+const bayes=()=>{const p=val('b-p')/100,s=val('b-s')/100,f=val('b-f')/100,bug=Math.round(p*1000),hit=Math.round(bug*s),fa=Math.round((1000-bug)*f);
+  $('#o-p').textContent=pc(p);$('#o-s').textContent=pc(s);$('#o-f').textContent=pc(f);
+  $('#dots').innerHTML=R(1000,i=>`<i style="background:${i<hit?'#5a35d6':i<bug?'#1c1147':i<bug+fa?'#e8447a':'#fff'}"></i>`);
+  $('#b-r').textContent=hit+fa?`Из 1000 диффов тревога на ${hit+fa}, настоящих багов среди них ${hit}. Значит, верить стоит в ${pc(hit/(hit+fa))} случаев. Пропущено: ${bug-hit}.`:'Проверка молчит.'};
+bayes();
+
+// 3. draw a distribution
+const B=30;let w=[],means=[];
+const shapes={two:i=>Math.exp(-((i-6)**2)/8)+.7*Math.exp(-((i-23)**2)/8),tail:i=>Math.exp(-i/4.5),flat:()=>.6};
+const setShape=k=>{const a=Array.from({length:B},(_,i)=>shapes[k](i)),m=Math.max(...a);w=a.map(v=>v/m*.92);means=[]};
+const cv=(c,f)=>{const W=c.clientWidth,H=+c.dataset.h||(c.dataset.h=c.height),d=devicePixelRatio||1;if(!W)return;c.width=W*d;c.height=H*d;c.style.height=H+'px';const x=c.getContext('2d');x.scale(d,d);f(x,W,+H)};
+const stats=()=>{const t=w.reduce((a,b)=>a+b,0),m=w.reduce((a,b,i)=>a+b*(i+.5),0)/t,v=w.reduce((a,b,i)=>a+b*(i+.5-m)**2,0)/t;return{t,m,sd:Math.sqrt(v)}};
+const drawTop=()=>cv($('#dr'),(x,W,H)=>{x.fillStyle='#fff6d6';x.fillRect(0,0,W,H);x.fillStyle='#17130a';w.forEach((v,i)=>x.fillRect(i*W/B+1,H-v*H,W/B-2,v*H))});
+const drawBot=()=>cv($('#cl'),(x,W,H)=>{x.fillStyle='#fff6d6';x.fillRect(0,0,W,H);const bins=Array(60).fill(0);means.forEach(m=>bins[clamp(Math.floor(m*2),0,59)]++);const mx=Math.max(6,...bins);x.fillStyle='#c41230';bins.forEach((c,i)=>{const h=c/mx*(H-14);x.fillRect(i*W/60+.5,H-h,W/60-1,h)});
+  if(means.length>1){const{m,sd}=stats(),s=sd/Math.sqrt(val('cl-n'));if(s>.05){x.strokeStyle='#17130a';x.lineWidth=2;x.beginPath();for(let i=0;i<=200;i++){const u=i/200*B,y=means.length*.5*Math.exp(-((u-m)**2)/2/s/s)/s/Math.sqrt(2*Math.PI)/mx*(H-14);x[i?'lineTo':'moveTo'](u/B*W,H-y)}x.stroke()}}});
+const dist=()=>{drawTop();drawBot();$('#o-n').textContent=val('cl-n');$('#cl-s').textContent=means.length?`Средних: ${means.length}. Чёрная линия это колокол, который обещает теорема.`:'Нажми «Ещё 500», и снизу появится гистограмма средних.'};
+const sample=n=>{if(!n){means=[];dist();return}const{t}=stats(),k=val('cl-n');for(let j=0;j<n;j++){let s=0;for(let i=0;i<k;i++){let r=Math.random()*t,b=0;while(b<B-1&&(r-=w[b])>0)b++;s+=b+Math.random()}means.push(s/k)}if(means.length>2e4)means=means.slice(-2e4);dist()};
+setShape('two');
+{let last=null;const c=$('#dr'),at=e=>{const r=c.getBoundingClientRect(),i=clamp(Math.floor((e.clientX-r.left)/r.width*B),0,B-1),v=clamp(1-(e.clientY-r.top)/r.height,.01,1);const a=last??i;for(let j=Math.min(a,i);j<=Math.max(a,i);j++)w[j]=v;last=i;means=[];dist()};
+c.addEventListener('pointerdown',e=>{last=null;c.setPointerCapture(e.pointerId);at(e);played(c)});c.addEventListener('pointermove',e=>{if(e.buttons)at(e)})}
+
+// 4. skill anatomy
+const says=['Claude knows the skill exists and nothing about how it works.','The request looks like the description, so the instructions are read.','Step two says “see references/ci.md”, so that one file is opened.'];
+const layer=k=>{$$('#sk>div').forEach((d,i)=>d.classList.toggle('on',i<=k));$('#sk-s').textContent=says[k]};layer(0);
+// 5. additive synthesis
+const pre={sq:[100,0,35,0,20,0,15,0],saw:[100,50,35,25,20,15,15,10],org:[100,80,0,60,0,0,0,40]};
+let me=[100,0,0,0,0,0,0,0],tg;
+const newT=()=>{tg=[100,...Array.from({length:7},()=>Math.random()<.4?0:25*(1+Math.floor(Math.random()*4)))];if(!tg.slice(1).some(Boolean))tg[2]=75};newT();
+$('#eq').innerHTML=me.map((v,i)=>`<div><input type="range" min="0" max="100" step="5" value="${v}" data-h="${i}" aria-label="Harmonic ${i+1}" aria-orientation="vertical">${i+1}</div>`).join('');
+const path=(a,W,H)=>{const y=[];for(let i=0;i<=240;i++)y.push(a.reduce((s,v,n)=>s+v/100*Math.sin(2*Math.PI*2*(n+1)*i/240),0));const m=Math.max(.01,...y.map(Math.abs));return y.map((v,i)=>`${i?'L':'M'}${(i/240*W).toFixed(1)} ${(H/2-v/m*(H/2-6)).toFixed(1)}`).join('')};
+const timb=()=>{const e=$('#wv'),W=e.clientWidth||340;e.setAttribute('viewBox',`0 0 ${W} 130`);e.innerHTML=`<path d="M0 65H${W}" stroke="#fff3"/><path d="${path(tg,W,130)}" fill="none" stroke="#ff9a62" stroke-width="3"/><path d="${path(me,W,130)}" fill="none" stroke="#fff" stroke-width="2"/>`;
+  const m=Math.round(100-me.reduce((s,v,i)=>s+Math.abs(v-tg[i]),0)/8);$('#tb-s').textContent=m>=99?'Exact match. Take a new target and try it without looking at the curve.':`Match: ${m}%.`};
+let ctx,live,osc=[];
+const sound=a=>{
+  ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();const t=ctx.currentTime;
+  live?.gain.cancelScheduledValues(t);live?.gain.setTargetAtTime(0,t,.02);
+  const g=ctx.createGain(),sum=a.reduce((x,y)=>x+y,0)||1;live=g;g.connect(ctx.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.03);g.gain.setValueAtTime(.3,t+2);g.gain.linearRampToValueAtTime(0,t+2.4);
+  a.forEach((v,i)=>{if(!v)return;const o=ctx.createOscillator(),x=ctx.createGain();o.frequency.value=110*(i+1);x.gain.value=v/sum;o.connect(x).connect(g);o.start(t);o.stop(t+2.5)})};
+
+// 6. espresso
+const esp=()=>{const d=val('e-d'),y=val('e-y'),t=val('e-t'),e=t*y/d;$('#o-d').textContent=ru(d);$('#o-y').textContent=y;$('#o-t').textContent=ru(t);
+  const el=$('#ex'),W=el.clientWidth||340,X=v=>32+(clamp(v,10,30)-10)/20*(W-46),Y=v=>12+(14-v)/9*200;
+  el.innerHTML=`<svg viewBox="0 0 ${W} 250" height="250" role="img" aria-label="${el.dataset.label}"><rect x="${X(18)}" y="12" width="${X(22)-X(18)}" height="200" fill="#fff2"/><text x="${X(20)}" y="28" text-anchor="middle">18–22</text>${[5,8,11,14].map(v=>`<path d="M32 ${Y(v)}H${W}" stroke="#fff3"/><text x="0" y="${Y(v)+5}">${v}%</text>`).join('')}${[10,15,20,25,30].map(v=>`<text x="${X(v)}" y="236" text-anchor="${v==30?'end':'middle'}">${v}%</text>`).join('')}<circle cx="${X(19.4)}" cy="${Y(7.76)}" r="6" fill="none" stroke="#7fd4ff" stroke-width="2.5"/><text x="${X(19.4)-10}" y="${Y(7.76)+5}" text-anchor="end">без воды</text><circle cx="${X(22.6)}" cy="${Y(9.05)}" r="6" fill="#7fd4ff"/><text x="${X(22.6)+11}" y="${Y(9.05)+5}">с водой</text><circle cx="${X(e)}" cy="${Y(t)}" r="9" fill="#ffb03a" stroke="#3a1c11" stroke-width="2"/></svg>`;
+  $('#e-s').textContent=`Растворилось ${ru(e)}% кофе, это ${ru(t*y/100)} г из ${ru(d)}.${e>30?' Столько на практике из зёрен не достать: проверь числа.':e<18?' Ниже привычного ориентира.':e>22?' Выше привычного ориентира.':' В пределах привычного ориентира.'} По горизонтали экстракция, по вертикали концентрация.`};
+// minute checks, all inside the page; nothing is kept for later
+const say=(el,t)=>{$('.ans',el.closest('.try')).textContent=t};
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const abA=['Рано. ','Верно. ','Тоже рано: одинаковость двадцать прогонов не доказывают. '];
+const sqs=[['“This test passes on my laptop but dies in CI every third run.” Which skill would you open?',['Helps with tests.','Finds the cause of flaky tests. Use when a test passes on retry or fails only in CI.'],1,'The second one repeats the user’s situation almost word for word. The first could mean anything.'],
+['“Add a test for the login page.” Which one?',['Writes new Playwright tests. Use when asked to cover a page or a user flow.','Everything about testing. Use for any work with tests.'],0,'The broad one matches too, and that is its problem: it would open for every request that mentions tests.'],
+['“Why is checkout red again? It was green an hour ago.” Nobody wrote “flaky” here.',['Finds the cause of flaky tests. Use when a test is flaky.','Finds the cause of flaky tests. Use when a test fails now and then, or was green and turned red without a code change.'],1,'People describe symptoms. A description that lists symptoms is easier to match than one that repeats its own name.']];
+let sq=0,sqk=0;
+const sqShow=()=>{const[t,o]=sqs[sq];$('#sq-r').textContent=`Request ${sq+1} of 3. ${t}`;const box=$('#sq');box.textContent='';o.forEach((x,i)=>{const b=document.createElement('button');b.dataset.sq=i;b.textContent=x;box.append(b)})};sqShow();
+let rt=[],pst=0,pt0,pT;const pad=$('#pad');
+const hit=()=>{
+  if(pst===0){if(rt.length>=7)rt=[];say(pad,'');pst=1;pad.textContent='Жди красного';pT=setTimeout(()=>{pst=2;pad.classList.add('go');pad.textContent='Жми!';requestAnimationFrame(()=>{pt0=performance.now()})},1000+Math.random()*2200);pt0=null;return}
+  if(pst===1){clearTimeout(pT);pst=0;pad.textContent='Рано. Нажми, чтобы повторить';return}
+  if(pt0===null)return;
+  rt.push(Math.round(performance.now()-pt0));pad.classList.remove('go');pst=0;const l=rt[rt.length-1];
+  if(rt.length<7){pad.textContent=`${l} мс. Осталось ${7-rt.length}, нажми`;return}
+  const a=Math.round(rt.reduce((x,y)=>x+y,0)/7),m=med(rt),w=Math.max(...rt);pad.textContent='Ещё раз';played(pad);
+  say(pad,`По попыткам: ${rt.join(', ')} мс. Среднее ${a}, медиана ${m}, самая медленная ${w}. ${a-m>12?'Среднее выше медианы: его утянули вверх медленные попытки. Так и ведёт себя длинный хвост.':m-a>12?'Среднее ниже медианы: в этот раз выделились быстрые попытки.':'Среднее и медиана почти совпали: заметного хвоста за семь попыток не появилось. Отвлекись на одной, и он появится.'}`)};
+pad.addEventListener('pointerdown',e=>{e.preventDefault();hit()});
+pad.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();hit()}});
+let ear=null,en=0,ek=0;
+const next=()=>{ear=Math.random()<.5?'sq':'saw'};next();
+const gaps=[16,12,9,7,5,4];let cr=0,ck=0,odd=0;
+const cups=()=>{odd=Math.floor(Math.random()*3);$('#cups').innerHTML=R(3,i=>{const g=i===odd?gaps[cr]:0;return`<button data-cup="${i}" aria-label="Чашка ${i+1}" style="background:rgb(${104+g},${62+g},${36+g})"></button>`})};cups();
+const task=(b,d)=>{
+  if(d.o){const box=b.parentElement;for(const x of $$('button',box)){x.disabled=true;x.classList.toggle('ok',x.dataset.o==='1')}
+    say(b,abA[d.o]+'Даже два совершенно одинаковых промпта разойдутся на три и больше попыток из двадцати примерно в 29% случаев. Хороший ответ коллеге: «Выглядит обнадёживающе, прогони ещё по сотне».')}
+  if('guess' in d){const v=val('gs');b.disabled=true;$('#gs').disabled=true;say(b,`${Math.abs(v-50)<=5?'Почти точно':'Ты поставила '+v+'%'}. Ответ: 50%. Из 10 000 платежей мошеннических 100, поймано 99. Обычных 9900, и по ошибке заблокировано тоже 99. Поровну.`)}
+  if(d.sq){const[,,ok,why]=sqs[sq],y=+d.sq===ok;sqk+=y;for(const x of $$('#sq button')){x.disabled=true;x.classList.toggle('ok',+x.dataset.sq===ok)}
+    say(b,(y?'Yes. ':'I’d pick the other one. ')+why+(sq===2?` You agreed with me on ${sqk} of 3. These are my examples and my judgement, not a measurement.`:''));
+    if(sq<2){const n=document.createElement('button');n.dataset.sqn='';n.textContent='Next request';n.style.textAlign='center';$('#sq').append(n)}}
+  if('sqn' in d){sq++;sqShow();say($('#sq'),'')}
+  if(d.ear){if(d.ear==='p'){if(en>=5){en=ek=0;next()}sound(pre[ear]);say(b,`Sound ${en+1} of 5. Which is it?`);b.dataset.heard='1'}
+    else if(!$('[data-ear=p]').dataset.heard)say(b,'Play the sound first.');
+    else{const y=d.ear===ear;ek+=y;en++;const was=ear==='sq'?'a square':'a saw';delete $('[data-ear=p]').dataset.heard;next();
+      say(b,`${y?'Right':'No'}, it was ${was}. `+(en<5?`Play the next one, ${5-en} left.`:`${ek} of 5. ${ek===5?'Guessing would get you there about 3% of the time.':ek>=3?'Listen for the buzz: the saw has more of it.':'Compare the two presets above again, the saw is the buzzier one.'}`))}}
+  if(d.cup){const y=+d.cup===odd;ck+=y;cr++;
+    if(cr<6){say(b,`${y?'Да, она':`Нет, светлее была ${['левая','средняя','правая'][odd]}`}. Раунд ${cr+1} из 6.`);cups()}
+    else{let p=0;for(let i=ck;i<=6;i++){let c=1;for(let k=0;k<i;k++)c=c*(6-k)/(k+1);p+=c*(1/3)**i*(2/3)**(6-i)}
+      const box=$('#cups');say(b,`Угадано ${ck} из 6. Наугад столько или больше выходит в ${p<.01?ru(p*100):Math.round(p*100)}% случаев${p<.05?', так что это вряд ли везение.':', так что исключить везение нельзя.'}`);box.innerHTML='<button data-cr style="grid-column:1/-1;aspect-ratio:auto;border-radius:10px;border-width:1.5px;padding:10px">Ещё раз</button>'}}
+  if('cr' in d){cr=ck=0;say(b,'');cups()}
+};
+const all=()=>{dist();timb();esp()};all();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;all()}});
+
+// saved state
+const arts=$$('article').filter(a=>a.id!=='end');
+let pt;function played(el){const a=el.closest('article').id;plays[a]=(plays[a]||0)+1;clearTimeout(pt);pt=setTimeout(session,2500)}
+const paint=()=>{
+  for(const b of $$('[data-v]'))b.setAttribute('aria-pressed',st.votes[b.closest('article').id]===b.dataset.v);
+  for(const b of $$('[data-m]'))b.setAttribute('aria-pressed',st.mood===b.dataset.m);
+};
+$('#thought').value=st.thought;paint();
+document.addEventListener('input',e=>{const i=e.target,id=i.id;
+  if(i.dataset.h!==undefined&&i.type==='range'){me[+i.dataset.h]=+i.value;timb()}
+  else if(/^b-/.test(id))bayes();else if(id==='cl-n'){means=[];dist()}else if(/^e-/.test(id))esp();else if(id==='gs')$('#o-gs').textContent=i.value+'%';
+  if(i.type==='range')played(i)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=b.closest('article');
+  if(d.run){const n=+d.run;for(const i of [0,1])for(let j=0;j<n;j++)g.k[i]+=Math.random()<g.p[i];g.n+=n;ab()}
+  if(d.win)win(+d.win);
+  if('new' in d){fresh();ab()}
+  if(d.shape){setShape(d.shape);dist()}
+  if(d.smp)sample(+d.smp);
+  if(d.k){pick(b);layer(+d.k)}
+  if(!d.v&&!d.m)played(b);
+  task(b,d);
+  if(d.snd)sound(d.snd==='t'?tg:me);
+  if('nt' in d){newT();timb()}
+  if(d.pre){me=[...pre[d.pre]];$$('#eq input').forEach((x,i)=>x.value=me[i]);timb();sound(me)}
+  if(d.v){st.votes[a.id]=st.votes[a.id]===d.v?null:d.v;put('reactions/'+a.id,{vote:st.votes[a.id]});paint();session()}
+  if(d.m){st.mood=d.m;session();paint();$('#note').textContent='Записано.'}
+});
+$('#thought').addEventListener('input',e=>{st.thought=e.target.value;local()});
+$('#thought').addEventListener('change',session);
+let cur=null,since=Date.now();
+const add=()=>{if(cur)dwell[cur]=(dwell[cur]||0)+Math.round((Date.now()-since)/1e3);since=Date.now()};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target.id!==cur){add();cur=e.target.id;if(cur==='end')session()}},{rootMargin:'-50% 0px -50% 0px'});
+$$('article').forEach(a=>io.observe(a));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)add();else since=Date.now()});
+(async()=>{try{
+  const d=await window.claude?.use?.('db');if(!d)return;
+  const s=await d.collection('reactions').get();
+  for(const x of s.docs){const o=x.data(),id=x.id;if(!arts.some(a=>a.id===id))continue;
+    if((o.vote==='worth'||o.vote==='not')&&!(id in st.votes))st.votes[id]=o.vote}
+  db=d;local();paint();if(Object.keys(plays).length)session();
+}catch{}})();
+}
+</script></body></html>
