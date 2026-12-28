@@ -48,6 +48,7 @@ Those need a fresh deck every day.
 ## Deck 3 changes
 
 - Each piece starts with something to play with (game, simulator, drawing, sound); the explanation comes after.
-- Each piece ends with one small real-world task: time and what it needs stated, no streaks, reminders or productivity framing.
-- Tasks taken are listed at the end of the deck. `reactions/try-{id}` stores taken/done; `sessions` stores interaction counts per piece.
+- Before the game: two or three sentences on what this is about, then one line on what to do. No unexplained terms.
+- Pieces are clearly separate: numbered, own colour, listed at the top, with a "next topic" line between them.
+- Each piece ends with a check that takes about a minute, works on a phone inside the page and gives an answer at once. No computer or equipment, nothing to save for later, no task list.
 - Statistics pieces are original implementations inspired by Seeing Theory, linked to the matching chapter; no code or visuals copied.
