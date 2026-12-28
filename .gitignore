@@ -11,3 +11,5 @@ sample-digest.html
 .ruff_cache/
 feed/build/sources/
 feed/telegram/.sent
+feed/telegram/covers/own-noise.jpg
+feed/telegram/covers/swe-solved.jpg

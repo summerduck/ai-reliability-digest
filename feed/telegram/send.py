@@ -1,26 +1,34 @@
-"""Posts an issue to the Telegram channel: linked title, then a short summary.
+"""Posts an issue to the Telegram channel: cover, linked title, short summary.
 
   python3 send.py issue-4.txt           print the posts
   python3 send.py issue-4.txt --send    post them (silently)
+  python3 send.py issue-4.txt --edit 3  put covers and current text into posts already sent, ids from 3 on
+
+A post is four lines: cover name, link, title, summary. Covers are covers/<name>.jpg.
 
 Needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the environment. Never commit the token.
 Posts already sent are remembered in .sent, so a rerun continues instead of repeating.
 """
-import html,json,os,sys,time,urllib.error,urllib.parse,urllib.request
+import html,json,os,sys,time,urllib.error,urllib.request,uuid
 from pathlib import Path
 D=Path(__file__).parent; SENT=D/'.sent'
 def posts(f):
     for b in Path(f).read_text().strip().split('\n\n'):
-        url,title,text=b.split('\n'); yield url,f'<b><a href="{html.escape(url)}">{html.escape(title)}</a></b>\n\n{html.escape(text)}'
-def call(method,**kw):
-    r=urllib.request.Request(f'https://api.telegram.org/bot{os.environ["TELEGRAM_BOT_TOKEN"]}/{method}',urllib.parse.urlencode(kw).encode())
-    try: return json.load(urllib.request.urlopen(r,timeout=20))['result']
+        cover,url,title,text=b.split('\n'); yield D/f'covers/{cover}.jpg',url,f'<b><a href="{html.escape(url)}">{html.escape(title)}</a></b>\n\n{html.escape(text)}'
+def call(method,photo=None,**kw):
+    b=uuid.uuid4().hex; body=b''.join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k,v in kw.items())
+    if photo: body+=f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="cover.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode()+photo.read_bytes()+b'\r\n'
+    r=urllib.request.Request(f'https://api.telegram.org/bot{os.environ["TELEGRAM_BOT_TOKEN"]}/{method}',body+f'--{b}--\r\n'.encode(),{'Content-Type':f'multipart/form-data; boundary={b}'})
+    try: return json.load(urllib.request.urlopen(r,timeout=40))['result']
     except urllib.error.HTTPError as e: sys.exit(f'{method}: {e.code} {e.read().decode()}')  # the URL holds the token: never print it
 if __name__=='__main__':
-    f=next(a for a in sys.argv[1:] if not a.startswith('-')); done=SENT.read_text().split() if SENT.exists() else []
-    for url,text in posts(f):
-        if '--send' not in sys.argv: print(text,'\n'); continue
-        if url in done: continue
-        m=call('sendMessage',chat_id=os.environ['TELEGRAM_CHAT_ID'],text=text,parse_mode='HTML',disable_notification='true',link_preview_options=json.dumps({'is_disabled':True}))
-        with SENT.open('a') as s: s.write(url+'\n')
-        print('sent',m['message_id'],url); time.sleep(1.2)
+    f=sys.argv[1]; done=SENT.read_text().split() if SENT.exists() else []; edit='--edit' in sys.argv and int(sys.argv[sys.argv.index('--edit')+1])
+    for n,(cover,url,text) in enumerate(posts(f)):
+        if edit:
+            m=call('editMessageMedia',cover,chat_id=os.environ['TELEGRAM_CHAT_ID'],message_id=edit+n,media=json.dumps(dict(type='photo',media='attach://photo',caption=text,parse_mode='HTML')))
+            print('edited',m['message_id'],url,m['photo'][-1]['width'],len(m['caption'])); time.sleep(3)
+        elif '--send' not in sys.argv: print(cover.name,'\n'+text,'\n')
+        elif url not in done:
+            m=call('sendPhoto',cover,chat_id=os.environ['TELEGRAM_CHAT_ID'],caption=text,parse_mode='HTML',disable_notification='true')
+            with SENT.open('a') as s: s.write(url+'\n')
+            print('sent',m['message_id'],url); time.sleep(1.2)

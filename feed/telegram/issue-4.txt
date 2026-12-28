@@ -1,39 +1,49 @@
+dog-north
 https://doi.org/10.1186/1742-9994-10-80
 Dogs are sensitive to small variations of the Earth’s magnetic field
 Два года записывали, как 70 собак располагаются относительно сторон света, когда справляют нужду. При спокойном магнитном поле собаки предпочитали ось север — юг, при нестабильном это пропадало. Связь нашли уже после того, как первый анализ почти ничего не показал, поэтому нужен повтор.
 
+own-noise
 https://doi.org/10.1371/journal.pone.0032800
 Repeatability and Reproducibility of Decisions by Latent Fingerprint Examiners
 Семидесяти двум экспертам через семь месяцев снова дали отпечатки, которые они уже видели, и не сказали об этом. Они повторили около 90% своих решений «тот же палец» и «пальцы разные». Остальное чаще всего менялось на «данных недостаточно».
 
+eink-eyes
 https://doi.org/10.1371/journal.pone.0083676
 E-Readers and Visual Fatigue
 Двенадцать человек больше часа читали роман на планшете, на E-ink и на бумаге. Зрительную усталость они ощущали только после планшета. Авторы подозревают яркость: планшет в опыте светил сильнее.
 
+brew-temp
 https://doi.org/10.1038/s41598-020-73341-4
 Brew temperature, at fixed brew strength and extraction, has little impact on the sensory profile of drip brew coffee
 Кофе, сваренный при 87 °C, обученные дегустаторы не отличили от сваренного при 93 °C, если крепость и экстракцию удерживали одинаковыми. Сильнее всего на вкус влияла крепость. Проверяли один кофе и одну обжарку.
 
+swe-solved
 https://huggingface.co/papers/2503.15223
 Are “Solved Issues” in SWE-bench Really Solved Correctly? An Empirical Study
 Исправления AI-агентов, которые бенчмарк засчитал, проверили ещё раз. 7,8% не прошли полный набор тестов разработчиков, а 29,6% вели себя не так, как исправление человека. По оценке авторов, баллы завышены на 6,4 процентного пункта.
 
+minor-sad
 https://doi.org/10.1371/journal.pone.0269597
 Emotional responses in Papua New Guinea show negligible evidence for a universal effect of major versus minor music
 In a remote valley in Papua New Guinea, people heard major and minor cadences and said which made them happier. The less Western-like music a group knew, the weaker the preference for major. With the least exposed group the estimate is too uncertain to confirm or deny a universal effect.
 
+ai-19
 https://huggingface.co/papers/2507.09089
 Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity
 Шестнадцать опытных разработчиков решали задачи в своих проектах, то с AI, то без. Ждали, что AI сократит время на 24%, а оно выросло на 19%. И после этого они всё равно считали, что сэкономили 20%. Данные начала 2025 года, на сегодня цифру переносить не стоит.
 
+victorian-plate
 https://doi.org/10.3390/ijerph6031235
 How the Mid-Victorians Worked, Ate and Died
 Лук круглый год, водяной кресс, яблоки с августа по май, каштаны на улице, сельдь, мясо по воскресеньям. Авторы утверждают, что рабочие 1850–1870-х питались лучше нас и ели вдвое больше. Рынкам и ценам здесь верить можно больше, чем выводу о здоровье.
 
+llm-lost
 https://huggingface.co/papers/2505.06120
 LLMs Get Lost In Multi-Turn Conversation
 Give a model the whole task at once and it does well. Reveal it a piece at a time and scores drop by 39% on average. Once a model takes a wrong turn it does not recover, so the authors suggest asking it to consolidate everything and starting a new conversation.
 
+groove-u
 https://doi.org/10.1371/journal.pone.0094446
 Syncopation, Body-Movement and Pleasure in Groove Music
 People rated fifty drum breaks on two questions: does it make you want to move, and do you enjoy it? Ratings rose with syncopation up to a point, then fell. Experience with dancing amplified them; musical training made no significant difference.

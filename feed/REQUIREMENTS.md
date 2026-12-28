@@ -112,4 +112,4 @@ More figure credits: `img/dog-fig1a.jpg`, `img/dog-fig1b.jpg` from Hart et al. 2
 
 ## Telegram version (trial)
 
-One post per article: linked original title, then two or three sentences with the main caveat. Posted silently by `feed/telegram/send.py`. The bot token is never committed.
+One post per article: a medieval miniature as the cover, linked original title, then two or three sentences with the main caveat. Posted silently by `feed/telegram/send.py`. The bot token is never committed.
