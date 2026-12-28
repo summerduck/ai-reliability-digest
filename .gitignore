@@ -9,3 +9,5 @@ sample-digest.html
 .coverage
 .pytest_cache/
 .ruff_cache/
+feed/build/sources/
+feed/telegram/.sent

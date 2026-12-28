@@ -1,0 +1,20 @@
+lang: en
+source: llm
+licence: none
+colours: #8fd3ff #06263a light-dark(#0a6596,#8fd3ff)
+topic: AI, conversation
+title: LLMs Get Lost In Multi-Turn Conversation
+standfirst: Give a model the whole task at once and it does well. Reveal the same task a piece at a time, the way people actually talk, and it gets much worse.
+byline: Laban, Hayashi, Zhou, Neville. Microsoft Research and Salesforce Research, 2025. <a href="https://huggingface.co/papers/2505.06120" target="_blank" rel="noopener">Read the paper</a>
+---
+<p>The paper opens with what chat is supposed to be good for. Models should help people not only when they can “fully specify the task at hand”, but also while they “define, explore, and refine what they need”. Yet evaluation has mostly looked at “the single-turn, fully-specified instruction setting”.</p>
+<p>So the authors take existing benchmark tasks and cut each instruction into pieces, which they call shards. A simulated user reveals at most one shard per turn. They ran 200,000+ conversations with 15 models.</p>
+{scores}
+<p>The drop appears “even in two-turn conversations”, and across every model they tested. It isn’t the cutting that hurts: with all the shards pasted into one message, models kept about 95% of their score.</p>
+<p>They split the damage in two: “a minor loss in aptitude and a significant increase in unreliability”. Best-case results fall by about 16%, a change the authors call non-significant, while the gap between good and bad runs more than doubles.</p>
+@ The simulated user was another model. The authors think real conversations would go worse still. The tested models date from 2025 or earlier, so treat the size of the drop as dated.
+<h3>Lost in conversation</h3>
+<p>That is the paper’s name for it: “when LLMs take a wrong turn in a conversation, they get lost and do not recover.”</p>
+<p>The mechanism is familiar to anyone who has argued with a chatbot. Models “propose final solutions prematurely”, “make incorrect assumptions about underspecified details”, and then “rely too heavily on previous (incorrect) answer attempts”.</p>
+<h3>What to do</h3>
+<p>The advice to users comes under a heading that reads “If time allows, try again.” Persisting with a lost model “is ineffective”. Better to ask it: “Please consolidate everything I’ve told you so far,” and carry the answer into a new conversation.</p>

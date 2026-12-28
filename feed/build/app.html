@@ -1,0 +1,187 @@
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ru=(v,d)=>v.toFixed(d).replace('.',',');
+// storage: this browser first, the artifact database when available
+const K='ten-cards-4';
+let st={votes:{},thought:'',guess:null,view:'pages',cov:'one',lang:'ru',pos:{},done:{},seen:{},time:{},last:null};
+let mood=null,noted=false; // this visit only
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch{}
+const local=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const sid='s'+Date.now(),dwell={},plays={};
+let db=null,q=Promise.resolve();
+const put=(p,d)=>{local();q=q.then(async()=>{if(db)await db.doc(p).set({...d,deck:__DECK__,at:new Date().toISOString()})}).catch(()=>{$('#note').textContent='Сохранилось только в этом браузере.'})};
+const session=()=>put('sessions/'+sid,{mood,thought:noted?st.thought:'',view:st.view,covers:st.cov,done:Object.keys(st.done),opened:Object.keys(plays).filter(k=>k.endsWith(':open')).map(k=>k.slice(0,-5)),plays:{...plays},dwell:{...dwell}});
+const arts=$$('article');
+let pt;const played=(el,k)=>{const id=el.closest('article').id+':'+k;plays[id]=(plays[id]||0)+1;clearTimeout(pt);pt=setTimeout(session,2500)};
+const paint=()=>{for(const b of $$('[data-v]'))b.setAttribute('aria-pressed',st.votes[b.closest('article').id]===b.dataset.v);for(const b of $$('[data-m]'))b.setAttribute('aria-pressed',mood===b.dataset.m)};
+$('#thought').value=st.thought;paint();
+
+let open=null;
+// numbers inside sentences: drag sideways, tap, or use arrow keys
+const N={p:{v:70,a:50,b:100,s:5,f:v=>v+'%'},tds:{v:1.25,a:1,b:1.5,s:.05,f:v=>ru(v,2)+'%'},pe:{v:20,a:16,b:24,s:1,f:v=>v+'%'}};
+const calc=()=>{
+  const p=N.p.v/100;$('#p-r').textContent=Math.round((p*p+(1-p)**2)*100)+'%';
+  $('#p-t').textContent=p<=.55?'Это почти подбрасывание монеты.':p>=.95?'Здесь граница далеко, и спорить почти не о чем.':'Плохим экспертом его это не делает.';
+  // planes read off the contour plots in figure 6
+  const t=N.tds.v,s=38+24*(t-1)-1.06*(N.pe.v-16),b=36.1+14.6*(t-1);
+  for(const[k,v]of[['s',s],['b',b]]){$('#v-'+k).textContent=$('#n-'+k).textContent=Math.round(v);$('#b-'+k).style.width=v+'%'}
+};
+const setN=(e,v)=>{const n=N[e.dataset.n];n.v=+clamp(Math.round(v/n.s)*n.s,n.a,n.b).toFixed(2);e.textContent=n.f(n.v);e.setAttribute('aria-valuemin',n.a);e.setAttribute('aria-valuemax',n.b);e.setAttribute('aria-valuenow',n.v);e.setAttribute('aria-valuetext',n.f(n.v));calc()};
+for(const e of $$('.num')){const n=N[e.dataset.n];setN(e,n.v);let x0,v0,mv;
+  e.addEventListener('pointerdown',ev=>{x0=ev.clientX;v0=n.v;mv=false;e.setPointerCapture(ev.pointerId)});
+  e.addEventListener('pointermove',ev=>{if(x0===undefined)return;const d=ev.clientX-x0;if(Math.abs(d)>4)mv=true;if(mv)setN(e,v0+Math.round(d/14)*n.s)});
+  e.addEventListener('pointerup',()=>{if(x0===undefined)return;if(!mv)setN(e,n.v>=n.b-1e-6?n.a:n.v+n.s);x0=undefined;played(e,'num')});
+  e.addEventListener('pointercancel',()=>{x0=undefined});
+  e.addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[ev.key];if(d){ev.preventDefault();setN(e,n.v+d*n.s)}})}
+
+// forecast before data
+let shown=false;const gs=$('#gs');if(typeof st.guess==='number')gs.value=st.guess;
+const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'%';
+const gx=()=>{const e=$('#gx'),W=e.clientWidth;if(!W)return;const X=v=>8+(v+50)/100*(W-16),g=+gs.value,rows=[['Экономисты',-39],['Специалисты по ML',-38],['Сами, до работы',-24],['Сами, после',-20],['Измерено',19]];
+  $('#gs-o').textContent=g?`${sg(g)}, ${g<0?'быстрее':'медленнее'}`:'без изменений';
+  e.innerHTML=`<svg viewBox="0 0 ${W} 262" height="262" role="img" aria-label="Изменение времени на задачу${shown?': '+rows.map(r=>r[0]+' '+sg(r[1])).join(', '):''}"><path d="M${X(0)} 8V230" stroke="#1c1147"/><path d="M${X(g)} 8V230" stroke="#c2185b" stroke-width="2" stroke-dasharray="5 4"/><text x="${clamp(X(g),20,W-20)}" y="226" dx="${g>40?-26:6}" style="font-weight:600">ты</text>${shown?rows.map(([n,v],i)=>{const y=28+i*40,l=v<0;return`<text x="${l?X(0)+8:X(0)-8}" y="${y+5}" text-anchor="${l?'start':'end'}">${n}</text><path d="M${X(0)} ${y}H${X(v)}" stroke="${i==4?'#5a35d6':'#1c1147'}" stroke-width="3"/><circle cx="${X(v)}" cy="${y}" r="${i==4?9:7}" fill="${i==4?'#5a35d6':'#1c1147'}" stroke="#dcd5ff" stroke-width="2"/><text x="${X(v)+(l?-12:14)}" y="${y+5}" text-anchor="${l?'end':'start'}" style="font-weight:600;paint-order:stroke;stroke:#dcd5ff;stroke-width:5px">${sg(v)}</text>`}).join(''):`<text x="${W/2}" y="110" text-anchor="middle" style="font-size:15px;paint-order:stroke;stroke:#dcd5ff;stroke-width:9px">Данные появятся здесь</text>`}<text x="8" y="254">на 50% быстрее</text><text x="${W-8}" y="254" text-anchor="end">на 50% медленнее</text></svg>`};
+const reveal=()=>{if(shown)return;shown=true;$('[data-show]').hidden=true;$('#gs-n').hidden=false;gx()};
+gs.addEventListener('input',()=>{st.guess=+gs.value;local();gx()});gs.addEventListener('change',()=>played(gs,'guess'));
+new IntersectionObserver(es=>{for(const e of es)if(open&&st.view==='scroll'&&open.id==='ai-19'&&!e.isIntersecting&&e.boundingClientRect.bottom<innerHeight*.45)reveal()},{rootMargin:'-45% 0px 0px 0px'}).observe($('#gx').closest('.band'));
+
+// inverted U
+const gv=()=>{const e=$('#gv'),W=e.clientWidth;if(!W)return;const X=v=>30+v/81*(W-40),Y=v=>10+(3.5-v)/2.1*200,c=(pk,a,top)=>'M'+Array.from({length:42},(_,i)=>{const x=i/41*81;return X(x).toFixed(1)+' '+Y(top-a*(x-pk)**2).toFixed(1)}).join('L');
+  e.innerHTML=`<svg viewBox="0 0 ${W} 262" height="262" role="img" aria-label="Both curves rise to about 3 near a syncopation score of 30 to 35, then fall: pleasure to about 2, wanting to move to about 1.7">${[1.5,2,2.5,3,3.5].map(v=>`<path d="M30 ${Y(v)}H${W}" stroke="#0002"/><text x="0" y="${Y(v)+5}">${v}</text>`).join('')}<path d="${c(35,.000501,3.03)}" fill="none" stroke="#17130a" stroke-width="3"/><path d="${c(30,.000538,3.05)}" fill="none" stroke="#c41230" stroke-width="3"/><text x="30" y="246">on the beat</text><text x="${W}" y="246" text-anchor="end">very syncopated</text></svg>`};
+
+// brewer: scroll position chooses the step
+const parts={1:[0,-6],'1b':[0,-2],d:[0,0],2:[0,4],3:[0,12]};
+const step=(k,D)=>{const ex=k>0&&k<4;for(const g of $$('[data-p]',D)){const p=g.dataset.p,m=ex?parts[p]:{1:[0,12],'1b':[0,8],d:[0,2],2:[0,0],3:[0,-6]}[p],on=!ex||p[0]==k||p==='d';g.style.transform=`translate(0,${m[1]}px)`;g.style.opacity=on?1:.32}for(const l of $$('[data-l]',D))l.style.opacity=l.dataset.l==k?1:0};
+const drip=$('#drip');for(const s of $$('.step')){const c=drip.cloneNode(true);c.removeAttribute('id');c.setAttribute('class','snap');c.removeAttribute('role');c.setAttribute('aria-hidden','true');step(+s.dataset.step,c);s.prepend(c)}step(0,drip);
+{const n=$('.scrolly').nextElementSibling;n.classList.add('after')}
+const sio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)step(+e.target.dataset.step,drip)},{rootMargin:innerWidth<860?'-66% 0px -33% 0px':'-50% 0px -49% 0px'});
+$$('.step').forEach(s=>sio.observe(s));
+
+// beats inside sentences
+const PAT=__PAT__;let ctx,out,timers=[],on=null;
+const stop=()=>{timers.forEach(clearTimeout);timers=[];if(out){out.gain.setTargetAtTime(0,ctx.currentTime,.01);out=null}on?.classList.remove('on');on?.setAttribute('aria-pressed','false');on=null;$$('.now').forEach(i=>i.classList.remove('now'))};
+const beat=b=>{
+  if(on===b){stop();return}stop();
+  ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();on=b;b.classList.add('on');b.setAttribute('aria-pressed','true');
+  const o=out=ctx.createGain();o.gain.value=.7;o.connect(ctx.destination);
+  const nb=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const env=(t,v,len)=>{const g=ctx.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);g.connect(o);return g};
+  const noise=(t,v,len,f)=>{const s=ctx.createBufferSource(),h=ctx.createBiquadFilter();s.buffer=nb;h.type='highpass';h.frequency.value=f;s.connect(h).connect(env(t,v,len));s.start(t);s.stop(t+len)};
+  const tone=(t,v,len,f,f2)=>{const s=ctx.createOscillator();s.frequency.setValueAtTime(f,t);s.frequency.exponentialRampToValueAtTime(f2,t+len*.6);s.connect(env(t,v,len));s.start(t);s.stop(t+len)};
+  const[k,s]=PAT[b.dataset.b],t0=ctx.currentTime+.08,dt=.125,cells=$$(`[data-pt="${b.dataset.b}"] i`);
+  for(let n=0;n<64;n++){const i=n%16,t=t0+n*dt;if(i%2===0)noise(t,.18,.05,7000);if(k.includes(i))tone(t,.9,.22,130,45);if(s.includes(i)){noise(t,.45,.15,1500);tone(t,.3,.1,220,160)}
+    timers.push(setTimeout(()=>{$$('.now').forEach(c=>c.classList.remove('now'));cells.filter(c=>+c.dataset.s===i).forEach(c=>c.classList.add('now'))},(t-ctx.currentTime)*1e3))}
+  timers.push(setTimeout(stop,8200))};
+// two chord sequences, IV V I, in major and in minor
+const chord=b=>{if(on===b){stop();return}stop();ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();on=b;b.classList.add('on');b.setAttribute('aria-pressed','true');
+  const o=out=ctx.createGain();o.gain.value=.5;o.connect(ctx.destination);const m=b.dataset.ch==='min'?1:0,t0=ctx.currentTime+.05;
+  [[53,60,65,69-m],[55,59,62,67],[48,60,64-m,67]].forEach((c,i)=>{const t=t0+i*.75,len=i===2?1.9:.8;for(const n of c)for(const[h,a]of[[1,.2],[2,.06],[3,.025]]){const s=ctx.createOscillator(),g=ctx.createGain();s.frequency.value=440*2**((n-69)/12)*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(g).connect(o);s.start(t);s.stop(t+len)}});
+  timers.push(setTimeout(stop,3500))};
+const all=()=>{if(open)gx(),gv()};
+
+// reader: the same article as book pages or as one scroll
+const R=$('#reader'),H=$('#home'),G=$('#stage'),deck=$('#deck'),covers=$$('.cover');
+let pg=0,np=1,W=1;
+const blocks=()=>[$('.hero',open),...$$('.body>*,.step',open).filter(e=>!e.matches('.scrolly')&&e.getClientRects().length)];
+const px=r=>r.left-open.getBoundingClientRect().left;
+const go=(n,quick)=>{const p=pg;pg=clamp(n,0,np-1);if(p!==pg&&on)stop();open.classList.toggle('drag',!!quick);open.style.transform=pg?`translateX(${-pg*W}px)`:'none';
+  $('#pn').textContent=`${pg+1} из ${np}`;$('[data-pg="-1"]').disabled=!pg;
+  if(open.id==='ai-19'){const b=$('#gx').closest('.band');if(pageOf(b)<pg)reveal()}};
+const frags=e=>{const r=[...e.getClientRects()];return r.length?r:[e.getBoundingClientRect()]};
+const page=r=>Math.floor((px(r)+2)/W);
+const pageOf=e=>page(frags(e)[0]);
+const stick=e=>66+(e.matches('.step')&&innerWidth<860?$('.stick',open).offsetHeight:0);
+const here=()=>{const b=blocks();
+  if(st.view==='pages'){for(let k=0;k<b.length;k++){const f=frags(b[k]),i=f.findIndex(r=>page(r)===pg);if(i<0)continue;const h=f.map(r=>r.height),t=h.reduce((a,x)=>a+x,0)||1;return{k,f:h.slice(0,i).reduce((a,x)=>a+x,0)/t}}
+    return{k:Math.max(0,b.findLastIndex(e=>pageOf(e)<pg)),f:0}}
+  if(scrollY<4)return{k:0,f:0};
+  let k=b.findLastIndex(e=>e.getBoundingClientRect().top<=stick(e)+2);if(k<0)return{k:0,f:0};const r=b[k].getBoundingClientRect();return{k,f:clamp((stick(b[k])-r.top)/(r.height||1),0,.99)}};
+const want=id=>{const p=st.pos[id];return p&&typeof p==='object'?p:{k:0,f:0}};
+const atEnd=()=>st.view==='pages'?pg===np-1:$('.foot',open).getBoundingClientRect().top<innerHeight;
+// "read" needs time on the text as well as reaching the end: a third of a normal reading time
+const mark=()=>{if(!open)return;add();const id=open.id;st.pos[id]=here();st.last=id;if(atEnd()){st.seen[id]=1;if(st.votes[id]||(st.time[id]||0)>=open.dataset.words/180*60*.35)st.done[id]=1}local()};
+const layout=p=>{if(!open)return;const b=()=>blocks();
+  R.className=(st.view==='pages'?'pages':'scrolls')+(st.cov==='all'?' all-covers':'');for(const b of $$('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===st.view);
+  if(st.view==='pages'){scrollTo(0,0);W=G.clientWidth;const n=W>=1000?2:1,pad=Math.max(20,(W/n-620)/2);G.style.setProperty('--pad',pad+'px');G.style.setProperty('--cw',W/n-2*pad-.5+'px');G.style.setProperty('--sh',G.clientHeight+'px');open.style.transform='none';open.classList.add('drag');all();
+    const F=$('.foot',open),fr=F.getClientRects();np=page(fr[fr.length-1])+1;
+    const e=b()[p.k]||b()[0],f=frags(e),t=f.reduce((a,r)=>a+r.height,0);let acc=0,i=0;while(i<f.length-1&&acc+f[i].height<=p.f*t+1){acc+=f[i].height;i++}
+    go(p.k||p.f?page(f[i]):0,true)}
+  else{open.style.transform='';all();const e=b()[p.k];if(e&&(p.k||p.f)){const r=e.getBoundingClientRect();scrollTo(0,r.top+scrollY-stick(e)+p.f*r.height)}else scrollTo(0,0)}};
+const relayout=()=>{if(open)layout(want(open.id))};
+let pushed=false,homeY=0,quiet=false,closed=0;
+const show=id=>{homeY=scrollY;open=arts.find(a=>a.id===id);for(const a of arts)a.hidden=a!==open;H.hidden=true;R.hidden=false;dw(id);
+  layout(want(id));mark();plays[id+':open']=(plays[id+':open']||0)+1;session();quiet=true;open.focus({preventScroll:true});quiet=false;
+  try{history.pushState({r:1},'');pushed=true}catch{}};
+const hide=()=>{if(!open)return;mark();if(atEnd()){st.pos[open.id]=0;st.last=null;local()}stop();const id=open.id;open.style.transform='';open=null;R.hidden=true;H.hidden=false;dw(null);session();status();const c=covers.find(c=>c.dataset.open===id);
+  if(st.cov==='one')center(covers.indexOf(c),true);else scrollTo(0,homeY);c.focus({preventScroll:true})};
+const close=()=>{const p=pushed;pushed=false;hide();if(p)try{history.back()}catch{}};
+addEventListener('popstate',()=>{pushed=false;hide()});
+const next=()=>{const i=covers.findIndex(c=>c.dataset.open===open.id);close();closed=Date.now();if(st.cov==='one')center(i+1,true);else covers[i+1].focus()};
+const enough=()=>{close();if(st.cov==='one')center(covers.length-1,true);else $('#end').scrollIntoView()};
+const turn=d=>{if(d>0&&pg===np-1)next();else{go(pg+d);mark()}};
+// while the page is pinch-zoomed the finger pans it instead of turning
+const vv=window.visualViewport,zoomed=()=>vv&&vv.scale>1.05;vv?.addEventListener('resize',()=>{G.style.touchAction=zoomed()?'auto':''});
+// swipe follows the finger; taps near the edges turn the page
+let sx=null,sy,dy,t0,lt=0,dx,busy='input,.num,button,a,summary,.beat,textarea';
+G.addEventListener('pointerdown',e=>{if(st.view!=='pages'||zoomed()||!e.isPrimary||e.target.closest('input,.num'))return;sx=e.clientX;sy=e.clientY;t0=Date.now();dx=dy=0});
+G.addEventListener('pointermove',e=>{if(sx===null||e.pointerType==='mouse'||!e.isPrimary)return;dx=e.clientX-sx;dy=e.clientY-sy;if(zoomed()){sx=null;go(pg);return}if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){open.classList.add('drag');const edge=(pg===0&&dx>0)||(pg===np-1&&dx<0);open.style.transform=`translateX(${-pg*W+dx*(edge?.3:1)}px)`}});
+const tap=(t,cx)=>{if(!open||zoomed()||st.view!=='pages'||t.closest(busy)||String(getSelection()))return;const x=cx/innerWidth;if(x>.72)turn(1);else if(x<.28&&pg)turn(-1)};
+const drop=e=>{if(sx===null)return;sx=null;
+  // some browsers swallow the click right after a swipe, so touch taps are read here; the delay lets the click land on the old page
+  if(e.pointerType!=='mouse'){lt=Date.now();if(Math.abs(dx)<=8&&Math.abs(dy)<=8&&lt-t0<350){const t=e.target,x=e.clientX;setTimeout(()=>tap(t,x),80)}}
+  if(!open)return;const ax=Math.abs(dx);if(ax>1.5*Math.abs(dy)&&(ax>45||ax>25&&ax/(Date.now()-t0)>.4)){const d=dx<0?1:-1;if(d<0&&!pg)go(0);else turn(d)}else if(ax>8)go(pg)};
+G.addEventListener('pointerup',drop);G.addEventListener('pointercancel',()=>{if(sx!==null){sx=null;if(open)go(pg)}});
+G.addEventListener('click',e=>{if(Date.now()-lt>700&&Math.abs(dx||0)<=8)tap(e.target,e.clientX)});
+G.addEventListener('focusin',e=>{if(open&&!quiet&&e.target!==open&&st.view==='pages'){G.scrollLeft=0;const p=pageOf(e.target);if(p!==pg&&e.target.matches(':focus-visible')){go(p);mark()}}});
+G.addEventListener('scroll',()=>{if(st.view==='pages')G.scrollLeft=G.scrollTop=0});
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,.num'))return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];
+  if(open){if(e.key==='Escape')close();else if(d&&st.view==='pages'){e.preventDefault();turn(d)}}else if(d&&st.cov==='one'){e.preventDefault();center(ci+d)}});
+let mt;addEventListener('scroll',()=>{if(open&&st.view==='scroll'){clearTimeout(mt);mt=setTimeout(()=>{if(open&&st.view==='scroll')mark()},150)}},{passive:true});
+let lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth===lw&&(innerHeight===lh||st.view!=='pages'))return;lw=innerWidth;lh=innerHeight;relayout()});
+document.fonts?.ready.then(relayout);
+
+// covers
+// start where reading stopped, otherwise at the first article not opened to the end
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let ci=covers.findIndex(c=>c.dataset.open===st.last);if(ci<0||!st.last)ci=covers.findIndex(c=>c.dataset.open?!st.seen[c.dataset.open]&&!st.done[c.dataset.open]:true);
+const center=(i,quick)=>{i=clamp(i,0,covers.length-1);const c=covers[i];deck.scrollTo({left:c.offsetLeft-deck.offsetLeft-(deck.clientWidth-c.offsetWidth)/2,behavior:quick||calm.matches?'instant':'smooth'});count(i)};
+const count=i=>{ci=i;$('#cn').textContent=i<arts.length?`${i+1} из ${arts.length}`:'конец';$('[data-c="-1"]').disabled=!i;$('[data-c="1"]').disabled=i===covers.length-1};
+deck.addEventListener('scroll',()=>{if(open||st.cov!=='one')return;const m=deck.scrollLeft+deck.clientWidth/2+deck.offsetLeft;let b=0,v=1e9;covers.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<v)v=d,b=i});if(b!==ci)count(b)},{passive:true});
+const status=()=>{for(const c of covers)if(c.dataset.open)$('.pr',c).textContent=st.done[c.dataset.open]?'Прочитано':!st.seen[c.dataset.open]&&(want(c.dataset.open).k||want(c.dataset.open).f)?'Начато':''};
+const coverView=()=>{H.className=st.cov;for(const b of $$('[data-cov]'))b.setAttribute('aria-pressed',b.dataset.cov===st.cov);if(st.cov==='one')center(ci,true)};
+const lang=()=>{for(const b of $$('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===st.lang);for(const a of arts)a.classList.toggle('orig-on',st.lang==='en')};
+deck.addEventListener('focusin',e=>{const c=e.target.closest('.cover');if(c&&st.cov==='one'&&e.target.matches(':focus-visible'))center(covers.indexOf(c),true)});
+status();coverView();lang();
+for(const d of $$('.orig'))d.addEventListener('toggle',()=>{if(d.open)played(d,'quote');if(open&&st.view==='pages'){layout({k:blocks().indexOf(d),f:0});mark()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.beat')){e.preventDefault();e.target.click()}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,.beat');if(!b)return;const d=b.dataset,a=b.closest('article');
+  if(d.open){if(Date.now()-closed>500)show(d.open)}
+  if('next' in d)next();
+  if('enough' in d)enough();
+  if('close' in d)close();
+  if(d.pg)turn(+d.pg);
+  if(d.c)center(ci+ +d.c);
+  if(d.cov){st.cov=d.cov;local();coverView();session()}
+  if(d.lang&&d.lang!==st.lang){const k=here();st.lang=d.lang;local();lang();layout(k);mark();played(b,'lang-'+d.lang)}
+  if(d.view&&d.view!==st.view){const k=here();st.view=d.view;local();layout(k);mark();session()}
+  if(d.ch){chord(b);played(b,'chord')}
+  if('show' in d){reveal();played(b,'show')}
+  if(d.b){beat(b);played(b,'beat')}
+  if(d.v){st.votes[a.id]=st.votes[a.id]===d.v?null:d.v;put('reactions/'+a.id,{vote:st.votes[a.id]});paint();mark();session()}
+  if(d.m){mood=d.m;session();paint();$('#note').textContent='Записано.'}
+});
+$('#thought').addEventListener('input',e=>{st.thought=e.target.value;noted=true;local()});
+$('#thought').addEventListener('change',session);
+let cur=null,since=Date.now();
+const add=()=>{if(cur&&!document.hidden){const s=(Date.now()-since)/1e3;dwell[cur]=Math.round((dwell[cur]||0)+s);st.time[cur]=(st.time[cur]||0)+s}since=Date.now()};
+const dw=id=>{add();cur=id};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(cur){const s=(Date.now()-since)/1e3;dwell[cur]=Math.round((dwell[cur]||0)+s);st.time[cur]=(st.time[cur]||0)+s}if(open)mark();session()}else since=Date.now()});
+(async()=>{try{
+  const d=await window.claude?.use?.('db');if(!d)return;
+  const s=await d.collection('reactions').get();
+  for(const x of s.docs){const v=x.data().vote;if(!(x.id in st.votes)&&(v==='worth'||v==='not')&&arts.some(a=>a.id===x.id))st.votes[x.id]=v}
+  db=d;local();paint();session();
+}catch{}})();
+}
+</script></body></html>

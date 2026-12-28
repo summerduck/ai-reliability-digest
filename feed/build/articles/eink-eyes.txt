@@ -1,0 +1,22 @@
+lang: ru
+source: eink
+licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+colours: #c8cdc4 #141414 light-dark(#4d5a45,#b9c7ae)
+topic: Экраны, зрение
+title: E-Readers and Visual Fatigue
+standfirst: Двенадцать человек читали роман на планшете, на читалке и на бумаге, каждый раз больше часа. От планшета глаза устали сильнее.
+byline: Benedetto, Drai-Zerbib, Pedrotti и другие. PLoS ONE, 2013. <a href="https://doi.org/10.1371/journal.pone.0083676" target="_blank" rel="noopener">Статья целиком</a>
+---
+На форумах о читалках много высказываний о плюсах и минусах этих экранов, и сравнивают их обычно с бумагой. … По словам Зигенталер и соавторов, спор о том, что лучше для чтения, E-ink или LCD, ведётся эмоционально, а научных данных довольно мало. ||| In forums about e-readers there are many statements about the advantages and disadvantages of these displays and their term of comparison is usually the paper … According to Siegenthaler et al. [10], the discussion whether E-ink or LCD is better for reading is emotional, and scientific evidence is quite sparse.
+Электронные читалки используют две основные технологии экрана: электронные чернила (E-ink) и жидкие кристаллы (LCD). У обеих есть достоинства и недостатки, но вопрос, какая из них меньше утомляет зрение, остаётся открытым. ||| Electronic book readers (e-readers) generally refer to two main display technologies: the electronic ink (E-ink) and the liquid crystal display (LCD). Both technologies have advantages and disadvantages, but the question whether one or the other triggers less visual fatigue is still open.
+## Материалы и методы ||| Materials and Methods
+В эксперименте добровольно участвовали двенадцать человек. … Никто из них раньше не пользовался электронной читалкой. … Каждый участник читал на всех трёх носителях. … Независимо от носителя участники читали в среднем 73 минуты. ||| Twelve participants (5 males, mean age = 27 years, SD = 4) volunteered for the experiment. All of them had no previous experience with e-readers … Each participant read on each of the three reading supports. … independently from the support, participants read on average 73 min
+@ Три носителя: Kindle Fire HD с обычным светящимся экраном (LCD), Kindle Paperwhite (E-ink) и бумажная книга.
+{fatigue}
+## Обсуждение ||| Discussion
+Зрительную усталость участники ощущали, только когда читали с LCD. ||| participants felt visually fatigued only when reading on the LCD
+@ Осторожнее со словом «только». У E-ink и бумаги рост был почти на границе значимости, а между собой приросты не сравнивали. И двенадцать человек — это очень мало.
+При чтении с LCD число морганий снижается сильнее, чем на других носителях. … Долгая работа с экраном способствует неполному морганию, а оно нарушает стабильность слёзной плёнки. ||| reading on the LCD leads to a larger decrease in the number of blinks, with respect to the other supports. … prolonged display exposure contributes to incomplete blinking provoking tear film instability
+Наши результаты, возможно, объясняются более высокой яркостью LCD. ||| our results might be imputable to the higher level of luminance emitted by the LCD
+@ То есть дело может быть прежде всего в яркости: планшет в опыте светил сильнее. Из двух объективных показателей разницу между носителями показала только частота морганий, а тест на слияние мельканий — нет.
+Отсутствие различий между E-ink и бумагой говорит о том, что в отношении зрительной усталости E-ink и правда очень похож на бумагу. ||| The absence of differences between E-ink and paper suggests that, concerning visual fatigue, the E-ink is indeed very similar to the paper.

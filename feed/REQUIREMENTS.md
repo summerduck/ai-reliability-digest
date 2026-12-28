@@ -98,3 +98,18 @@ More figure credits: `img/dog-fig1a.jpg`, `img/dog-fig1b.jpg` from Hart et al. 2
 - Editor's comments (caveats, updates, term definitions) sit in a separate block labelled "Комментарий" / "Note", never mixed into the authors' text.
 - The build fails if an English quotation is not found verbatim in the source text. Translations are not covered by this check and need reading.
 - Titles are the papers' own titles, in the original language, checked against the source. No invented headlines, no teaser endings in the standfirst.
+
+## Rules added after the expert review of issue 4
+
+- Read the sentence before and after every cut (`build.py --cuts`). A cut must not remove a condition, a hedge or a limitation.
+- A caveat stands right beside the claim it limits. The last word in an article belongs to its authors.
+- Headings are the paper's own or absent. The byline names the licence and says the text is abridged.
+- A chart shows uncertainty and unresolved cases, not only the point estimate.
+- The page needs no network after loading: fonts are embedded.
+- Reading resumes at the paragraph, survives rotation and reload, and any article can end the session ("На сегодня хватит").
+- "Read" means the end was reached after at least a third of the normal reading time.
+- The generator lives in `feed/build/`: `fetch.py`, then `build.py`.
+
+## Telegram version (trial)
+
+One post per article: linked original title, then two or three sentences with the main caveat. Posted silently by `feed/telegram/send.py`. The bot token is never committed.

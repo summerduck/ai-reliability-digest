@@ -1,0 +1,26 @@
+lang: en
+source: png
+licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+colours: #ffb3cb #2a0716 light-dark(#b0204f,#ff9dbb)
+topic: Music, culture
+title: Emotional responses in Papua New Guinea show negligible evidence for a universal effect of major versus minor music
+standfirst: In a valley in Papua New Guinea that you reach by small plane or a three-day hike, researchers played people major and minor chords and asked which made them happier.
+byline: Smit, Milne, Sarvasy, Dean. PLoS ONE, 2022. <a href="https://doi.org/10.1371/journal.pone.0269597" target="_blank" rel="noopener">Read the paper</a>
+---
+||| In Western cultures, major harmony and melodies are typically perceived or felt to be <span class="beat" role="button" tabindex="0" aria-label="happy, play major chords" data-ch="maj">happy</span>, while their minor versions are typically perceived or felt to be <span class="beat" role="button" tabindex="0" aria-label="sad, play minor chords" data-ch="min">sad</span>. … there is no consensus over exactly how harmony and pitch affect emotive valence (which we define in this study as happiness and sadness) and to what extent these effects are culturally mediated or universal
+@ Tap the two words to hear a major and a minor cadence. They were made for this page and are not the study’s recordings.
+||| The Uruwa River valley is a cloud forest area accessible only by small plane or, for locals, an arduous three-day hike. … Villagers are expert farmers and lead self-sufficient lives, without mains electricity or an internal market economy.
+||| Across much of the region, traditional songs are performed at gatherings or specific occasions, such as a successful hunt or the blessing of crops, and are commonly accompanied with a <i>uwing</i> drum, which is a wooden hourglass-shaped drum with a single animal-skin head, or handmade flutes. … the melodies are monophonic (sung solo or in unison) and rarely exceed a perfect fifth in range.
+||| Due to missionary involvement, villages in the Uruwa area have adopted either the Lutheran or the Seventh-day Adventist (SDA) church … Stringben songs are mostly in a major key with generally major chords.
+@ Stringben is local string-band music. Lutheran hymns there borrow from it, so churchgoers hear a lot of major chords.
+## ||| Procedure (Uruwa River Valley, Papua New Guinea)
+||| ‘When you hear which tune, are you happy?’ … The question was kept short and maximally simple to ensure that there was no ambiguity in it. … They responded appropriately and promptly, ‘one’ or ‘two’
+{intervals}
+@ This chart covers chords only. For melodies, major was clearly preferred in just one of the three Papua New Guinea groups, and in Sydney.
+## ||| Discussion
+||| The results demonstrate that the self-reported emotional effects of major and minor—operationalized as cadence type and mean pitch—are strongly associated with exposure to Western or Western-like music. That said, for cadence type, we cannot rule out the possibility of a universal effect … because the estimate from the minimal exposure group is insufficiently certain to confirm or deny.
+||| This provides a ready explanation for the major cadences inducing more happiness than the minor—to participants in the SDA and Lutheran groups, they sounded more familiar.
+||| The results should be interpreted with some caution … participants may have a lack of familiarity with the notion of someone presenting stimuli multiple times and asking for a response or an opinion.
+## ||| Conclusion
+||| In sum, we find no evidence for a universal effect of major harmony or melody inducing greater reported happiness than minor. … That said, our Bayesian approach also allows us to assert a lack of firm evidence against such a universality
+||| it is only through such studies that we can uncover the commonalities and varieties at the heart of music cognition.

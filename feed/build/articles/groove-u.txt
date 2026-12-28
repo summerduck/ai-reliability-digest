@@ -1,0 +1,31 @@
+lang: en
+source: groove
+licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+colours: #ffcf33 #17130a light-dark(#c41230,#ff7a8c)
+topic: Rhythm, perception
+title: Syncopation, Body-Movement and Pleasure in Groove Music
+standfirst: Researchers played fifty drum breaks to people and asked two questions: does it make you want to move, and do you enjoy it?
+byline: Witek, Clarke, Wallentin, Kringelbach, Vuust. PLoS ONE, 2014. <a href="https://doi.org/10.1371/journal.pone.0094446" target="_blank" rel="noopener">Read the paper</a>
+---
+||| What is it about certain kinds of music that makes us want to move, and why does it feel good? Few contexts make the pleasurable effects of music more obvious than the dance club. The ways in which bodies synchronise to regular yet rhythmically complex beats are perhaps the most overt expressions of music-induced pleasure.
+||| Behaviourally, groove has been described as a musical quality associated with body-movement and dance, often occurring in response to musical genres such as funk, soul, hip-hop and electronic dance music. Structurally, this music is often characterised by syncopation. However, the role of syncopation in promoting pleasurable sensorimotor synchronisation remains unclear.
+||| In a classic study, Berlyne proposed that an inverted U-shaped curve … reflects a general relationship between aesthetic appreciation and structural complexity in art. According to this relationship, increasing complexity correlates positively with liking, arousal and pleasure up to an optimal point, after which a further increase in complexity reverses the effect.
+## ||| Stimuli
+||| The stimuli consisted of 50 drum-breaks programmed using a synthesised drum-kit (bass-drum, snare-drum and hihat) in GarageBand 5.1 … Syncopations occurred in a number of configurations within the bass- and snare-drum parts, while the hihat maintained a constant quaver pulse
+||| Out of the 50 drum-breaks, 34 were transcribed from real funk tracks. Two drum-breaks were transcribed from drum-kit groove templates from Garageband 5.1 (Apple, Inc.). The remaining 14 drum-breaks were specifically constructed for the experiment in order to increase the spread of syncopation at both ends of the spectrum … None of the drum-breaks included any microtiming.
+@ Microtiming is the tiny pushes and drags of a live drummer. So everything below is about where notes are written, not about feel. If you produce, those are two separate tools.
+{beats}
+## ||| Discussion
+||| Using a web-based rating survey we found an inverted U-shaped relationship between degree of syncopation in drum-breaks and movement- and pleasure-ratings … As the syncopation in the drum-breaks increased, ratings increased accordingly, but only to an optimal point, after which a continued increase in syncopation caused decreasing movement desire and pleasure.
+{curves}
+||| Ratings were amplified by people's experience with dancing, but were not significantly affected by musical training or familiarity with groove.
+{listeners}
+||| low degrees of syncopation were rated higher than high degrees of syncopation for movement ratings only. While drum-breaks with too much syncopation may prevent successful entrainment and thus inhibit the desire to move, it may be that feelings of pleasure are still elicited that are unrelated to groove – for instance, high levels of syncopation may be associated with ‘free jazz’ … these interpretations require further study before confident conclusions can be drawn.
+||| entrainment feels good when there is some structural resistance against the regular pulse in the musical material.
+||| With <span class="beat" role="button" tabindex="0" aria-label="low degrees of syncopation, play the beat" data-b="lo">low degrees of syncopation</span>, all or most metric expectations are confirmed, since there is little or no syncopation to violate them; and with <span class="beat" role="button" tabindex="0" aria-label="high degrees of syncopation, play the beat" data-b="hi">high degrees of syncopation</span>, there are only weak expectations to be violated, since the high degree of complexity disrupts metre perception and hence the generation of metric expectations.
+||| <span class="beat" role="button" tabindex="0" aria-label="Medium degrees of syncopation, play the beat" data-b="mid">Medium degrees of syncopation</span>, however, may provide just the right balance between sufficient rhythmic predictability for metre to be perceived and metrical expectations to occur, and sufficient complexity for those expectations to be violated and thus pleasure to be released
+@ Csikszentmihalyi’s <i>Flow</i> draws a similar picture, with absorption sitting between boredom and anxiety. That parallel isn’t in the paper.
+||| A difficulty for an expectation-based account of the pleasure of groove is that the characteristically constant repetition of the syncopated rhythms should lead to decreasing rhythmic unexpectedness and decreasing pleasure. An alternative is that the structural resistance provided by syncopation elicits a pleasurable desire to move because syncopation requires a certain degree of active participation on the part of the listener.
+||| In this way, syncopation in music associated with groove could be seen as an invitation to the body to synchronise with the metre, the desire to move may be a response to this invitation and the pleasure a result of the fulfilled desire.
+||| In fact, the ways in which the ratings recorded in our study relate to overt body-movement in response to groove remain unknown more broadly. It could be that the relationship between syncopation and wanting to move changes when people are actually moving
+||| the study of groove furthers our knowledge about musical behaviour more broadly, a behaviour that remains uniquely human and culturally ubiquitous.

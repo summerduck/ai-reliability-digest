@@ -1,0 +1,30 @@
+lang: ru
+source: noise
+licence: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+colours: #c9281f #fff light-dark(#c9281f,#ff8d84)
+topic: Суждения, ошибки
+title: Repeatability and Reproducibility of Decisions by Latent Fingerprint Examiners
+standfirst: Семьдесят два специалиста по отпечаткам пальцев через семь месяцев снова получили снимки, которые уже видели. О том, что это повтор, им не сказали.
+byline: Ulery, Hicklin, Buscaglia, Roberts. PLoS ONE, 2012. <a href="https://doi.org/10.1371/journal.pone.0032800" target="_blank" rel="noopener">Статья целиком</a>
+---
+Экспертам показывали отпечатки, которые они видели в первом исследовании; о том, что они их уже видели, им не говорили. … Пары подбирали так, чтобы они были трудными. … Подавляющее большинство участников согласились, что отпечатки похожи на те, что встречаются в реальных делах. ||| The examiners were presented with fingerprints they had seen in the initial study; they were not told that they had previously seen these prints. … Image pairs were selected to be challenging … A large majority of the participants agreed that the fingerprints were representative of casework
+Использование скрытых следов пальцев и ладоней в криминалистике опирается на решения, которые эксперты принимают при анализе, сравнении и оценке. … Те, кто получает эти решения, должны знать, верны ли они и были бы они такими же в другой раз. ||| The forensic use of latent fingerprints and palmprints depends on the analysis, comparison, and evaluation decisions made by expert latent print examiners. … the recipients of latent print examiners' decisions must know whether those decisions are correct, and whether they would get the same decisions on a different occasion.
+Словом «воспроизводимость» мы называем согласие между экспертами (придут ли двое к одному решению по одним и тем же отпечаткам), а словом «повторяемость» — согласие эксперта с самим собой. ||| we use the term reproducibility to refer to inter-examiner agreement (whether two examiners reach the same decision on the same fingerprints) and repeatability to refer to intra-examiner agreement
+## Результаты ||| Results
+Эксперты повторили 89,1% своих решений об индивидуализации и 90,1% решений об исключении; в большинстве изменённых случаев эксперт переходил к ответу «данных недостаточно». ||| Examiners repeated 89.1% of their individualization decisions, and 90.1% of their exclusion decisions; most of the changed decisions resulted in inconclusive decisions.
+@ «Индивидуализация» значит «это один и тот же палец», «исключение» значит «пальцы разные».
+{dots}
+Ни одна ложноположительная ошибка не повторилась (n = 4); ложноотрицательные повторились в 30% случаев. ||| No false positive errors were repeated (n = 4); 30% of false negative errors were repeated.
+@ Ноль из четырёх звучит успокаивающе, но четыре случая почти ничего не доказывают.
+По многим изображениям и парам решения очень надёжны (повторяемы и воспроизводимы); там же, где группа не достигает высокой воспроизводимости, мы видим и высокую непоследовательность отдельных экспертов. ||| many images and image pairs are associated with highly reliable decisions (repeatable and reproducible); among those images (image pairs) where the group does not achieve highly reproducible results, we observe a high level of intra-examiner inconsistency.
+Трудность хорошо предсказывала пониженную повторяемость и воспроизводимость решений — и об индивидуализации, и об исключении. ||| Difficulty proved to be a good predictor of decreased repeatability and reproducibility of both individualization and exclusion decisions
+{difficulty}
+Эти данные указывают, что слепая проверка (оценка по воспроизводимости) эффективнее самопроверки (повторяемости) в обнаружении ложноотрицательных ошибок (81% против 69,9%). ||| These data indicate that blind verification (estimated by reproducibility) is more effective than self-verification (repeatability) in detecting false negative errors (81% vs. 69.9%).
+@ В реальной лаборатории решение «это один палец» обычно проверяет второй эксперт. Проверяют ли остальные решения, зависит от лаборатории.
+## Обсуждение ||| Discussion
+Почему эксперты не всегда повторяют собственные решения? Чаще всего непоследовательность касается того, счёл ли эксперт данные достаточными для вывода. ||| Why do examiners not always repeat their own decisions? Most of the inconsistency pertains to whether the examiners considered that the information available was sufficient to reach a conclusion
+Мы понимаем это так: качество и количество признаков, как их видят эксперты, образуют непрерывную шкалу. Разброс во многом возникает оттого, что в этом непрерывном пространстве приходится принимать дискретные решения в пограничных или сложных случаях. ||| Our interpretation is that there is a continuum of the quality and quantity of features as interpreted by examiners. Much of the variability arises from making discrete decisions in this continuous decision space in borderline or complex cases
+{coin}
+@ Канеман, Сибони и Санстейн в книге «Шум» называют такой разброс у одного человека occasion noise, шумом конкретного случая. Тестировщику он знаком по нестабильным тестам: непрерывную величину, например время загрузки, сравнивают с жёстким порогом, и рядом с порогом ответ прыгает.
+В некоторых трудных случаях эксперту неочевидно, что уместнее: сделать вывод или признать данные недостаточными. ||| in some difficult cases it is not apparent to the examiner whether a conclusion or inconclusive decision is appropriate.
+Большинство решений экспертов, хотя и не все, хорошо повторялись и воспроизводились. ||| Most but not all examiner decisions were highly repeatable and reproducible.
