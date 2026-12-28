@@ -6,7 +6,7 @@
       "WebFetch",
       "Read(./feed/telegram/**)",
       "Edit(./feed/telegram/posts/**)",
-      "Bash(python3 feed/telegram/article.py https:*)",
+      "Bash(python3 feed/telegram/article.py *)",
       "Bash(python3 feed/telegram/check.py feed/telegram/posts/*)",
       "Bash(python3 feed/telegram/covers.py search *)",
       "Bash(python3 feed/telegram/covers.py sheet *)",

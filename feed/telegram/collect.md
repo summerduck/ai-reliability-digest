@@ -11,6 +11,7 @@ Run commands from the repository root, exactly in the forms shown here. Other co
 2. Find candidates with WebSearch, and with WebFetch on the sites below. Take about twice as many as needed.
 3. `python3 feed/telegram/article.py URL` saves the whole article and prints the path. Read the file
    itself. If the text is missing, short or behind a paywall, drop the article.
+   WebFetch gives a summary, never write from it. If the command is refused, stop and say so.
 4. Write the posts into the file, then run `python3 feed/telegram/check.py FILE`. Fix or replace what
    fails. Never change an evidence quote to get past the check: go back to the article.
 5. Choose covers. `python3 feed/telegram/covers.py search 'owl|bat'` lists old engravings,
@@ -59,7 +60,7 @@ For someone who builds products on ready models. Not for researchers who train t
 - Places to look: simonwillison.net, anthropic.com/engineering, latent.space, seangoedecke.com,
   hamel.dev, eugeneyan.com, blog.langchain.com, qdrant.tech, huggingface.co/papers, netflixtechblog.com,
   blog.cloudflare.com, github.blog, dropbox.tech, slack.engineering, engineering.fb.com,
-  engineering.atspotify.com, martinfowler.com, hillelwayne.com, danluu.com. Search beyond them too.
+  engineering.atspotify.com, martinfowler.com, hillelwayne.com, danluu.com. Search beyond them too. At most two posts from one site.
 
 ## Channel "life"
 
