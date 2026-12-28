@@ -44,3 +44,10 @@ Those need a fresh deck every day.
 - At least one more figure inside. Use the source's own figures when the licence allows, unmodified and credited.
 - Say on the chart when values were read off a figure or calculated. Never plot invented data.
 - `img/` holds figures from Méndez Harper, Bumbaugh and Hendon, iScience 2024 (doi 10.1016/j.isci.2024.110639), CC BY-NC-ND 4.0, unmodified.
+
+## Deck 3 changes
+
+- Each piece starts with something to play with (game, simulator, drawing, sound); the explanation comes after.
+- Each piece ends with one small real-world task: time and what it needs stated, no streaks, reminders or productivity framing.
+- Tasks taken are listed at the end of the deck. `reactions/try-{id}` stores taken/done; `sessions` stores interaction counts per piece.
+- Statistics pieces are original implementations inspired by Seeing Theory, linked to the matching chapter; no code or visuals copied.
