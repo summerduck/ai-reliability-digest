@@ -97,3 +97,4 @@ More figure credits: `img/dog-fig1a.jpg`, `img/dog-fig1b.jpg` from Hart et al. 2
 - Papers without a confirmed open licence: a retelling with short quotations, labelled as such.
 - Editor's comments (caveats, updates, term definitions) sit in a separate block labelled "Комментарий" / "Note", never mixed into the authors' text.
 - The build fails if an English quotation is not found verbatim in the source text. Translations are not covered by this check and need reading.
+- Titles are the papers' own titles, in the original language, checked against the source. No invented headlines, no teaser endings in the standfirst.
