@@ -9,7 +9,8 @@ Run commands from the repository root, exactly in the forms shown here. Other co
    `feed/telegram/posts/<channel>/` as a sample of the format and tone. `state.json` lists what was
    sent and the reactions: ❤, 🔥 and 👍 mean more like this, 👎 means less.
 2. Find candidates with WebSearch, and with WebFetch on the sites below. Take about twice as many as needed.
-3. `python3 feed/telegram/article.py URL` saves the whole article and prints the path. Read the file
+3. `python3 feed/telegram/article.py URL` saves the whole article and prints the path
+   and the reading time. Check the time against the channel's limits first. Then read the file
    itself. If the text is missing, short or behind a paywall, drop the article.
    WebFetch gives a summary, never write from it. If the command is refused, stop and say so.
 4. Write the posts into the file, then run `python3 feed/telegram/check.py FILE`. Fix or replace what
@@ -56,6 +57,7 @@ For someone who builds products on ready models. Not for researchers who train t
   software engineering (architecture, reliability, incidents), two on company cases.
 - Pieces with data, an experiment, code or a real incident, from about the last two months. Older ones
   only when they stand out.
+- Reading time: mostly up to 30 minutes. Up to an hour for at most two that are really worth it.
 - No test automation. No announcements, product promotion, lists of tips, funding news or summaries of
   other people's work.
 - Places to look: simonwillison.net, anthropic.com/engineering, latent.space, seangoedecke.com,
@@ -70,6 +72,7 @@ Curious reading for the evening. At most two posts on one topic.
 - Everyday life in English history; Belarus, the Grand Duchy of Lithuania and their languages; books and
   their authors (Austen, the Brontës, Potter, The Witcher); music theory and production; dogs; coffee and
   food; psychology of perception; drawing and design; old and e-ink devices; one thing from nowhere.
+- Reading time: up to 20 minutes. From 20 to 30 only for something unusually interesting, at most two.
 - Essays and studies of any age. A mix of both, at least half not academic papers.
 - Never: other people's success stories, war and current politics, productivity or self-improvement
   advice, health scares.

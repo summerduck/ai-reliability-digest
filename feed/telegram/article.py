@@ -67,4 +67,4 @@ if __name__ == "__main__":
         D.mkdir(exist_ok=True)
         f = D / (hashlib.sha1(url.encode()).hexdigest()[:10] + ".txt")
         f.write_text(t)
-        print(f, len(t.split()), "words")
+        print(f, len(t.split()), "words,", minutes(t), "minutes to read")

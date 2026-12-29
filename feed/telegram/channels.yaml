@@ -1,12 +1,15 @@
 # Slots are London time. "collect" is how many posts a weekly run aims for;
 # it runs only when fewer than "below" unsent posts are left.
+# "longest" is the reading time in minutes above which an article is refused.
 work:
   chat: -1005918410094
   slots: {weekday: ["12:41", "19:41"], weekend: []}
+  longest: 60
   collect: 10
   below: 6
 life:
   chat: -1005677168192
   slots: {weekday: ["21:11"], weekend: ["11:11", "21:11"]}
+  longest: 30
   collect: 9
   below: 6

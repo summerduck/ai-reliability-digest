@@ -23,27 +23,3 @@
     - 0.94
     light: 0.8
   minutes: 25
-- url: https://doi.org/10.1371/journal.pone.0078871
-  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3827309/
-  title: The Phylogeny of Little Red Riding Hood
-  text: 'Биологи строят родословные деревья видов. Здесь тем же способом сравнили 58 вариантов сказок
-    про Красную Шапочку и про волка и козлят, записанных у 33 народов. Смотрели на 72 детали сюжета: кто
-    герой, кто злодей, чем всё кончилось. Вышло, что это две разные сказки. Большинство африканских вариантов
-    ближе к козлятам. В Восточной Азии дети ночуют в одной постели с тигром или чудовищем под видом бабушки,
-    и эта история, вероятно, смешала обе. Тексты брали только в английском переводе, а часть родственных
-    связей подтверждается слабо.'
-  evidence:
-  - 58 variants of ATU 333/123 available in English translation from 33 populations
-  - it is possible to identify ATU 333 and ATU 123 as distinct international types
-  - most of the African tales can be classified as variants of ATU 123
-  - the East Asian tales probably evolved by blending together elements of both ATU 333 and ATU 123
-  cover:
-    id: 5-30
-    paper: '#e0a04a'
-    mode: fit
-    crop:
-    - 0.0
-    - 0.0
-    - 1.0
-    - 1.0
-  minutes: 40

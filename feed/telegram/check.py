@@ -62,7 +62,7 @@ def shape(post):
     return bad
 
 
-def problems(post, taken=()):
+def problems(post, taken=(), longest=60):
     bad = shape(post)
     if bad:
         return bad
@@ -83,6 +83,8 @@ def problems(post, taken=()):
     if lost := unsupported(post["text"], source):
         bad.append(f"numbers not in the article: {lost}")
     post["minutes"] = article.minutes(source)
+    if post["minutes"] > longest:
+        bad.append(f"{post['minutes']} minutes to read, the channel takes up to {longest}")
     return bad
 
 
@@ -91,9 +93,10 @@ def main(path, drop):
     posts = yaml.safe_load(path.read_text()) or []
     before = copy.deepcopy(posts)
     taken = feed.known_urls(skip=path)
+    longest = feed.CHANNELS.get(path.resolve().parent.name, {}).get("longest", 60)
     good = []
     for p in posts:
-        bad = problems(p, taken)
+        bad = problems(p, taken, longest)
         print("ok  " if not bad else "FAIL", p.get("title"), *(f"\n       {b}" for b in bad))
         if not bad:
             good.append(p)

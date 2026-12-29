@@ -155,6 +155,12 @@ def test_check_writes_reading_time(channel, monkeypatch, tmp_path):
     assert yaml.safe_load(f.read_text())[0]["minutes"] == 2
 
 
+def test_check_refuses_long_reads(monkeypatch):
+    monkeypatch.setattr(article, "text", lambda url: SOURCE + "word " * 7000)
+    assert any("minutes" in b for b in check.problems(post(), longest=30))
+    assert not check.problems(post(), longest=60)
+
+
 def test_check_refuses_repeats_and_unreadable(monkeypatch):
     monkeypatch.setattr(article, "text", lambda url: SOURCE)
     assert check.problems(post(), {"https://example.com/1"})
