@@ -181,6 +181,27 @@
     paper: '#a9c3d9'
     mode: fit
   minutes: 15
+- url: https://www.karonavitauta.org/u-erope-1
+  title: У Еўропе рыхтавалі маштабную дапамогу паўстанню Каліноўскага. Што ж пайшло не так?
+  text: У сакавіку 1863 года з Лондана выйшаў параход з тысячай вінтовак, трыма гарматамі і добраахвотнікамі
+    з розных краін. Ён вёз дапамогу паўстанню Каліноўскага. Каб яго не дагналі, італьянцы напаілі расейскіх
+    маракоў і сапсавалі катлы іх карабля. Але капітан адмовіўся плыць да Палангі, і зброю затрымалі шведы.
+    Другая спроба, ужо на іншым судне, скончылася штормам, патанулі не менш за 24 чалавекі. У сярэдзіне
+    доўгія спісы зброі, самае цікавае пачынаецца пасля іх.
+  evidence:
+  - '20 сакавіка 1863 года ў Лондане на параход пачалі грузіць узбраенне для паўстанцаў: тысячу вінтовак'
+  - Яны напаілі расейскіх маракоў, а затым пашкодзілі катлы паравой машыны расейскага карвета.
+  - Шведы загадалі выгрузіць узбраенне і ўзялі яго пад ахову.
+  - Патанулі не менш за 24 чалавекі - восем нашых землякоў і шаснаццаць замежнікаў.
+  cover:
+    id: 2-76
+    paper: '#dccfb9'
+    crop:
+    - 0.03
+    - 0.03
+    - 0.97
+    - 0.95
+  minutes: 9
 - url: https://doi.org/10.1177/2041669518821702
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6327345/
   title: The Mona Lisa Illusion—Scientists See Her Looking at Them Though She Isn’t
@@ -259,9 +280,9 @@
     was already available. Researchers tested the proteins in 645 sheets from the sixteenth to the twentieth
     century. Almost all were sheepskin, and for the rest it was impossible to tell sheep from goat. Sheepskin
     is fatty, and when it is processed gaps can form between its layers. If someone scrapes off the letters,
-    the layers come apart and the forgery shows. Exchequer clerks were told to use sheepskin back in the twelfth
-    century. But it was also much cheaper than calfskin, and the authors admit that price was a big part
-    of the reason.
+    the layers come apart and the forgery shows. Exchequer clerks were told to use sheepskin back in the
+    twelfth century. But it was also much cheaper than calfskin, and the authors admit that price was
+    a big part of the reason.
   evidence:
   - All 645 samples were identified as animals of the Bovidae family, of which 622 (96.4%) were identified
     as sheep
@@ -347,6 +368,28 @@
     - 1.0
     - 1.0
   minutes: 15
+- url: https://www.karonavitauta.org/u-daganyalki
+  title: У даганялкі з чэкістамі. Як ГПУ падбіралася да Якуба Коласа
+  text: 'У кастрычніку 1925 года ў Якуба Коласа зрабілі ператрус, а на наступны дзень выклікалі на допыт.
+    Яго абвінавачвалі ў тым, што ён кіруе падпольнай арганізацыяй. Праз год яму далі званне народнага
+    паэта: Маскве быў патрэбны вядомы беларускі пісьменнік. У 1930-я падазрэнні вярнуліся, у 1938 годзе
+    ў яго шукалі зброю, але дазволу на арышт Масква так і не дала. У артыкуле ёсць цытаты з допыту і з
+    данясенняў. Спісу крыніц няма.'
+  evidence:
+  - 24 кастрычніка 1925 года Іосіф Апанскі падпісвае ордэр на ператрус у Якуба Коласа
+  - І ў кастрычніку 1926 года Якубу Коласу, якога вось толькі што абляпілі ярлыкамі, прысвойваюць званне
+    народнага паэта Беларусі.
+  - У лютым 1938 года супрацоўнікі НКВД арганізоўваюць чарговы ператрус у Коласа - гэтым разам шукаюць
+    зброю.
+  cover:
+    id: 5-253
+    paper: '#a8c39a'
+    crop:
+    - 0.03
+    - 0.03
+    - 0.97
+    - 0.94
+  minutes: 6
 - url: https://www.quantamagazine.org/what-is-entropy-a-measure-of-just-how-little-we-really-know-20241213/
   title: What Is Entropy? A Measure of Just How Little We Really Know.
   text: Entropy is usually explained as a measure of disorder. This article goes from Sadi Carnot's 1824
