@@ -19,7 +19,7 @@ SOURCE = f"A Title — Here\n{QUOTE}\n{QUOTE.replace('one', 'two')}\n70,000 rows
 
 def post(n=1, **kw):
     return {"url": f"https://example.com/{n}", "title": "A Title – Here",
-            "text": "They checked 70,000 rows and got 12.5%. " + "text " * 40,
+            "text": "They checked 70,000 rows and got 12.5%. " + "text " * 20,
             "evidence": [QUOTE, QUOTE.replace("one", "two")],
             "cover": {"id": "1-2", "paper": "#a9c3d9"}, **kw}
 
@@ -129,8 +129,8 @@ def test_caption_escapes_html():
     ({}, None),
     ({"title": "Another title"}, "title"),
     ({"evidence": [QUOTE, "words nobody wrote in that article, not at all"]}, "quote"),
-    ({"text": "It came to 31%. " + "text " * 40}, "numbers"),
-    ({"text": "Проверили 70 000 строк. " + "текст " * 40}, "the text is in ru"),
+    ({"text": "It came to 31%. " + "text " * 20}, "numbers"),
+    ({"text": "Проверили 70 000 строк. " + "текст " * 20}, "the text is in ru"),
     ({"url": "http://example.com/1"}, "https"),
     ({"cover": {}}, "cover"),
 ])
@@ -178,3 +178,11 @@ def test_real_queue_is_well_formed():
             assert check.shape(p) == [], p["title"]
             urls.append(p["url"])
     assert len(urls) == len(set(urls))
+
+
+def test_quote_is_a_block_and_must_be_in_the_article(monkeypatch):
+    assert feed.caption(post(quote="x < y")).endswith("<blockquote>x &lt; y</blockquote>")
+    assert "blockquote" not in feed.caption(post())
+    monkeypatch.setattr(article, "text", lambda url: SOURCE)
+    assert not check.problems(post(quote=QUOTE))
+    assert "quote not in the article" in " ".join(check.problems(post(quote="nobody said this")))

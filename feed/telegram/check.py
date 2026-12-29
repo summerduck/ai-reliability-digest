@@ -46,8 +46,9 @@ def shape(post):
         return bad
     if not str(post["url"]).startswith("https://"):
         bad.append("link is not https")
-    if not 200 <= len(post["text"]) <= 750:
-        bad.append(f"text is {len(post['text'])} characters, want 200-750")
+    size = len(post["text"]) + len(post.get("quote", ""))
+    if not 100 <= size <= 450:
+        bad.append(f"text and quote are {size} characters, want 100-450")
     if len(feed.caption(post)) > 1024:
         bad.append("caption is over Telegram's 1024")
     if len(post["evidence"]) < 2 or any(len(q) < 40 for q in post["evidence"]):
@@ -82,7 +83,8 @@ def problems(post, taken=(), longest=60):
         bad.append("url and source are not the same article: the source does not name the url's DOI")
     if plain(post["title"]) not in flat:
         bad.append("the title is not in the article")
-    bad += [f"quote not in the article: {q[:70]}" for q in post["evidence"] if plain(q) not in flat]
+    bad += [f"quote not in the article: {q[:70]}" for q in [*post["evidence"], post.get("quote", "")]
+            if plain(q) not in flat]
     if lost := unsupported(post["text"], source):
         bad.append(f"numbers not in the article: {lost}")
     post["minutes"] = article.minutes(source)

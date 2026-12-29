@@ -1,11 +1,10 @@
 - url: https://www.anthropic.com/engineering/migrating-api-to-rust
   title: Migrating our Messages API to Rust
-  text: Anthropic rewrote its API from Python to Rust, and Claude wrote the first version of the main
-    part. In April it passed about 98% of its tests, yet on production traffic only about a quarter of
-    inputs matched the Python version. So the team started to run the model once, replay its output to
-    the Rust version, and give the differences to agents to fix. A request now takes about 70% less CPU.
-    Some of the agents' fixes passed the check without solving the problem, and engineers had to weed
-    them out. The company measured this itself, and it also sells Claude.
+  text: 'What happens when Claude rewrites a production API from Python to Rust?
+
+
+    It passed about 98% of its tests, but on production traffic only about a quarter of inputs matched
+    the old version. Anthropic, which makes Claude, measured this itself.'
   evidence:
   - Our Rust API passed about 98% of its tests in April, yet only about a quarter of inputs matched on
     production traffic
@@ -25,12 +24,11 @@
   minutes: 20
 - url: https://www.anthropic.com/research/components-of-agent-memory
   title: The components of agent memory
-  text: Between sessions, Anthropic's agents reread their old notes and build a wiki from them. It was
-    tested on 25 questions about an archive of roughly 350,000 internal files from an acquired company.
-    With search alone the agent scored 53%, with search and the wiki 61%, and each question took about
-    20,000 fewer tokens. The wiki without search gave 48%. In another task it grew larger than the documents
-    themselves. There were few questions, building the wiki also costs compute, and the company that measured
-    this sells the model.
+  text: 'Does an agent do better if it keeps a wiki of its own notes?
+
+
+    Only together with search. Search alone scored 53%, search with the wiki 61%, and the wiki alone 48%.
+    Anthropic tested this on its own model, on 25 questions.'
   evidence:
   - performance on the 25 questions grew from 13% to 48% of graded criteria
   - compared with 53% when it had access to the search tool alone

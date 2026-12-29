@@ -81,7 +81,8 @@ def language(s):
 def caption(p):
     e = html.escape
     time = "\n" + READ[language(p["text"])].format(p["minutes"]) if p.get("minutes") else ""
-    return f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>{time}\n\n{e(p["text"].strip())}'
+    quote = f'\n\n<blockquote>{e(p["quote"].strip())}</blockquote>' if p.get("quote") else ""
+    return f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>{time}\n\n{e(p["text"].strip())}{quote}'
 
 
 def telegram(method, photo=None, **data):

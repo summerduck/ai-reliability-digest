@@ -2,11 +2,12 @@
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC11011073/
   title: 'Dogs in Lithuania from the 12th to 18th C AD: Diet and Health According to Stable Isotope, Zooarchaeological,
     and Historical Data'
-  text: What did dogs eat in the Grand Duchy of Lithuania? Hunting dogs of the nobility lived mostly on
-    oat porridge, usually with fat, blood and meat scraps. Castles had special kitchens for them. In 1618
-    Jan Ostroróg advised against barley, because he thought it spoiled their sense of smell. Isotopes
-    in the bones of 75 dogs confirm that they ate a lot of grain. But the authors ask readers to treat
-    the diet calculations with caution.
+  text: 'What did hunting dogs in the Grand Duchy of Lithuania have for dinner?
+
+
+    Porridge, from their own kitchen in the castle. A hunting book of 1618 was strict about the menu.'
+  quote: hunting canines should only be given oats and no other cereals, especially barley, as barley
+    reduces a dog’s sense of smell
   evidence:
   - The diet of elite dogs was based on oat porridge, and was usually supplemented with fat, blood, and
     meat waste
@@ -24,12 +25,12 @@
   minutes: 45
 - url: https://daily.jstor.org/emily-brontes-lost-second-novel/
   title: Emily Brontë’s Lost Second Novel
-  text: In February 1848 a publisher wrote to Emily Brontë that he would gladly take on her second novel
-    and that there was no need to hurry. Nobody knows what happened to the manuscript. The biographer
-    Juliet Barker thinks Charlotte destroyed it to protect her sister's reputation. There is no proof
-    of that, and some scholars think the letter was meant for the third sister, Anne. Most of the article
-    is about what the novel might have been like, and this is guesswork based on Wuthering Heights and
-    the family's life.
+  text: 'What happened to Emily Brontë''s second novel?
+
+
+    Nobody can prove it, but the author of this essay has a suspect.'
+  quote: 'Whatever Charlotte Brontë was thinking, whatever was present on those pages, they went the way
+    of Rochester’s family home: up in flames.'
   evidence:
   - shall have great pleasure in making arrangements for your second novel
   - Some scholars speculate that this letter was actually meant for Anne Brontë
@@ -48,12 +49,10 @@
   minutes: 10
 - url: https://publicdomainreview.org/essay/twilight-of-the-velocipede
   title: Twilight of the Velocipede
-  text: Before typesetting machines, newspapers were set by hand, one letter at a time. In nineteenth-century
-    America compositors raced each other, and thousands of people came to watch. In 1870 George Arensberg
-    set about 760 words in an hour, a speed that was thought impossible. In Boston in 1886 three women
-    were faster than all the men who had raced the day before, but the organisers refused to count their
-    results. This is an excerpt from a book about American newspapers, and it ends in the same year, when
-    the Linotype machine was shown in New York.
+  text: Boston, 1886, a typesetting race for women. The winner beat every man who had raced the day before,
+    and the organisers refused to count it.
+  quote: Distractions abounded, including the museum’s two resident monkeys, Fido and Jack, but Kenney
+    persevered
   evidence:
   - setting more than two thousand “ems” of solid minion type in a single hour (about 760 words, or 13
     words a minute)
@@ -74,10 +73,12 @@
   minutes: 20
 - url: https://www.karonavitauta.org/kiravac-vecna
   title: Кіраваць вечна. Сакрэты дыеты Ягайлы, Жыгімонта, Казіміра
-  text: Што елі і пілі ўладары Вялікага Княства Літоўскага. Ягайла любіў боршч, грушы і салодкае, а на
-    яблыкі меў алергію. Цукеркі з шафранам лічыліся лекамі і поснай стравай, таму іх можна было есці і
-    ў пост, а посных дзён у годзе было каля 200. Да XVII стагоддзя елі рукамі і выціралі іх аб доўгі абрус.
-    Частка гісторый тут легенды і анекдоты, і аўтары самі пра гэта кажуць. Спіс кніг ёсць у канцы.
+  text: 'Чаму каралям і вялікім князям забаранялі есці дыні?
+
+
+    Ад іх нібыта паміралі. Хоць аўтары дапускаюць, што на дыні маглі спісваць і атручванні.'
+  quote: Да прыкладу ў 1461 годзе была пасмакавала “заморскіх” дыняў і... памерла беларуска Сафія  "Сонька"
+    Гальшанская, маці еўрапейскай дынастыі Ягелонаў.
   evidence:
   - Не пераносіў яблыкі, на якія меў алергію, наўзамен ім ласаваўся салодкімі грушкамі.
   - У годзе было блізу 200 посных дзён, і ў такія дні елі толькі раз у дзень
@@ -94,12 +95,13 @@
   minutes: 9
 - url: https://aeon.co/essays/where-do-children-s-earliest-memories-go
   title: Where do children’s earliest memories go?
-  text: Adults remember almost nothing from before the age of three or four, and people used to think
-    that small children simply don't form memories. But in one study children of two and a half described
-    things that had happened six months earlier. The psychologist Carole Peterson asked children about
-    their earliest memories, then asked again two years later. The younger ones had forgotten a lot and
-    even said that some of it had never happened to them. Memories with strong feelings lasted longer.
-    The essay is from 2014, and a good part of it is about the author's own family.
+  text: 'Why do we remember almost nothing from before the age of three?
+
+
+    Small children do have memories, and then they lose them. A psychologist asked the same children again
+    two years later.'
+  quote: '‘Even when we prompted them about their earlier memories, they said: “No, that never happened
+    to me,”’ Peterson told me. ‘We were watching childhood amnesia in action.’'
   evidence:
   - children who were just 2.5 years old could describe events from as far as six months into their past
   - 'Even when we prompted them about their earlier memories, they said: “No, that never happened to me,”'
@@ -117,12 +119,9 @@
   minutes: 20
 - url: https://aeon.co/essays/why-repetition-can-turn-almost-anything-into-music
   title: Why repetition can turn almost anything into music
-  text: Play a short piece of ordinary speech several times in a row, then play the whole recording, and
-    at that spot the person will seem to start singing. When something repeats, we listen less to the
-    meaning and more to pitch and rhythm. Elizabeth Margulis also describes experiments from her lab,
-    where random sequences of notes were played either once or six times in a row. Later people found
-    the looped ones more musical, though they did not remember which had been repeated. Repetition does
-    not explain everything in music, for example why a minor chord sounds dark. The essay is from 2014.
+  text: Why does an ordinary spoken phrase turn into a song if you play it several times?
+  quote: Put the most music-apathetic individual in a household where someone is rehearsing for a contemporary
+    music recital and they will leave whistling Ligeti.
   evidence:
   - it seems as if the speaker has broken into song, Disney-style
   - In the looped condition, the random sequence played not once but six times in a row.
@@ -140,13 +139,9 @@
   minutes: 15
 - url: https://daily.jstor.org/londons-railway-for-the-dead/
   title: London’s Railway for the Dead
-  text: In the middle of the nineteenth century London's graveyards were running out of room, and a private
-    company opened a large cemetery outside the city. A train took the coffins and the mourners there.
-    The dead had first, second and third class, and coffin tickets were sold one way only. The Bishop
-    of London did not like a company making money from funerals, or respectable people travelling with
-    sinners. There is not much about the railway itself. Most of the article is about overcrowded graveyards
-    and the fashion for cemeteries that looked like parks. It has some unpleasant details about how gravediggers
-    made room.
+  text: What does a city do when its graveyards are full? Victorian London put its dead on a train.
+  quote: The deceased rode first, second, or third class (to avoid posthumous intermingling of rich and
+    poor). But naturally, all coffin tickets were one way only.
   evidence:
   - The deceased rode first, second, or third class (to avoid posthumous intermingling of rich and poor).
   - But naturally, all coffin tickets were one way only.
@@ -165,12 +160,12 @@
   minutes: 8
 - url: https://www.quantamagazine.org/how-m-c-eschers-art-creates-bizarre-mathematical-worlds-20261118/
   title: How M.C. Escher’s Art Creates Bizarre Mathematical Worlds
-  text: M.C. Escher was bad at maths in school, but mathematicians later studied his prints. He worked
-    out his own rules for filling a sheet with fish, birds and lizards without gaps. Later he wrote letters
-    to the geometer Coxeter and used a diagram from his paper to make a series of circles where the figures
-    shrink towards the edge. In 2003 two mathematicians worked out how another print, Print Gallery, was
-    built, and filled in the gap that Escher had left in the centre. This is a short story and a set of
-    captioned works for an exhibition in New York. The maths itself is explained only briefly.
+  text: 'How did an artist who was bad at maths at school end up inspiring mathematicians?
+
+
+    In 1959 Escher wrote to his son:'
+  quote: I’m starting to speak a language which is understood by very few people. It makes me feel increasingly
+    lonely
   evidence:
   - Escher struggled with mathematics as a student, once remarking that he “never got a pass mark.”
   - he developed his own system for tessellating space, finding ways to cover a print with irregular shapes
@@ -183,11 +178,11 @@
   minutes: 15
 - url: https://www.karonavitauta.org/u-erope-1
   title: У Еўропе рыхтавалі маштабную дапамогу паўстанню Каліноўскага. Што ж пайшло не так?
-  text: У сакавіку 1863 года з Лондана выйшаў параход з тысячай вінтовак, трыма гарматамі і добраахвотнікамі
-    з розных краін. Ён вёз дапамогу паўстанню Каліноўскага. Каб яго не дагналі, італьянцы напаілі расейскіх
-    маракоў і сапсавалі катлы іх карабля. Але капітан адмовіўся плыць да Палангі, і зброю затрымалі шведы.
-    Другая спроба, ужо на іншым судне, скончылася штормам, патанулі не менш за 24 чалавекі. У сярэдзіне
-    доўгія спісы зброі, самае цікавае пачынаецца пасля іх.
+  text: 'Як паўстанню Каліноўскага везлі морам зброю з Лондана?
+
+
+    Расейцы пра гэта даведаліся, і параход маглі не выпусціць. Тады ўмяшаліся італьянскія рэвалюцыянеры.'
+  quote: Яны напаілі расейскіх маракоў, а затым пашкодзілі катлы паравой машыны расейскага карвета.
   evidence:
   - '20 сакавіка 1863 года ў Лондане на параход пачалі грузіць узбраенне для паўстанцаў: тысячу вінтовак'
   - Яны напаілі расейскіх маракоў, а затым пашкодзілі катлы паравой машыны расейскага карвета.
@@ -205,11 +200,11 @@
 - url: https://doi.org/10.1177/2041669518821702
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6327345/
   title: The Mona Lisa Illusion—Scientists See Her Looking at Them Though She Isn’t
-  text: If a person in a portrait looks straight at the painter, viewers feel watched wherever they stand.
-    This is called the Mona Lisa effect, but nobody had tested it on the Mona Lisa herself. Twenty-four
-    people looked at her on a screen and marked on a folding ruler where her eyes were pointing. It turned
-    out that she looks past us, about 15 degrees to the viewer's right. The effect is real, it just does
-    not happen with her. The test used a picture on a monitor, not the painting in the Louvre.
+  text: 'Does the Mona Lisa really follow you with her eyes?
+
+
+    The effect is named after her, but nobody had checked it on the painting itself. Then two researchers
+    put twenty-four people in front of her picture and gave them a folding ruler.'
   evidence:
   - The effect occurs reliably but was not tested with Mona Lisa herself.
   - observers perceived a line of gaze with an angle of 15.4° to their right-hand side
@@ -227,11 +222,12 @@
   minutes: 7
 - url: https://daily.jstor.org/harry-potter-the-arthurian-romance/
   title: Harry Potter, the Arthurian Romance
-  text: Two researchers compared the Harry Potter books with medieval French romances about King Arthur.
-    They found many similarities, such as a magic cloak, turning into someone else and an adventure underwater.
-    Ginny, whom Harry marries, is short for Ginevra, and that is a form of Guinevere, the name of Arthur's
-    wife. Rowling studied French literature at university, but it is only a guess that the similarities
-    come from there. The piece is short and retells someone else's work.
+  text: 'What do Harry Potter and King Arthur have in common?
+
+
+    A sword, a wife called Ginevra, and some monsters. Though Harry is gentler with them.'
+  quote: an ogre is killed in Claris et Laris, while Harry and his friends are merely able to render unconscious
+    the troll in the girl’s bathroom
   evidence:
   - J.K. Rowling studied French and French literature at the University of Exeter, which might explain
     the elements of medieval French romance
@@ -249,12 +245,13 @@
   minutes: 5
 - url: https://daily.jstor.org/how-coffee-went-from-a-mystical-sacrament-to-an-everyday-drink/
   title: How Coffee Went from a Mystical Sacrament to an Everyday Drink
-  text: In Ethiopia coffee was part of communal ceremonies, and on hunting treks it helped people bear
-    hunger. The Haya people of Tanzania priced cattle in coffee beans. In Yemen coffee was drunk by Sufis,
-    Muslim mystics, during their night-time chanting. Coffeehouses worried some Muslim clerics and some
-    European rulers, because people met there and talked. In France in 1789 they really were used to plan
-    a revolution. This is a short summary of a paper by Steven Topik, and it goes through several centuries
-    very quickly.
+  text: 'How did coffee get from a sacred ceremony to the office kitchen?
+
+
+    On the way it was money, medicine and a reason for rulers to worry. One soldier of the American Civil
+    War remembered it like this:'
+  quote: if there had been reverence enough among the veterans to form the basis of a new religion, their
+    gods would have been Fire and Coffee.
   evidence:
   - locals used it as a sacrament in communal ceremonies and to keep up energy and blunt hunger during
     hunting treks
@@ -276,13 +273,11 @@
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC8550019/
   title: 'Scratching the surface: the use of sheepskin parchment to deter textual erasure in early modern
     legal deeds'
-  text: In Britain, deeds for land and houses were written on animal skin for centuries, even when paper
-    was already available. Researchers tested the proteins in 645 sheets from the sixteenth to the twentieth
-    century. Almost all were sheepskin, and for the rest it was impossible to tell sheep from goat. Sheepskin
-    is fatty, and when it is processed gaps can form between its layers. If someone scrapes off the letters,
-    the layers come apart and the forgery shows. Exchequer clerks were told to use sheepskin back in the
-    twelfth century. But it was also much cheaper than calfskin, and the authors admit that price was
-    a big part of the reason.
+  text: 'Why did English lawyers write on sheepskin for centuries?
+
+
+    Not only because it was cheap. If someone scraped off the text to change the deal, the skin gave them
+    away.'
   evidence:
   - All 645 samples were identified as animals of the Bovidae family, of which 622 (96.4%) were identified
     as sheep
@@ -302,11 +297,12 @@
   minutes: 15
 - url: https://www.karonavitauta.org/investycyya-radzivila-belaruski-rok
   title: Інвестыцыя Радзівіла ў беларускі рок
-  text: У 1986 годзе студэнт знайшоў на гарышчы суседскай хаты слуцкі пояс XVIII стагоддзя, даўжынёй чатыры
-    метры. Такія паясы насіла шляхта. Ён адрамантаваў знаходку, і пояс купіў музей Максіма Багдановіча,
-    больш чым за тысячу рублёў. Грошы аддалі гурту «Мроя», і музыкі набылі на іх уласныя інструменты.
-    Пазней з «Мроі» вырас гурт NRM. Нататка зусім кароткая. Радзівіл у загалоўку таму, што выраб паясоў
-    у Слуцку, як піша аўтар, аднавіў ён.
+  text: 'Што агульнага ў слуцкага пояса і беларускага року?
+
+
+    У 1986 годзе студэнт знайшоў на вясковым гарышчы пояс XVIII стагоддзя. Музей купіў яго больш чым за
+    тысячу рублёў, а грошы пайшлі гурту «Мроя».'
+  quote: Пояс пераўтварыўся не столькі ў грошы, колькі ў новы беларускі vibe.
   evidence:
   - У 1986 годзе ў вёсцы Мікелеўшчына на Мастоўшчыне на гарышчы старой суседскай хаты студэнт
   - Пояс там набываюць за значную на той савецкі час - больш за тысячу рублёў
@@ -323,12 +319,11 @@
   minutes: 3
 - url: https://daily.jstor.org/victorian-microscope-enchanted-world/
   title: Under Victorian Microscopes, an Enchanted World
-  text: 'In Victorian Britain microscopes became cheaper, and looking through them became a popular hobby.
-    People often described what they saw in words from fairy tales: one naturalist called a group of protozoa
-    a tree from fairy-land. It worked the other way too. Fairies used to be imagined as the size of a
-    child, but in the nineteenth century they became tiny, and the historian Laura Forsberg links this
-    to what was seen under the microscope. People did not agree about it: the microscope was used as an
-    argument both by those who believed in fairies and by those who didn''t.'
+  text: 'What did Victorians see when they looked through a microscope?
+
+
+    Fairies. Even in serious lectures on science:'
+  quote: the slime from a rock-pool teems with fairy forms darting about.
   evidence:
   - As they became more powerful and more affordable, microscopy became an increasingly popular hobby.
   - Henry Slack described a group of protozoa as “a tree from fairy-land, in which every leaf has a sentient
@@ -348,12 +343,11 @@
   minutes: 9
 - url: https://arxiv.org/abs/2407.10301
   title: Does Burrows’ Delta really confirm that Rowling and Galbraith are the same author?
-  text: 'In 2013 a crime novel by Robert Galbraith came out, and it soon emerged that J.K. Rowling had
-    written it. The story is now used to teach how a program can recognise a writer by how often they
-    use certain words. The author of this paper questions the textbook example: of the three writers Rowling
-    is compared with, only one writes crime novels, and the other two are Tolkien and Lewis. The new test
-    uses modern crime and fantasy. Rowling is still the most likely author, but among crime novels the
-    answer is less certain, because Graeme Macrae Burnet comes out suspiciously close.'
+  text: 'Can a computer prove that J.K. Rowling wrote Robert Galbraith''s crime novel?
+
+
+    A popular tool says yes. But it compares the book with Tolkien and C.S. Lewis, who wrote something
+    quite different, so this author set up a fairer test.'
   evidence:
   - C.S. Lewis and J.R.R. Tolkien are writers from another era
   - Rowling remains the most likely candidate for the authorship of Galbraith’s novel
@@ -370,11 +364,11 @@
   minutes: 15
 - url: https://www.karonavitauta.org/u-daganyalki
   title: У даганялкі з чэкістамі. Як ГПУ падбіралася да Якуба Коласа
-  text: 'У кастрычніку 1925 года ў Якуба Коласа зрабілі ператрус, а на наступны дзень выклікалі на допыт.
-    Яго абвінавачвалі ў тым, што ён кіруе падпольнай арганізацыяй. Праз год яму далі званне народнага
-    паэта: Маскве быў патрэбны вядомы беларускі пісьменнік. У 1930-я падазрэнні вярнуліся, у 1938 годзе
-    ў яго шукалі зброю, але дазволу на арышт Масква так і не дала. У артыкуле ёсць цытаты з допыту і з
-    данясенняў. Спісу крыніц няма.'
+  text: 'Чаму Якуба Коласа так і не арыштавалі?
+
+
+    У 1925 годзе ў яго быў ператрус і допыт, а праз год яму далі званне народнага паэта.'
+  quote: Народны паэт быў патрэбны савецкай дзяржаве значна больш, чым яшчэ адзін абвінавачаны ў «нацыяналізме».
   evidence:
   - 24 кастрычніка 1925 года Іосіф Апанскі падпісвае ордэр на ператрус у Якуба Коласа
   - І ў кастрычніку 1926 года Якубу Коласу, якога вось толькі што абляпілі ярлыкамі, прысвойваюць званне
@@ -392,12 +386,13 @@
   minutes: 6
 - url: https://www.quantamagazine.org/what-is-entropy-a-measure-of-just-how-little-we-really-know-20241213/
   title: What Is Entropy? A Measure of Just How Little We Really Know.
-  text: Entropy is usually explained as a measure of disorder. This article goes from Sadi Carnot's 1824
-    book about steam engines to the modern view, where entropy shows what an observer does not know about
-    a system. If two gases cannot be told apart, then for us nothing changes when they mix. Once someone
-    finds a way to tell them apart, the same mixing can do work. Physicists have already built tiny engines
-    in the lab that run on information about a particle. What entropy means for a single electron is still
-    unclear, and the second half of the article is harder than the first.
+  text: 'Why do things fall apart by themselves, but never put themselves back together?
+
+
+    Physicists call it entropy, and many now think it says less about the world than about what we don''t
+    know.'
+  quote: It takes months of careful planning and artistry to craft a vase but an instant to demolish it
+    with a soccer ball.
   evidence:
   - Entropy is seen not as a property intrinsic to a system but as one that’s relative to an observer
     who interacts with that system.
@@ -413,12 +408,12 @@
   minutes: 30
 - url: https://publicdomainreview.org/essay/the-cats-meat-man
   title: 'The Cat’s Meat Man: Feeding Felines in Victorian London'
-  text: 'In Victorian London traders pushed carts of horse meat and offal for cats through the streets.
-    In a book from 1851 Henry Mayhew wrote that there were a thousand of them in the city, feeding about
-    300,000 cats. One trader told him he often walked forty miles a day. In January 1901 a restaurant
-    dinner was held for 250 of these traders, and the Duchess of Bedford passed round the sprouts. This
-    is an adapted excerpt from a book. There is a grim part in the middle: one of Jack the Ripper''s victims
-    was found by the back door of a house with a cat''s meat shop, and her wounds are described in detail.'
+  text: 'Who fed the cats of Victorian London?
+
+
+    Men with carts of cheap meat. One day they got a dinner of their own.'
+  quote: On January 10, 1901, twelve days before Queen Victoria did the unthinkable and died, 250 cat’s
+    meat men sat down to a slap-up dinner at a restaurant in Holborn, on the edge of central London.
   evidence:
   - there were a thousand such traders in London, serving about 300,000 cats
   - he seldom went less than thirty, and frequently forty miles, through the streets every day
@@ -436,13 +431,12 @@
   minutes: 15
 - url: https://daily.jstor.org/the-fairytale-language-of-the-brothers-grimm/
   title: The Fairytale Language of the Brothers Grimm
-  text: The Brothers Grimm said they had written down the tales exactly as they heard them. In fact they
-    took many from books or from acquaintances of their own class, and then edited them, Wilhelm most
-    of all. The names Hansel and Gretel were chosen because they sounded like folk names. At first the
-    tale was called “The Little Brother and the Little Sister”. Their interest in old language also led
-    to Grimm's Law, which describes how sounds in Germanic languages moved away from related ones, such
-    as the p in Latin pater and the f sound in German Vater. Grimm was not the first to notice it, but
-    he was the one who explained it in detail.
+  text: 'Did the Brothers Grimm really just write down what people told them?
+
+
+    They said so themselves, and it was not quite true.'
+  quote: We have added nothing of our own, have embellished no incident or feature of the story, but have
+    given its substance just as we ourselves received it.
   evidence:
   - We have added nothing of our own, have embellished no incident or feature of the story
   - many of their sources were either literary or gathered from eager acquaintances of their own class
@@ -455,11 +449,13 @@
   minutes: 15
 - url: https://www.karonavitauta.org/naistareisy-dzeyucy-ratusny-gadzinnik-eropy-znaxodzicca-belarusi-dakazana
   title: Найстарэйшы дзеючы ратушны гадзіннік Еўропы знаходзіцца ў Беларусі. Даказана
-  text: 'На вежы касцёла ў Гародні ідзе гадзіннік, які раней быў на ратушы. Першая згадка пра яго адносіцца
-    да 1541 года, і заводзяць яго дагэтуль уручную. У артыкуле яго параўноўваюць з гадзіннікамі ў Страсбуры,
-    Солсберы і Празе: там механізмы мянялі, перараблялі або здымалі з вежы. Ёсць і пра гадзіншчыкаў княства,
-    якіх называлі зэкгармістрамі. У загалоўку стаіць «даказана», але сам тэкст больш асцярожны: гадзіннік
-    «лічыцца» найстарэйшым з вядомых.'
+  text: 'Чаму найстарэйшы дзеючы ратушны гадзіннік Еўропы менавіта ў Гародні?
+
+
+    У Страсбуры і Солсберы старыя механізмы калісьці замянілі новымі, а гарадзенскі працуе і цяпер. Многія
+    гадзіннікі таго часу мы б і не пазналі.'
+  quote: Ратушныя гадзіннікі часта маглі не мець нават цыферблата, быў толькі механізм,  а звон на ўсю
+    гарадскую прастору выбіваў роўныя гадзіны.
   evidence:
   - узгадваецца ў архіўных дакумантах 25 ліпеня 1541 года
   - Яго старадаўні механізм захаваў сваю першапачатковую канструкцыю, як і раней заводзіцца ўручную
@@ -476,12 +472,12 @@
   minutes: 6
 - url: https://publicdomainreview.org/essay/filling-in-the-blanks-a-prehistory-of-the-adult-coloring-craze
   title: 'Filling in the Blanks: A Prehistory of the Adult Coloring Craze'
-  text: In 2015, 12 million colouring books for adults were sold. Two historians show that people were
-    already colouring printed pictures in the fifteenth century. Most of the woodcuts that survive from
-    that time are painted by hand. Often this was done in a workshop, but readers of books about plants
-    also did it themselves. In 1760 a book of flowers came out in London that was printed to be coloured
-    in, with advice on mixing paints. The authors only assume it was meant for adults. In the twentieth
-    century art historians disliked colour on prints and thought it was there to hide bad work.
+  text: 'When did adults start colouring in pictures?
+
+
+    Long before 2015. Here is what people did with one print of the Crucifixion from the fifteenth century:'
+  quote: Some have been left uncolored, and a couple have only the requisite blood added to complete the
+    image.
   evidence:
   - Nielsen logged sales of 12 million for the category in 2015
   - of surviving fifteenth-century woodcuts are hand colored
@@ -501,12 +497,11 @@
 - url: https://doi.org/10.1098/rsos.150081
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC4453253/
   title: 'The evolution of popular music: USA 1960–2010'
-  text: Researchers took half-minute clips of 17,094 songs from the American charts over fifty years and
-    analysed their chords and timbres by computer. Music changed fastest around 1964, 1983 and 1991. The
-    last change was the biggest, when rap entered the charts. The changes of 1964 began before the Beatles
-    arrived, and British bands picked them up and made them stronger. Songs did not become more alike
-    over time. But the study covers only hits, and judges them only by sound. One of the authors worked
-    at Last.fm, which supplied the recordings.
+  text: 'Did the Beatles really change American pop music?
+
+
+    Researchers went through about 17,000 songs from the charts and found three sudden changes, around
+    1964, 1983 and 1991. British bands did not start the first one.'
   evidence:
   - We obtained 30-s-long segments of 17 094 songs covering 86% of the Hot 100
   - 'We identified three revolutions: a major one around 1991 and two smaller ones around 1964 and 1983'
@@ -524,12 +519,12 @@
   minutes: 25
 - url: https://arzamas.academy/mag/1448-pets
   title: 'Чтение на 15 минут: «Домашние любимцы в Средние века»'
-  text: Отрывок из книги Кэтлин Уокер-Микл о том, как держали домашних животных в Средние века и немного
-    позже. У Петрарки был большой пёс, который боялся зайцев и скрёбся в дверь, если хозяин заспался.
-    Комнатных собачек обычно кормили хлебом и молоком, а двум обезьянкам епископа Даремского давали миндаль
-    с серебряной ложки. При французском короле Генрихе III в поездке 1586 года видели 1000 собачек, но
-    пишет об этом Агриппа д’Обинье, который эту страсть осуждал. Речь почти всё время о богатых домах.
-    О еде для кошек записей мало.
+  text: 'Чем в Средние века кормили домашних собак?
+
+
+    Часто лучше, чем ели обычные люди. А Петрарка своей собаке давал хлеб и воду, но без неё жизни не
+    представлял.'
+  quote: По мнению Петрарки, все, что нужно прилежному ученому, — это мир и покой, несколько слуг и собака.
   evidence:
   - «кротка как ягненок» по отношению к овцам, козам и козлятам и боится зайцев
   - держал двух избалованных домашних обезьянок, которых кормили очищенным миндалем с серебряной ложки
@@ -548,12 +543,11 @@
 - url: https://doi.org/10.1038/s41467-021-21326-w
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7925573/
   title: Unlocking history through automated virtual unfolding of sealed documents imaged by X-ray microtomography
-  text: 'Before envelopes, a letter was folded so that it became its own envelope. A postmaster''s trunk
-    still holds 577 such letters that nobody has ever opened. Researchers made three-dimensional X-ray
-    scans of four letters from the trunk, and a program unfolded them on screen. One of them, dated July
-    31, 1697, was read for the first time: Jacques Sennacques asks for a certified copy of the death notice
-    of Daniel Le Pers. Not all ink can be seen. If it is almost as dense as the paper, the text may not
-    show up. The method has not yet been tested on badly warped sheets.'
+  text: 'How do you read a letter sealed since 1697 without opening it?
+
+
+    Before envelopes, people folded a letter so that it became its own lock. Researchers scanned one with
+    X-rays and unfolded it on a computer.'
   evidence:
   - the process of folding and securing writing substrates to become their own envelopes
   - 577 letterpackets that have never been opened
@@ -572,11 +566,12 @@
   minutes: 25
 - url: https://www.karonavitauta.org/ilvinaya-dolya
   title: Ільвіная доля. Звярыныя забавы беларускіх уладароў
-  text: 'У Сярэднявеччы ўладары трымалі львоў, каб паказаць сваё багацце. Ягайла некалькі гадоў прасіў
-    іх у Фларэнцыі, а яму адмаўлялі: львы любяць цяпло, а зімы ў яго землях суровыя. Урэшце яму прадалі
-    самца і саміцу, але ўночы яны так рыкалі, што іх вывелі з замка. Вітаўт атрымаў льва ад крыжакоў і
-    ў адказ падарыў чатырох тураў. Ёсць і гісторыя пра карэту, якую ў Нясвіжы цягнулі восем мядзведзяў.
-    Некаторыя гісторыі тут, падобна, легенды.'
+  text: 'Навошта Вітаўту была малпа?
+
+
+    Ягайла гадамі прасіў у Фларэнцыі льва, а малпа Вітаўта, як кажуць, выратавала яго з пажару.'
+  quote: Малпа спачатку далікатна дакраналася да гаспадара, але ўбачыўшы, што полымя ўжо блізка, узялася
+    бесцырымонна трэсці Вітаўта і выліла яму на галаву некалькі балеяў вады
   evidence:
   - тасканцы згадзіліся прадаць Ягайлу ільвоў - самца і саміцу
   - Але вельмі хутка іх вывелі па-за замак, бо ўночы занадта рычэлі і не давалі спаць.
@@ -591,11 +586,11 @@
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7744678/
   title: 'A Dash of Virtual Milk: Altering Product Color in Virtual Reality Influences Flavor Perception
     of Cold-Brew Coffee'
-  text: Thirty-two people drank black cold brew while wearing virtual reality headsets. When the coffee
-    looked light in the headset, as if it had milk in it, it seemed creamier to them, though there was
-    no milk. It did not taste sweeter, and they did not like it more. Almost all of them were young men
-    from one university, and they tasted 30 ml at a time, so this says little about an ordinary morning
-    cup.
+  text: 'Does black coffee taste creamier if it only looks milky?
+
+
+    Researchers gave people black coffee and a VR headset. In the headset the same coffee was sometimes
+    light brown, as if with milk. It did seem creamier, but not sweeter.'
   evidence:
   - the light brown coffee rated to be creamier than dark brown coffee
   - beverage color did not influence perceived sweetness or liking
@@ -614,11 +609,11 @@
 - url: https://doi.org/10.1371/journal.pone.0082686
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3873274/
   title: Paedomorphic Facial Expressions Give Dogs a Selective Advantage
-  text: In four shelters researchers filmed how dogs met a stranger, and counted how many days each dog
-    waited for an owner. Dogs that raised their inner eyebrows more often found a home sooner. This movement
-    makes the eyes look bigger, like a puppy's. Tail wagging did not help. Only 27 dogs were included,
-    and with a strict statistical correction none of the links stays significant. It is also possible
-    that people saw sadness in that look, and not a puppy.
+  text: 'Why do dogs look at us with raised eyebrows?
+
+
+    Researchers filmed dogs in shelters and counted how often they did it. The ones that did it more found
+    a new home sooner.'
   evidence:
   - Dogs who exhibited facial expressions that enhance their neonatal appearance were preferentially selected
     by humans.
@@ -638,11 +633,11 @@
 - url: https://doi.org/10.1177/17470218231152368
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC10585939/
   title: 'The song that never ends: The effect of repeated exposure on the development of an earworm'
-  text: How does a song get stuck in your head? 44 people listened to little-known songs, each from one
-    to four times. The next day they had to memorise sequences and repeat them in order while the songs
-    played. Songs they had heard more often the day before usually distracted them more, even after the
-    music had stopped. The authors suggest that we sing along silently. On the second day people did want
-    to sing along more, but they did not like the songs any better. It did not work with every song.
+  text: 'How many times do you have to hear a song before it gets stuck in your head?
+
+
+    Researchers played people new songs from one to four times. The next day, the more often someone had
+    heard a song, the more it tended to get in the way of a memory test.'
   evidence:
   - repeated exposure to novel music in one session disrupted serial recall performance both during and
     following presentation of the music a day later
