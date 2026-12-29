@@ -13,6 +13,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -67,9 +68,19 @@ def slot_due(name, now, last):
     return reached[-1] if reached and reached[-1] > last else None
 
 
+READ = {"en": "About {} min to read", "be": "Чытаць каля {} хв", "ru": "Читать около {} мин"}
+
+
+def language(s):
+    """Of the languages the channels use: Belarusian has letters that Russian does not."""
+    if re.search("[ўі]", s.lower()):
+        return "be"
+    return "ru" if len(re.findall("[а-яё]", s.lower())) > len(re.findall("[a-z]", s.lower())) else "en"
+
+
 def caption(p):
     e = html.escape
-    time = f"\nЧитать около {p['minutes']} мин" if p.get("minutes") else ""
+    time = "\n" + READ[language(p["text"])].format(p["minutes"]) if p.get("minutes") else ""
     return f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>{time}\n\n{e(p["text"].strip())}'
 
 

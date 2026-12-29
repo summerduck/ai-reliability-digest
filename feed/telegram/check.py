@@ -66,6 +66,9 @@ def problems(post, taken=(), longest=60):
     bad = shape(post)
     if bad:
         return bad
+    want = feed.language(" ".join([post["title"], *post["evidence"]]))
+    if (got := feed.language(post["text"])) != want:
+        bad.append(f"the article is in {want}, the text is in {got}")
     if post["url"] in taken:
         bad.append("already in the channel or the queue")
     try:

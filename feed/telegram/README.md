@@ -1,6 +1,6 @@
 # Telegram feed
 
-Two channels with a few articles a day, each with a short Russian summary and an old engraving as the cover.
+Two channels with a few articles a day, each with a short summary in the language of the article and an old engraving as the cover.
 
 | | work | life |
 |---|---|---|
@@ -19,7 +19,7 @@ from `claude setup-token` (uses the Claude subscription, lasts a year). Without 
 To change the schedule edit `channels.yaml`; to change what is picked edit `collect.md`; to drop a post
 delete it from its file. By hand: `python3 feed/telegram/feed.py --help`, `feed/telegram/collect.sh work 3`.
 
-Numbers and quotes are checked by code. Whether the Russian text states them correctly is not.
+Numbers and quotes are checked by code. Whether the text states them correctly is not.
 
 Engravings: [Old Book Illustrations](https://www.oldbookillustrations.com) through the dataset
 gigant/oldbookillustrations, CC BY-NC 4.0. They are not stored here.

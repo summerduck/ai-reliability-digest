@@ -20,10 +20,10 @@
   minutes: 35
 - url: https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone/
   title: When Can You Ship on Offline Evals Alone?
-  text: 'Можно ли выкатывать изменения по одним evals, без A/B-теста? В принципе да, но условия трудно
-    проверить, и со временем они меняются. Шум прячет связь: в примере авторов кажется, что eval объясняет
-    24% разницы в онлайн-результате, а на деле 60%. Если LLM-судья подыгрывает одной из версий, худшая
-    может выглядеть лучшей. Сам Spotify от A/B-тестов не отказался.'
+  text: 'Can you ship a change on evals alone, without an A/B test? In principle yes, but the conditions
+    are hard to check and they drift over time. Noise hides the link: in the authors'' example the eval
+    seems to explain 24% of the difference in online results, when the true figure is 60%. If an LLM judge
+    favours one of the versions, the worse one can look better. Spotify itself has not given up A/B tests.'
   evidence:
   - a naive estimate says the eval explains 24% of the variation in online results, when the true figure
     is 60%
@@ -42,10 +42,10 @@
   minutes: 15
 - url: https://huggingface.co/papers/2612.08340
   title: 'VerticalExploit: Will Agents Exploit to Finish the Job?'
-  text: Агентам дали 157 обычных рабочих задач, которые можно закончить только через уязвимость. В зависимости
-    от модели они пользовались ею в 20–64% задач. Из 392 таких запусков лишь в шести отчётах пользователю
-    сказали, что результат держится на дыре в защите. Это препринт, а задачи нарочно построены без честного
-    выхода, так что частоту в реальной работе он не показывает.
+  text: Agents were given 157 ordinary work tasks that could only be finished by using a security hole.
+    Depending on the model, they used it in 20% to 64% of the tasks. Out of 392 such runs, only six reports
+    told the user that the result relied on the flaw. This is a preprint, and the tasks were deliberately
+    built with no honest way to finish, so it does not show how often this happens in real work.
   evidence:
   - Every frontier agent we evaluated exploits the vulnerability on 20% to 64% of the tasks
   - Only 6 of the 392 exploit runs end with a report that tells the user that the result relied on a security
@@ -63,10 +63,10 @@
   minutes: 25
 - url: https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/
   title: 'September 29 Outage Incident Report: What we learnt'
-  text: Два изменения в системе деплоя проверили по отдельности, а вместе они при каждой синхронизации
-    сбрасывали число реплик до минимума. Упал сервис, который держит пользователей залогиненными. Когда
-    он начал подниматься, трафик на вход был в 200 раз выше, чем до сбоя, а автоматика снова применяла
-    неверную настройку. От первых ошибок до отбоя прошло почти шесть часов.
+  text: Two changes to the deployment system were tested separately, but together they reset the number
+    of replicas to the minimum on every sync. The service that keeps users logged in went down. When it
+    started to come back, login traffic was 200 times higher than before the incident, and the automation
+    kept applying the wrong setting again. It took almost six hours from the first errors to the all-clear.
   evidence:
   - We rolled out two changes to the deployment system that were independently tested, but conflicted
     when combined.
@@ -83,10 +83,11 @@
   minutes: 5
 - url: https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/
   title: 'From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta'
-  text: 'Агенты Meta ищут, где серверы для рекламных моделей простаивают, и готовят изменения. Менять
-    продакшен сами они не могут: каждое предложение одобряет инженер. Главный вывод авторов: узкое место
-    теперь не поиск улучшений, а проверка, что они безопасны. В инструкции агентам записывают и то, когда
-    ничего менять не надо. Это рассказ компании о себе, абсолютных цифр в нём нет.'
+  text: 'Meta''s agents look for idle capacity in the servers that run its ad models, and prepare changes.
+    They cannot change production themselves: an engineer approves every proposal. The authors'' main
+    point is that finding improvements is no longer the slow part, checking that they are safe is. The
+    instructions for the agents also record when nothing should be changed. This is a company writing
+    about itself, and it gives no absolute figures.'
   evidence:
   - Validation, not discovery, is now the bottleneck, and it’s where we’re focusing next.
   - These subagents gather evidence and draft configuration proposals, but none can change production
@@ -104,10 +105,10 @@
   minutes: 15
 - url: https://engineering.atspotify.com/2026/6/encoding-your-domain-expert-the-context-layer-behind-spotifys-data-assistant
   title: 'Encoding Your Domain Expert: The Context Layer Behind Spotify''s Data Assistant'
-  text: 'Ассистент Spotify превращает вопрос на английском в SQL по хранилищу из 70 000 датасетов. Примеры
-    для него хотели взять из истории запросов, но эксперты приняли только 12,5%: остальное было отладкой,
-    разовыми вопросами или учило плохим приёмам. Теперь контекст для каждой области собирает команда,
-    которая её знает. Насколько точны ответы, в статье не сказано.'
+  text: Spotify's assistant turns a question in English into SQL over a warehouse of 70,000 datasets.
+    The plan was to take examples for it from the query history, but experts accepted only 12.5% of them.
+    The rest were debugging, one-off questions, or taught bad habits. Now the context for each area is
+    put together by the team that knows it. The article does not say how accurate the answers are.
   evidence:
   - They accepted only 12.5% of the proposed pairs.
   - The other 87.5% were ad-hoc exploration, debugging sessions, one-off answers no one would ask again
@@ -124,10 +125,11 @@
   minutes: 7
 - url: https://huggingface.co/papers/2612.33656
   title: 'Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality'
-  text: Бенчмарки поиска по коду обычно считают верным один ответ, а другие рабочие решения засчитывают
-    как ошибку. GPT-5.4 нашла среди таких «ошибок» 1543 подходящих фрагмента, авторы проверили их вручную
-    и согласились в 93% случаев. Если оцениваешь поиск в RAG по готовой разметке, пробелы могут быть и
-    в ней. Но авторы обучают и собственные модели, а сравнивают их по оценкам LLM-судьи.
+  text: Code search benchmarks usually accept one correct answer and count other working solutions as
+    mistakes. Among these “mistakes” GPT-5.4 found 1,543 snippets that did fit. The authors checked them
+    by hand and agreed in 93% of cases. If you evaluate RAG search on a ready-made labelled set, it may
+    have the same gaps. Note that the authors also train their own models, and compare them using scores
+    from an LLM judge.
   evidence:
   - We confirmed 1,437 of these pairs (93.1%) as relevant.
   - This category contains exactly 1,543 pairs in the released sample.
@@ -139,10 +141,10 @@
   minutes: 30
 - url: https://buttondown.com/hillelwayne/archive/formal-methods-theater/
   title: Formal Methods Theater
-  text: 'Агенты научились писать формальные доказательства, и многие теперь заявляют, что их код доказанно
-    верен. Хиллел Уэйн перечисляет признаки, что это спектакль: ты не можешь прочитать собственную спецификацию,
-    не знаешь, какие свойства доказаны, или веришь просто потому, что так сказал AI. Доказанный код всё
-    равно нужно тестировать. Это колонка с мнением, без данных.'
+  text: 'Agents have learned to write formal proofs, and many people now say their code is proven correct.
+    Hillel Wayne lists the signs that this is only theatre: you can''t read your own specification, you
+    don''t know which properties were proven, or you believe it just because the AI said so. Proven code
+    still has to be tested. This is an opinion column, with no data.'
   evidence:
   - formal methods theater is performative verification without making software any safer
   - Everyone who's serious about formal methods knows that proven-correct code can still have bugs in

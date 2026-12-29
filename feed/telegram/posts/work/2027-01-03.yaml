@@ -1,11 +1,11 @@
 - url: https://www.anthropic.com/engineering/migrating-api-to-rust
   title: Migrating our Messages API to Rust
-  text: Anthropic переписала свой API с Python на Rust, первую версию основной части написал Claude. В
-    апреле она проходила около 98% тестов, но на настоящем трафике с Python совпадала лишь примерно четверть
-    запросов. Тогда ответ модели стали получать один раз и подставлять в новую версию, а расхождения отдавать
-    агентам на исправление. Процессорного времени на запрос теперь уходит примерно на 70% меньше. Некоторые
-    правки агентов проходили проверку, но проблему не решали, и отсеивали их инженеры. Замеры сделала
-    сама компания, она же продаёт Claude.
+  text: Anthropic rewrote its API from Python to Rust, and Claude wrote the first version of the main
+    part. In April it passed about 98% of its tests, yet on production traffic only about a quarter of
+    inputs matched the Python version. So the team started to run the model once, replay its output to
+    the Rust version, and give the differences to agents to fix. A request now takes about 70% less CPU.
+    Some of the agents' fixes passed the check without solving the problem, and engineers had to weed
+    them out. The company measured this itself, and it also sells Claude.
   evidence:
   - Our Rust API passed about 98% of its tests in April, yet only about a quarter of inputs matched on
     production traffic
@@ -25,11 +25,12 @@
   minutes: 20
 - url: https://www.anthropic.com/research/components-of-agent-memory
   title: The components of agent memory
-  text: Агенты Anthropic между сессиями перечитывают старые записи и собирают из них вики. Её проверили
-    на 25 вопросах по архиву примерно из 350 000 внутренних файлов купленной компании. С одним поиском
-    агент набрал 53% баллов, с поиском и вики 61%, и на вопрос уходило примерно на 20 000 токенов меньше.
-    Одна вики без поиска дала 48%. В другой задаче она разрослась больше самих документов. Вопросов мало,
-    сборка вики тоже требует вычислений, а замеры сделала компания, которая продаёт эту модель.
+  text: Between sessions, Anthropic's agents reread their old notes and build a wiki from them. It was
+    tested on 25 questions about an archive of roughly 350,000 internal files from an acquired company.
+    With search alone the agent scored 53%, with search and the wiki 61%, and each question took about
+    20,000 fewer tokens. The wiki without search gave 48%. In another task it grew larger than the documents
+    themselves. There were few questions, building the wiki also costs compute, and the company that measured
+    this sells the model.
   evidence:
   - performance on the 25 questions grew from 13% to 48% of graded criteria
   - compared with 53% when it had access to the search tool alone

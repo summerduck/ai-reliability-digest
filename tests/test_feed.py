@@ -19,7 +19,7 @@ SOURCE = f"A Title — Here\n{QUOTE}\n{QUOTE.replace('one', 'two')}\n70,000 rows
 
 def post(n=1, **kw):
     return {"url": f"https://example.com/{n}", "title": "A Title – Here",
-            "text": "Проверили 70 000 строк, вышло 12,5%. " + "текст " * 40,
+            "text": "They checked 70,000 rows and got 12.5%. " + "text " * 40,
             "evidence": [QUOTE, QUOTE.replace("one", "two")],
             "cover": {"id": "1-2", "paper": "#a9c3d9"}, **kw}
 
@@ -129,7 +129,8 @@ def test_caption_escapes_html():
     ({}, None),
     ({"title": "Another title"}, "title"),
     ({"evidence": [QUOTE, "words nobody wrote in that article, not at all"]}, "quote"),
-    ({"text": "Вышло 31%. " + "текст " * 40}, "numbers"),
+    ({"text": "It came to 31%. " + "text " * 40}, "numbers"),
+    ({"text": "Проверили 70 000 строк. " + "текст " * 40}, "the text is in ru"),
     ({"url": "http://example.com/1"}, "https"),
     ({"cover": {}}, "cover"),
 ])
@@ -143,8 +144,10 @@ def test_reading_time_skips_references(channel, monkeypatch):
     source = "word " * 1000 + "\n## References\n" + "name " * 1000
     assert article.minutes(source) == 5
     assert article.minutes("word " * 5100) == 25
-    assert "около 5 мин" in feed.caption(post(minutes=5))
-    assert "мин" not in feed.caption(post())
+    assert "About 5 min to read" in feed.caption(post(minutes=5))
+    assert "Чытаць каля 5 хв" in feed.caption(post(minutes=5, text="Гадзіннік у Гародні"))
+    assert "Читать около 5 мин" in feed.caption(post(minutes=5, text="Часы в Гродно"))
+    assert "min to read" not in feed.caption(post())
 
 
 def test_check_writes_reading_time(channel, monkeypatch, tmp_path):
