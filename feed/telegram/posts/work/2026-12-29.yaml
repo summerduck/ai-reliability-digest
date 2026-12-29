@@ -1,10 +1,10 @@
 - url: https://martinfowler.com/articles/durable-execution-agents.html
   title: Long-horizon agents and durable execution
-  text: Агент неделями ждёт ответа менеджера и поставщика и должен пережить падение процесса. Каждый шаг
-    во внешний мир пишут в журнал, и после сбоя готовые шаги не повторяются. Но журнал хранит то, что
-    агент увидел, а не то, что случилось на самом деле. Поэтому нужны ещё ключи идемпотентности, повторная
-    проверка цены перед заказом и возможность его отменить. Всё показано на демо-агенте для закупок, с
-    кодом на Python.
+  text: An agent waits weeks for answers from a manager and a supplier, and has to survive a crash of
+    its process. Every step that touches the outside world is written to a log, and after a crash the
+    finished steps are not repeated. But the log keeps what the agent saw, not what really happened. So
+    you also need idempotency keys, a second price check before ordering, and a way to cancel the order.
+    Everything is shown on a demo purchasing agent, with code in Python.
   evidence:
   - A persistent log records what the agent saw, not what actually happened.
   - completed steps are skipped, and the program's state is rebuilt from the record
