@@ -6,10 +6,10 @@ work:
   slots: {weekday: ["12:41", "19:41"], weekend: []}
   longest: 60
   collect: 10
-  below: 6
+  below: 10
 life:
   chat: -1005677168192
   slots: {weekday: ["21:11"], weekend: ["11:11", "21:11"]}
   longest: 30
   collect: 9
-  below: 6
+  below: 9
