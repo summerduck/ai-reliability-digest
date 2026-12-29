@@ -23,6 +23,63 @@
     - 1.0
     - 0.86
   minutes: 45
+  retelling:
+  - img: animals-14-01023-g004.jpg
+    caption: A hunter, Faustinas Olejarčikas, with dogs, 1895–1904. Photo by Stanislovas Kazimieras Kosakovskis
+  - Archaeologists in Lithuania studied the bones of almost 200 dogs that lived there between the 12th
+    and 18th centuries. For 75 of them they also measured carbon and nitrogen in the bones, which shows
+    roughly what an animal ate during its life. Then they compared the results with old hunting books
+    and castle accounts.
+  - h: Porridge from their own kitchen
+  - A good hunting dog cost a lot, so it was looked after. That did not mean plenty of meat. Dogs in castles
+    and manors ate oat porridge with some fat, blood and meat scraps. Sometimes they got lamb, pork or
+    poultry, and bread was even baked for them.
+  - q: Manors and castles had special kitchens for preparing dog food.
+  - 'In 1618 Jan Ostroróg published a book about hunting with hounds, and it had strict rules about food.
+    Dogs should get oats and no other grain, except a little rye for one that had to gain weight. Goat
+    meat was highly recommended. Barley was the worst:'
+  - q: barley reduces a dog’s sense of smell
+  - The best dog was not to be fed first, even if people wanted to, “because a good dog should not be
+    fat”.
+  - h: A dog’s life in town
+  - 'Town dogs had it harder. Many were probably strays that lived on bones, rubbish and human waste.
+    You can see it in their teeth: about a third had serious problems with their teeth or jaws. In the
+    castles it was approximately 14%.'
+  - img: animals-14-01023-g005.jpg
+    caption: The skull of a dog from Vilnius, 16th–18th century. It had an inflamed jaw, had lost some
+      teeth, and its skull had been broken and healed
+  - Life was rough for both. Healed skull injuries were found in 24% of the town dogs in Vilnius and 22%
+    of the castle ones. They may come from fights with other dogs, from hunting, or from people who beat
+    them.
+  - h: What was in the bowl
+  - 'The authors put their measurements into a model that estimates where the protein came from:'
+  - list:
+    - 'Castle dogs: about 45–50% from grain, 25% from farm animals, 13% from wild game, and up to 10%
+      from fish and waste.'
+    - 'Town dogs: only 11% from grain. Human waste may have made up about 40%.'
+    - 'Dogs in the castle by the sea, in Klaipėda: 19% from freshwater fish, much more than inland.'
+  - These are rough numbers. The authors say themselves that the model depends a lot on what they put
+    into it, and that it “should therefore be treated with caution”.
+  - h: Dog number 8
+  - In Vilnius castle there were dogs of every size, from 28 cm to 75 cm tall. Big dogs did not eat better
+    than small ones. There was one exception, known as ID 8.
+  - 'It lived in the 14th century or close to it, stood 74.3 cm tall and looked like a Russian wolfhound
+    or a greyhound. It had very good teeth and a bad shoulder. It probably ate much more meat than the
+    others, and somebody seems to have buried it with care. The authors think it did not live in the kennel
+    at all:'
+  - q: living close to its owner in the position of a companion
+  - img: animals-14-01023-g006.jpg
+    caption: Skulls of two other hounds of this type from the castle in Vilnius, 13th–15th century, with
+      healed fractures
+  - h: Where they went
+  - Dogs were a popular present, and some travelled a long way. In the 19th century a hunting dog often
+    changed its owner three or four times, sometimes hundreds of kilometres apart.
+  - Later there was less and less big game, so nobody needed big dogs. The tall hounds of the nobles had
+    one more problem. After the uprising of 1863 the Russian Empire put a tax of 15 roubles on keeping
+    one. By the end of the century many of the old local breeds were gone, including the large Lithuanian
+    hound, the ogar.
+  - img: animals-14-01023-g003.jpg
+    caption: A dog similar to an ogar with Lithuanian peasants near Vilnius, 1841
 - url: https://daily.jstor.org/emily-brontes-lost-second-novel/
   title: Emily Brontë’s Lost Second Novel
   text: 'What happened to Emily Brontë''s second novel?
@@ -295,6 +352,51 @@
     - 0.98
     - 0.98
   minutes: 15
+  retelling:
+  - For centuries, English property deeds were written on animal skin, even when paper was cheaper and
+    allowed. But whose skin? Archives often did not know, and catalogues called it vellum, parchment or
+    simply “animal membrane”.
+  - Researchers cut tiny pieces from the edges of 645 pages, away from the ink, and looked at the proteins
+    in them. 622 of the pages were certainly sheep. The other 23 were sheep or goat, and the test could
+    not tell which. Not one was calf.
+  - img: 40494_2021_503_Fig1_HTML.jpg
+    caption: 'Two of the deeds: for land in Enfield, signed in 1499, and a mortgage from Bolton, signed
+      in 1927'
+  - h: A skin that keeps the evidence
+  - To change something written on parchment, you scrape the ink off and write over it. On sheepskin this
+    is hard to hide, because of fat. Fat can make up 30–50% of the dry weight of the layer that parchment
+    is made from. In cattle it is 2–3%.
+  - When the skin is prepared, the fat is washed out and leaves gaps between two layers. If you scrape
+    the page later, the layers can come apart, and everyone can see where somebody has been at work.
+  - img: 40494_2021_503_Fig2_HTML.jpg
+    crop:
+    - 0.655
+    - 0.345
+    - 0.945
+    - 0.635
+    caption: A marriage settlement from 1737. Somebody erased the text to change the date of the wedding,
+      and the dirty patch is still there
+  - h: People knew
+  - 'In the twelfth century a book of instructions for the royal treasury already told scribes to use
+    sheepskin, and it gave the reason:'
+  - q: for they do not easily yield to erasure without the blemish being apparent
+  - In the seventeenth century the judge Sir Edward Coke wrote that deeds should be on parchment, “for
+    the writing upon these is least liable to alterations or corruption”.
+  - It also shows in the way clerks fixed their own mistakes. In royal accounts of Tudor times they did
+    not scrape a wrong word away. They crossed it out and wrote the right one between the lines.
+  - h: It was cheaper too
+  - 'Honesty was not the only reason, and the authors say so. Britain was full of sheep: probably between
+    10 and 17 million of them from the twelfth to the seventeenth century. Good vellum needed calves younger
+    than about six weeks, and there were far fewer of those.'
+  - In 1593 a dozen sheets of sheepskin parchment cost 8 shillings on average. The same amount of vellum
+    cost 20.
+  - h: What happened to the deeds
+  - In 1925 a new law meant that old deeds no longer had to be kept. Many were thrown away or burnt, and
+    some were turned into lamp shades. Millions still survive, and few people read them, because most
+    of the text is the same legal formulas again and again. One historian called the record offices a
+    “mausoleum of parchment”.
+  - For these researchers the skin is as interesting as the words. It keeps a record of centuries of sheep,
+    trade and craft.
 - url: https://www.karonavitauta.org/investycyya-radzivila-belaruski-rok
   title: Інвестыцыя Радзівіла ў беларускі рок
   text: 'Што агульнага ў слуцкага пояса і беларускага року?
@@ -517,6 +619,54 @@
     - 1.0
     - 0.86
   minutes: 25
+  retelling:
+  - 'People have argued about the history of pop for as long as there has been pop. A group of researchers
+    decided to count instead. They took 30-second pieces of about 17,000 songs from the American chart,
+    the Billboard Hot 100, from 1960 to 2010. A computer listened to the chords and to the sound: loud
+    guitars, drums, a soft voice, speech.'
+  - 'Then they treated the charts the way a biologist treats fossils, as layers in which some species
+    appear and others die out. The paper is quite dry, but the authors could not resist a remark about
+    Queen’s Bohemian Rhapsody:'
+  - q: one of the few Hot 100 hits to feature an astrophysicist on lead guitar
+  - h: What died and what was born
+  - list:
+    - The chords that give blues and jazz their tense sound became about 75% rarer between 1960 and 2009.
+      The authors call it “the lingering death of Jazz and Blues in the Hot 100”.
+    - Songs with no clear chords hardly existed in the 1960s and 1970s. They took off in the late 1980s
+      with hip hop and reached their peak in 1993.
+    - Hard, loud drums grew until 1990, helped by drum machines and by the drum sound that Phil Collins
+      made famous. After that “the reign of the drum machine was over”.
+    - Loud guitars came in waves, with peaks in 1966 and 1985.
+  - img: rsos150081-g3.jpg
+    caption: Thirteen styles from 1960 (bottom) to 2010 (top). The wider the shape, the more songs in
+      the chart. The red one on the left is hip hop and rap
+  - h: Three revolutions
+  - 'Music changed all the time, but not at the same speed. The researchers found three moments when it
+    changed very fast: around 1964, 1983 and 1991.'
+  - In 1964 soul and rock pushed out doowop. In 1983 it was new wave, disco and hard rock. The biggest
+    of the three was 1991, when rap took over. The authors call the rise of rap the single most important
+    event in the sound of the American charts in all those fifty years.
+  - img: rsos150081-g5.jpg
+    crop:
+    - 0
+    - 0.6
+    - 1
+    - 1
+    caption: How fast the music was changing. Red and brown mean fast. The dashed lines mark the three
+      revolutions
+  - h: And the Beatles?
+  - It is often said that British bands changed American music in 1964. I Want to Hold Your Hand came
+    out in the USA on 26 December 1963, and dozens of British acts followed. But the changes had started
+    before that. The Beatles and the Rolling Stones were ahead of the others in some things, such as loud
+    guitars, and simply in fashion in the rest.
+  - q: even if the British did not initiate the American revolution of 1964, they did exploit it and,
+      to the degree that they were imitated by other artists, fanned its flames
+  - h: Does it all sound the same now?
+  - Not according to this study. The charts did become less varied in the early 1980s, when everyone used
+    the same loud guitars and drums, and the lowest point was around 1986. Then variety came back, and
+    it was greatest in the early 2000s.
+  - The study looks only at hits, not at all the music of the time, and it stops in 2010. It also shows
+    when music changed, but not why.
 - url: https://arzamas.academy/mag/1448-pets
   title: 'Чтение на 15 минут: «Домашние любимцы в Средние века»'
   text: 'Чем в Средние века кормили домашних собак?
@@ -564,6 +714,58 @@
     - 0.94
     light: 0.8
   minutes: 25
+  retelling:
+  - Before the 1830s most letters had no envelope. You folded the sheet of paper, tucked it in, sometimes
+    cut a slit in it or added glue, and the letter became its own envelope. Researchers call this letterlocking.
+  - It was more than a way to save paper. A well-locked letter could not be opened without tearing it,
+    so the person who got it could see whether somebody else had read it first.
+  - img: 41467_2021_21326_Fig1_HTML.jpg
+    crop:
+    - 0.022
+    - 0.268
+    - 0.505
+    - 0.372
+    caption: Letter DB-1627, front and back. Nobody has opened it since 1697
+  - h: A trunk of post nobody collected
+  - A postmaster in Europe kept a trunk of letters that were never delivered. They are about 300 years
+    old. The trunk holds 3148 items, and 577 of them are letters that have never been opened.
+  - 'Until now there was one way to read such a letter: cut it open. After that you have the text, but
+    you can no longer see how the letter was closed.'
+  - h: Unfolding it on a computer
+  - The researchers scanned the closed letters with X-rays. Old ink often contains iron, copper or mercury,
+    so it shows up bright. A program then finds the layers of paper, works out how they are folded and
+    flattens them into one page. Nobody has to tell it how many folds there are.
+  - img: 41467_2021_21326_Fig6_HTML.jpg
+    crop:
+    - 0
+    - 0
+    - 1
+    - 0.75
+    caption: The same letter, unfolded by the computer. Some of the white areas are pieces that the program
+      could not put in the right place
+  - To check the method, they also scanned a letter that was already open and compared the result with
+    a photograph of it. The two matched well.
+  - h: So what did it say?
+  - No secrets. On July 31, 1697, Jacques Sennacques wrote to his cousin Pierre Le Pers, a French merchant
+    in The Hague. He needed a certified copy of a death notice for a man called Daniel Le Pers. Before
+    the scan, only the name on the outside was known. The authors call it
+  - q: a letter typical of day-to-day communications of the time
+  - h: How to lock a letter
+  - The team also studied 250,000 old letters and sorted the ways of closing them. They describe 64 types,
+    from a simple fold to very safe ones, though some of these are only possible in theory. Most of the
+    opened letters in the trunk had weak locks. One was folded into a pentagon.
+  - img: 41467_2021_21326_Fig1_HTML.jpg
+    crop:
+    - 0
+    - 0.376
+    - 0.868
+    - 0.478
+    caption: How letter DB-1627 was probably folded, step by step
+  - h: What is still closed
+  - The method does not work for everything. Ink made from carbon may not show at all, and paper damaged
+    by water or heat is hard to flatten.
+  - But there is a lot left to read. One British archive has 160,000 undelivered letters taken from enemy
+    ships between the 17th and 19th centuries, and hundreds of items there are still unopened.
 - url: https://www.karonavitauta.org/ilvinaya-dolya
   title: Ільвіная доля. Звярыныя забавы беларускіх уладароў
   text: 'Навошта Вітаўту была малпа?

@@ -19,7 +19,9 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import article
 import requests
+import retell
 import yaml
 
 D = Path(__file__).parent
@@ -68,6 +70,8 @@ def slot_due(name, now, last):
     return reached[-1] if reached and reached[-1] > last else None
 
 
+SHORT = {"en": "Short version with pictures, about {} min", "be": "Коратка і з малюнкамі, каля {} хв",
+         "ru": "Коротко и с картинками, около {} мин"}
 READ = {"en": "About {} min to read", "be": "Чытаць каля {} хв", "ru": "Читать около {} мин"}
 
 
@@ -78,11 +82,16 @@ def language(s):
     return "ru" if len(re.findall("[а-яё]", s.lower())) > len(re.findall("[a-z]", s.lower())) else "en"
 
 
-def caption(p):
+def caption(p, page=None):
     e = html.escape
     time = "\n" + READ[language(p["text"])].format(p["minutes"]) if p.get("minutes") else ""
     quote = f'\n\n<blockquote>{e(p["quote"].strip())}</blockquote>' if p.get("quote") else ""
-    return f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>{time}\n\n{e(p["text"].strip())}{quote}'
+    short = ""
+    if page:
+        short = SHORT[language(p["text"])].format(max(1, round(retell.length(p) / article.WORDS_A_MINUTE)))
+        short = f'\n\n<a href="{e(page)}">{short}</a>'
+    return (f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>{time}\n\n{e(p["text"].strip())}'
+            f'{quote}{short}')
 
 
 def telegram(method, photo=None, **data):
@@ -130,13 +139,26 @@ def cover_bytes(p):
         return None
 
 
+def retelling_page(name, p):
+    """Without the page the post still goes out, only without the short version."""
+    if not p.get("retelling"):
+        return None
+    try:
+        rights = retell.licence(article.text(p.get("source") or p["url"]))
+        return retell.publish(p, language(p["text"]), rights, CHANNELS[name].get("name", "feed"))
+    except Exception as e:  # noqa: BLE001
+        print("no retelling:", type(e).__name__, e)
+        return None
+
+
 def deliver(name, p):
+    text = caption(p, retelling_page(name, p))
     common = {"chat_id": CHANNELS[name]["chat"], "parse_mode": "HTML", "disable_notification": "true"}
     photo = cover_bytes(p)
     if photo:
-        m = telegram("sendPhoto", photo, caption=caption(p), **common)
+        m = telegram("sendPhoto", photo, caption=text, **common)
     else:
-        m = telegram("sendMessage", text=caption(p), **common)
+        m = telegram("sendMessage", text=text, **common)
     return m["message_id"]
 
 

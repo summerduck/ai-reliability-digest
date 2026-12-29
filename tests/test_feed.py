@@ -9,6 +9,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parents[1] / "feed" / "telegram"))
 import article
 import check
+import retell
 
 import feed
 
@@ -211,3 +212,59 @@ def test_only_the_missing_post_of_a_pair_is_sent_again(channel, monkeypatch):
     for _ in range(3):
         assert not feed.tick(TUESDAY.replace(hour=14))
     assert len(sent(channel)) == 2 and "example.com/2" in sent(channel)[1]["caption"]
+
+
+OPEN = SOURCE + " License URL: https://creativecommons.org/licenses/by/4.0/ "
+
+
+def retold(**kw):
+    parts = ["They checked 70,000 rows. " + "word " * 400, {"h": "A heading"}, {"q": QUOTE},
+             {"list": ["one", "two"]}, {"img": "a-g001.jpg", "caption": "A dog", "crop": [0, 0, 1, 0.5]}]
+    return post(url="https://pmc.ncbi.nlm.nih.gov/articles/PMC123", retelling=parts, **kw)
+
+
+def test_retelling_is_checked_like_the_post(monkeypatch):
+    fetched = []
+    monkeypatch.setattr(retell, "fetch", fetched.append)
+    monkeypatch.setattr(article, "text", lambda url: OPEN)
+    p = retold()
+    assert not check.problems(p) and fetched == [p]
+    bad = retold()
+    bad["retelling"] += ["It was 99.9% and “nobody said this at all”."]
+    report = " ".join(check.problems(bad))
+    assert "numbers" in report and "quote not in the article" in report
+    monkeypatch.setattr(article, "text", lambda url: SOURCE)
+    assert "no open licence" in " ".join(check.problems(retold()))
+    assert len(fetched) == 1
+
+
+@pytest.mark.parametrize("name,ok", [
+    ("licenses/by/4.0", True), ("licenses/by-nc/4.0", True), ("publicdomain/zero/1.0", True),
+    ("licenses/by-nd/4.0", False), ("licenses/by-nc-nd/4.0", False)])
+def test_licences_that_allow_pictures(name, ok):
+    assert bool(retell.licence(f"License URL: https://creativecommons.org/{name}/")) == ok
+
+
+def test_retelling_page_and_link(channel, monkeypatch):
+    made = {}
+
+    def telegraph(method, **data):
+        made.update(data)
+        return {"access_token": "t", "url": "https://telegra.ph/x"}
+
+    monkeypatch.setattr(retell, "telegraph", telegraph)
+    monkeypatch.setattr(article, "text", lambda url: OPEN)
+    (feed.D / "posts" / "work" / "a.yaml").write_text(yaml.safe_dump([retold()]))
+    feed.tick(TUESDAY)
+    assert "telegra.ph/x" in sent(channel)[0]["caption"] and "about 2 min" in sent(channel)[0]["caption"]
+    assert "pictures/PMC123/a-g001-0-0-100-50.jpg" in made["content"] and "CC BY 4.0" in made["content"]
+
+
+def test_post_goes_out_when_the_page_cannot_be_made(channel, monkeypatch):
+    def down(*a, **k):
+        raise ValueError("down")
+    monkeypatch.setattr(retell, "telegraph", down)
+    monkeypatch.setattr(article, "text", lambda url: OPEN)
+    (feed.D / "posts" / "work" / "a.yaml").write_text(yaml.safe_dump([retold()]))
+    assert not feed.tick(TUESDAY)
+    assert "telegra.ph" not in sent(channel)[0]["caption"]

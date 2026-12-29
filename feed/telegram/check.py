@@ -7,14 +7,17 @@ file. --drop removes the posts that fail.
 import copy
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import article
+import retell
 import yaml
 
 import feed
 
 MIN_WORDS = 300
+LONGEST_RETOLD = 90  # minutes; the reader gets a short version, so the channel's limit does not apply
 
 
 def plain(s):
@@ -49,7 +52,7 @@ def shape(post):
     size = len(post["text"]) + len(post.get("quote", ""))
     if not 100 <= size <= 450:
         bad.append(f"text and quote are {size} characters, want 100-450")
-    if len(feed.caption(post)) > 1024:
+    if len(feed.caption(post, post.get("retelling") and "https://telegra.ph/" + "x" * 200)) > 1024:
         bad.append("caption is over Telegram's 1024")
     if len(post["evidence"]) < 2 or any(len(q) < 40 for q in post["evidence"]):
         bad.append("want two or more evidence quotes of at least 40 characters")
@@ -60,6 +63,30 @@ def shape(post):
         bad.append("cover paper is a colour like #a9c3d9")
     if c.get("mode", "fill") not in ("fill", "fit"):
         bad.append("cover mode is fill or fit")
+    return bad
+
+
+def retelling(post, source, flat):
+    """Problems of the short version: the same checks, for a text of several screens."""
+    words, quotes = retell.prose(post)
+    bad = []
+    if not 350 <= (n := retell.length(post)) <= 900:
+        bad.append(f"the retelling is {n} words, want 350-900")
+    if feed.language(words) != feed.language(post["text"]):
+        bad.append("the retelling is not in the language of the article")
+    bad += [f"retelling quote not in the article: {q[:70]}"
+            for q in [*quotes, *re.findall(r"[“«]([^”»]+)[”»]", words)] if plain(q) not in flat]
+    if lost := unsupported(words, source):
+        bad.append(f"retelling numbers not in the article: {lost}")
+    if not retell.pictures(post):
+        bad.append("the retelling has no pictures")
+    elif not (retell.pmc(post) and retell.licence(source)):
+        bad.append("no open licence found for the pictures")
+    if not bad:
+        try:
+            retell.fetch(post)
+        except Exception as e:  # noqa: BLE001
+            bad.append(f"cannot get the pictures: {type(e).__name__} {e}")
     return bad
 
 
@@ -88,6 +115,9 @@ def problems(post, taken=(), longest=60):
     if lost := unsupported(post["text"], source):
         bad.append(f"numbers not in the article: {lost}")
     post["minutes"] = article.minutes(source)
+    if post.get("retelling"):
+        bad += retelling(post, source, flat)
+        longest = max(longest, LONGEST_RETOLD)
     if post["minutes"] > longest:
         bad.append(f"{post['minutes']} minutes to read, the channel takes up to {longest}")
     return bad
@@ -99,6 +129,8 @@ def main(path, drop):
     before = copy.deepcopy(posts)
     taken = feed.known_urls(skip=path)
     longest = feed.CHANNELS.get(path.resolve().parent.name, {}).get("longest", 60)
+    with ThreadPoolExecutor(4) as pool:  # article.text keeps what it has read; problems() reports failures
+        [pool.submit(article.text, p.get("source") or p["url"]) for p in posts if p.get("url")]
     good = []
     for p in posts:
         bad = problems(p, taken, longest)

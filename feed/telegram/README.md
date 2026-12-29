@@ -5,12 +5,15 @@ Two channels with a few articles a day, each with a short summary in the languag
 | | work | life |
 |---|---|---|
 | About | building on ready AI models, software engineering | history, books, music, dogs, coffee, perception |
-| Posts, London time | weekdays 12:41 and 19:41 | weekdays 21:11, weekends 11:11 and 21:11 |
+| Posts, London time | two on weekdays by 8:00 | two every day by 8:00 |
 
 - `Feed collect` (Saturday, retry on Sunday): Claude finds, reads and writes the posts by the rules in `collect.md`.
   `check.py` then opens every article again and drops posts whose title, quotes or numbers are not in it.
-- `Feed send` (every 15 minutes): `feed.py tick` posts the next one from `posts/<channel>/` when a slot
+- `Feed send` (every 15 minutes in the morning): `feed.py tick` posts the next ones from `posts/<channel>/` when a slot
   in `channels.yaml` has come, and stores reactions. A missed slot is skipped, its post waits for the next one.
+- Some long papers get a retelling with pictures (`retelling` in the post, `retell.py`). It is published on
+  telegra.ph when the post goes out. Pictures are copied to `pictures/<PMC number>/`, only from papers with
+  a CC BY, BY-SA, BY-NC or CC0 licence.
 - `state.json` holds what was sent. A post is claimed there and pushed before sending, so it cannot go out twice.
 
 Secrets (Settings → Secrets → Actions): `TELEGRAM_BOT_TOKEN` from @BotFather, `CLAUDE_CODE_OAUTH_TOKEN`

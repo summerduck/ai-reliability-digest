@@ -1,4 +1,5 @@
 """Full text of an article: python3 article.py URL  saves it under .articles/ and prints the path."""
+import functools
 import hashlib
 import html
 import re
@@ -28,6 +29,7 @@ def strip(page):
     return re.sub(r"[ \t]*\n\s*", "\n", page).strip()
 
 
+@functools.cache
 def text(url):
     if not url.startswith("https://"):
         raise ValueError(f"not an https link: {url}")

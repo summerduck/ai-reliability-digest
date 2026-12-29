@@ -11,4 +11,5 @@ sample-digest.html
 .ruff_cache/
 feed/build/sources/
 feed/telegram/covers/
+feed/telegram/pictures/sheet.png
 feed/telegram/.articles/

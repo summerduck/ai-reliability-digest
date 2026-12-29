@@ -91,7 +91,7 @@ jobs:
               [ -e "$to" ] && continue
               cp "$f" "$to"
               python feed/telegram/check.py "$to" --drop || { rm "$to"; continue; }
-              git add "$to"
+              git add "$to" feed/telegram/pictures
             done
           done
           git diff --cached --quiet && exit 0
