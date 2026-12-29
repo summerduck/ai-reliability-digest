@@ -1,5 +1,5 @@
 {
- "updates": 574356673,
+ "updates": 574356675,
  "work": {
   "slot": "",
   "tries": 0,
@@ -22,9 +22,7 @@
     "title": "LLMs Get Lost In Multi-Turn Conversation",
     "id": 11,
     "slot": "trial",
-    "reactions": {
-     "👍": 1
-    }
+    "reactions": {}
    }
   ]
  },
@@ -85,7 +83,8 @@
     "url": "https://doi.org/10.3390/ani14071023",
     "title": "Dogs in Lithuania from the 12th to 18th C AD: Diet and Health According to Stable Isotope, Zooarchaeological, and Historical Data",
     "id": 3,
-    "slot": ""
+    "slot": "",
+    "reactions": {}
    }
   ]
  }
