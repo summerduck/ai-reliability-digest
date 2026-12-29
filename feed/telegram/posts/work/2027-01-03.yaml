@@ -7,22 +7,29 @@
     правки агентов проходили проверку, но проблему не решали, и отсеивали их инженеры. Замеры сделала
     сама компания, она же продаёт Claude.
   evidence:
-  - Our Rust API passed about 98% of its tests in April, yet only about a quarter of inputs matched on production traffic
+  - Our Rust API passed about 98% of its tests in April, yet only about a quarter of inputs matched on
+    production traffic
   - an API on Rust that uses about 70% less CPU per request
-  - A verifier can tell an agent whether the outputs matched, but not whether the fix is good enough to ship.
+  - A verifier can tell an agent whether the outputs matched, but not whether the fix is good enough to
+    ship.
   - we ran the model once and replayed the model output to Rust
   cover:
     id: 6-103
     paper: '#e2875f'
     focus: 0.4
-    crop: [0.02, 0.02, 0.98, 0.97]
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.97
+  minutes: 20
 - url: https://www.anthropic.com/research/components-of-agent-memory
   title: The components of agent memory
   text: Агенты Anthropic между сессиями перечитывают старые записи и собирают из них вики. Её проверили
-    на 25 вопросах по архиву примерно из 350 000 внутренних файлов купленной компании. С одним поиском агент набрал 53% баллов,
-    с поиском и вики 61%, и на вопрос уходило примерно на 20 000 токенов меньше. Одна вики без поиска
-    дала 48%. В другой задаче она разрослась больше самих документов. Вопросов мало, сборка вики тоже
-    требует вычислений, а замеры сделала компания, которая продаёт эту модель.
+    на 25 вопросах по архиву примерно из 350 000 внутренних файлов купленной компании. С одним поиском
+    агент набрал 53% баллов, с поиском и вики 61%, и на вопрос уходило примерно на 20 000 токенов меньше.
+    Одна вики без поиска дала 48%. В другой задаче она разрослась больше самих документов. Вопросов мало,
+    сборка вики тоже требует вычислений, а замеры сделала компания, которая продаёт эту модель.
   evidence:
   - performance on the 25 questions grew from 13% to 48% of graded criteria
   - compared with 53% when it had access to the search tool alone
@@ -32,4 +39,9 @@
     id: 4-71
     paper: '#a9c3d9'
     focus: 0.6
-    crop: [0.02, 0.05, 0.98, 0.9]
+    crop:
+    - 0.02
+    - 0.05
+    - 0.98
+    - 0.9
+  minutes: 20

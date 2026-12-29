@@ -69,7 +69,8 @@ def slot_due(name, now, last):
 
 def caption(p):
     e = html.escape
-    return f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>\n\n{e(p["text"].strip())}'
+    time = f"\nЧитать около {p['minutes']} мин" if p.get("minutes") else ""
+    return f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>{time}\n\n{e(p["text"].strip())}'
 
 
 def telegram(method, photo=None, **data):

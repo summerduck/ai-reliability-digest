@@ -139,6 +139,22 @@ def test_check(monkeypatch, change, problem):
     assert (not bad) if problem is None else any(problem in b for b in bad)
 
 
+def test_reading_time_skips_references(channel, monkeypatch):
+    source = "word " * 1000 + "\n## References\n" + "name " * 1000
+    assert article.minutes(source) == 5
+    assert article.minutes("word " * 5100) == 25
+    assert "около 5 мин" in feed.caption(post(minutes=5))
+    assert "мин" not in feed.caption(post())
+
+
+def test_check_writes_reading_time(channel, monkeypatch, tmp_path):
+    monkeypatch.setattr(article, "text", lambda url: SOURCE)
+    f = tmp_path / "new.yaml"
+    f.write_text(yaml.safe_dump([post(7)]))
+    assert check.main(f, drop=False) == (1, 1)
+    assert yaml.safe_load(f.read_text())[0]["minutes"] == 2
+
+
 def test_check_refuses_repeats_and_unreadable(monkeypatch):
     monkeypatch.setattr(article, "text", lambda url: SOURCE)
     assert check.problems(post(), {"https://example.com/1"})

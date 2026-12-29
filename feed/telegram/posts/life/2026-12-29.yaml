@@ -1,77 +1,188 @@
 - url: https://doi.org/10.3390/ani14071023
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC11011073/
-  title: "Dogs in Lithuania from the 12th to 18th C AD: Diet and Health According to Stable Isotope, Zooarchaeological, and Historical Data"
-  text: "Чем кормили собак в Великом княжестве Литовском? Основой рациона у знатных охотничьих псов была овсяная каша, обычно с жиром, кровью и мясными обрезками. В замках для них держали отдельную кухню. Ян Остророг в 1618 году советовал не давать ячмень: он считал, что от него портится нюх. Изотопы в костях 75 собак подтверждают, что зерна они ели много. Но авторы просят относиться к самим расчётам рациона осторожно."
+  title: 'Dogs in Lithuania from the 12th to 18th C AD: Diet and Health According to Stable Isotope, Zooarchaeological,
+    and Historical Data'
+  text: 'Чем кормили собак в Великом княжестве Литовском? Основой рациона у знатных охотничьих псов была
+    овсяная каша, обычно с жиром, кровью и мясными обрезками. В замках для них держали отдельную кухню.
+    Ян Остророг в 1618 году советовал не давать ячмень: он считал, что от него портится нюх. Изотопы в
+    костях 75 собак подтверждают, что зерна они ели много. Но авторы просят относиться к самим расчётам
+    рациона осторожно.'
   evidence:
-    - "The diet of elite dogs was based on oat porridge, and was usually supplemented with fat, blood, and meat waste"
-    - "Manors and castles had special kitchens for preparing dog food."
-    - "Modelling should therefore be treated with caution"
-  cover: {id: 11-117, paper: "#d9bd6a", focus: 0.35, crop: [0.0, 0.0, 1.0, 0.86]}
-
+  - The diet of elite dogs was based on oat porridge, and was usually supplemented with fat, blood, and
+    meat waste
+  - Manors and castles had special kitchens for preparing dog food.
+  - Modelling should therefore be treated with caution
+  cover:
+    id: 11-117
+    paper: '#d9bd6a'
+    focus: 0.35
+    crop:
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.86
+  minutes: 45
 - url: https://doi.org/10.3389/fnhum.2023.1333965
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC10853416/
-  title: "Is badfiction processed differently by the human brain? An electrophysical study on reading experience"
-  text: "40 человек читали отрывки из «Гарри Поттера», обычные фанфики и бэдфики, то есть нарочно плохо написанные, а учёные записывали им ЭЭГ. На бэдфиках активность мозга была самой низкой, причём и у фанатов, и у тех, кто фэнтези не читает. Авторы объясняют это тем, что простой текст требует меньше внимания. Отрывки были примерно по 40 слов и на немецком, поэтому про целые книги и другие языки это ничего не доказывает."
+  title: Is badfiction processed differently by the human brain? An electrophysical study on reading experience
+  text: 40 человек читали отрывки из «Гарри Поттера», обычные фанфики и бэдфики, то есть нарочно плохо
+    написанные, а учёные записывали им ЭЭГ. На бэдфиках активность мозга была самой низкой, причём и у
+    фанатов, и у тех, кто фэнтези не читает. Авторы объясняют это тем, что простой текст требует меньше
+    внимания. Отрывки были примерно по 40 слов и на немецком, поэтому про целые книги и другие языки это
+    ничего не доказывает.
   evidence:
-    - "badfiction elicits the least neural activity regardless of readers' preferences and reading habits"
-    - "Due to the simpler structure and limited plot of badfiction (see Table 1 for examples), reading these texts requires less active participation from the participants."
-  cover: {id: 5-113, paper: "#c3b5dc", focus: 0.22, crop: [0.02, 0.01, 0.98, 0.95], light: 0.75}
-
+  - badfiction elicits the least neural activity regardless of readers' preferences and reading habits
+  - Due to the simpler structure and limited plot of badfiction (see Table 1 for examples), reading these
+    texts requires less active participation from the participants.
+  cover:
+    id: 5-113
+    paper: '#c3b5dc'
+    focus: 0.22
+    crop:
+    - 0.02
+    - 0.01
+    - 0.98
+    - 0.95
+    light: 0.75
+  minutes: 45
 - url: https://doi.org/10.1093/hisres/htae001
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7617575/
-  title: "Making beds in early modern England: sleep, matter and environmental change"
-  text: "В 1693 году на лондонском складе нашли 867 матрасов и подушек, набитых козьей шерстью. Продавать такое запрещалось: в постель полагалось класть сухое перо или чистые очёсы, а остальное считалось заразным для спящего. Часть конфиската публично сожгли у Королевской биржи. По записям цеха обойщиков Холли Флетчер восстанавливает, на чём спали бедные лондонцы. Правда, цех заодно защищал свою монополию, так что его слова о вреде для здоровья надо делить."
+  title: 'Making beds in early modern England: sleep, matter and environmental change'
+  text: 'В 1693 году на лондонском складе нашли 867 матрасов и подушек, набитых козьей шерстью. Продавать
+    такое запрещалось: в постель полагалось класть сухое перо или чистые очёсы, а остальное считалось
+    заразным для спящего. Часть конфиската публично сожгли у Королевской биржи. По записям цеха обойщиков
+    Холли Флетчер восстанавливает, на чём спали бедные лондонцы. Правда, цех заодно защищал свою монополию,
+    так что его слова о вреде для здоровья надо делить.'
   evidence:
-    - "was found to contain 867 ‘sea beds’ and pillows filled with goat hair"
-    - "‘burnt before the Royall Exchange’, in a symbolic demonstration of his wrongful use of bedding materials"
-    - "it seems likely that the company was more concerned with upholding their monopoly on the sale of beds and bedding than preventing the ill health of their customers"
-  cover: {id: 1-36, paper: "#a9c3d9", focus: 0.5, crop: [0.02, 0.02, 0.98, 0.57]}
-
+  - was found to contain 867 ‘sea beds’ and pillows filled with goat hair
+  - ‘burnt before the Royall Exchange’, in a symbolic demonstration of his wrongful use of bedding materials
+  - it seems likely that the company was more concerned with upholding their monopoly on the sale of beds
+    and bedding than preventing the ill health of their customers
+  cover:
+    id: 1-36
+    paper: '#a9c3d9'
+    focus: 0.5
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.57
+  minutes: 70
 - url: https://doi.org/10.1186/1746-4269-9-21
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3627636/
-  title: "Wild edible plants of Belarus: from Rostafiński’s questionnaire of 1883 to the present"
-  text: "В 1883 году Юзеф Ростафинский разослал анкету о том, какие дикие растения едят в народе. В ответах с территории нынешней Беларуси нашлось 58 видов. Из зелени варили супы двух видов: кислый, kisla vara, и пресный, presna vara. В них шли сныть, обыкновенный борщевик, крапива и лебеда. Сегодня из всей этой зелени широко едят один щавель, и почему уцелел именно он, авторам не до конца понятно. Ответов было мало, поэтому список того времени неполный."
+  title: 'Wild edible plants of Belarus: from Rostafiński’s questionnaire of 1883 to the present'
+  text: 'В 1883 году Юзеф Ростафинский разослал анкету о том, какие дикие растения едят в народе. В ответах
+    с территории нынешней Беларуси нашлось 58 видов. Из зелени варили супы двух видов: кислый, kisla vara,
+    и пресный, presna vara. В них шли сныть, обыкновенный борщевик, крапива и лебеда. Сегодня из всей
+    этой зелени широко едят один щавель, и почему уцелел именно он, авторам не до конца понятно. Ответов
+    было мало, поэтому список того времени неполный.'
   evidence:
-    - "Two kinds of soups were distinguished: sour (kisla vara) and non-sour (presna vara)."
-    - "Fifty-eight identified botanical species were mentioned altogether by Rostafiński’s respondents from Belarus."
-    - "the fact that it is still widely used, while other wild greens have declined so much, is mysterious"
-  cover: {id: 1-271, paper: "#a8c39a", focus: 0.45, crop: [0.03, 0.03, 0.97, 0.93]}
-
+  - 'Two kinds of soups were distinguished: sour (kisla vara) and non-sour (presna vara).'
+  - Fifty-eight identified botanical species were mentioned altogether by Rostafiński’s respondents from
+    Belarus.
+  - the fact that it is still widely used, while other wild greens have declined so much, is mysterious
+  cover:
+    id: 1-271
+    paper: '#a8c39a'
+    focus: 0.45
+    crop:
+    - 0.03
+    - 0.03
+    - 0.97
+    - 0.93
+  minutes: 40
 - url: https://doi.org/10.3389/fpsyg.2020.595788
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7744678/
-  title: "A Dash of Virtual Milk: Altering Product Color in Virtual Reality Influences Flavor Perception of Cold-Brew Coffee"
-  text: "32 человека пили чёрный колд-брю в очках виртуальной реальности. Когда кофе в очках выглядел светлым, будто с молоком, он казался им более сливочным, хотя молока там не было. Слаще или вкуснее он от этого не становился. Участники почти все молодые мужчины из одного университета, и каждую порцию пробовали по 30 мл, так что на утреннюю чашку это напрямую не переносится."
+  title: 'A Dash of Virtual Milk: Altering Product Color in Virtual Reality Influences Flavor Perception
+    of Cold-Brew Coffee'
+  text: 32 человека пили чёрный колд-брю в очках виртуальной реальности. Когда кофе в очках выглядел светлым,
+    будто с молоком, он казался им более сливочным, хотя молока там не было. Слаще или вкуснее он от этого
+    не становился. Участники почти все молодые мужчины из одного университета, и каждую порцию пробовали
+    по 30 мл, так что на утреннюю чашку это напрямую не переносится.
   evidence:
-    - "the light brown coffee rated to be creamier than dark brown coffee"
-    - "beverage color did not influence perceived sweetness or liking"
-    - "Thirty-two participants (5 women, 27 men) aged 18–38 years"
-  cover: {id: 0-213, paper: "#dccfb9", focus: 0.6, crop: [0.02, 0.02, 0.98, 0.98], light: 0.8}
-
+  - the light brown coffee rated to be creamier than dark brown coffee
+  - beverage color did not influence perceived sweetness or liking
+  - Thirty-two participants (5 women, 27 men) aged 18–38 years
+  cover:
+    id: 0-213
+    paper: '#dccfb9'
+    focus: 0.6
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.98
+    light: 0.8
+  minutes: 25
 - url: https://doi.org/10.1177/17470218231152368
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC10585939/
-  title: "The song that never ends: The effect of repeated exposure on the development of an earworm"
-  text: "Как песня застревает в голове? 44 человека слушали малоизвестные песни, каждую от одного до четырёх раз, а на следующий день под них запоминали ряды и повторяли по порядку. Песни, которые накануне звучали чаще, обычно мешали сильнее, даже когда уже закончились. Авторы предполагают, что мы беззвучно подпеваем. Подпевать на второй день и правда хотелось больше, но нравиться песни больше не стали. Сработало это не с каждой песней."
+  title: 'The song that never ends: The effect of repeated exposure on the development of an earworm'
+  text: Как песня застревает в голове? 44 человека слушали малоизвестные песни, каждую от одного до четырёх
+    раз, а на следующий день под них запоминали ряды и повторяли по порядку. Песни, которые накануне звучали
+    чаще, обычно мешали сильнее, даже когда уже закончились. Авторы предполагают, что мы беззвучно подпеваем.
+    Подпевать на второй день и правда хотелось больше, но нравиться песни больше не стали. Сработало это
+    не с каждой песней.
   evidence:
-    - "repeated exposure to novel music in one session disrupted serial recall performance both during and following presentation of the music a day later"
-    - "It may be this subvocal singing which acts to trigger an earworm"
-    - "this effect appeared to be song-specific, with not all stimuli interfering with working memory in the same way"
-  cover: {id: 2-18, paper: "#e2875f", focus: 0.5, crop: [0.02, 0.03, 0.98, 0.97]}
-
+  - repeated exposure to novel music in one session disrupted serial recall performance both during and
+    following presentation of the music a day later
+  - It may be this subvocal singing which acts to trigger an earworm
+  - this effect appeared to be song-specific, with not all stimuli interfering with working memory in
+    the same way
+  cover:
+    id: 2-18
+    paper: '#e2875f'
+    focus: 0.5
+    crop:
+    - 0.02
+    - 0.03
+    - 0.98
+    - 0.97
+  minutes: 30
 - url: https://doi.org/10.1068/i0635
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC4249990/
-  title: "Drawing skill is related to the efficiency of encoding object structure"
-  text: "Почему одни рисуют точно, а другие нет? Художникам и новичкам на мгновение показывали рисунки предметов, настоящих и таких, каких в жизни быть не может. Самым точным рисовальщикам хватало показа в 3–5 раз короче, чем самым слабым, чтобы отличить одни от других. Зрение у них было не острее, и в задаче со словами они не выигрывали. Похоже, они быстрее схватывают, как устроен предмет. Но это только связь: учит ли этому само рисование, опыт не показывает."
+  title: Drawing skill is related to the efficiency of encoding object structure
+  text: 'Почему одни рисуют точно, а другие нет? Художникам и новичкам на мгновение показывали рисунки
+    предметов, настоящих и таких, каких в жизни быть не может. Самым точным рисовальщикам хватало показа
+    в 3–5 раз короче, чем самым слабым, чтобы отличить одни от других. Зрение у них было не острее, и
+    в задаче со словами они не выигрывали. Похоже, они быстрее схватывают, как устроен предмет. Но это
+    только связь: учит ли этому само рисование, опыт не показывает.'
   evidence:
-    - "the most skilled participants reached threshold performance with presentation durations three to five times shorter than the threshold durations for the least skilled"
-    - "no significant relationships between drawing skill and performance were found in the lexical-decision task"
-  cover: {id: 3-314, paper: "#d98a94", focus: 0.2, crop: [0.02, 0.02, 0.98, 0.98], light: 0.9}
-
+  - the most skilled participants reached threshold performance with presentation durations three to five
+    times shorter than the threshold durations for the least skilled
+  - no significant relationships between drawing skill and performance were found in the lexical-decision
+    task
+  cover:
+    id: 3-314
+    paper: '#d98a94'
+    focus: 0.2
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.98
+    light: 0.9
+  minutes: 50
 - url: https://doi.org/10.1371/journal.pone.0082686
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3873274/
-  title: "Paedomorphic Facial Expressions Give Dogs a Selective Advantage"
-  text: "В четырёх приютах сняли, как собаки встречают незнакомого человека, и посчитали, сколько дней каждая ждала хозяина. Те, кто чаще поднимал внутренний край бровей, уезжали домой быстрее: от этого движения глаза кажутся больше, как у щенка. Виляние хвостом не помогало. В анализ вошли всего 27 собак, и при строгой поправке ни одна связь не остаётся значимой. К тому же люди могли видеть в этом взгляде не щенка, а грусть."
+  title: Paedomorphic Facial Expressions Give Dogs a Selective Advantage
+  text: 'В четырёх приютах сняли, как собаки встречают незнакомого человека, и посчитали, сколько дней
+    каждая ждала хозяина. Те, кто чаще поднимал внутренний край бровей, уезжали домой быстрее: от этого
+    движения глаза кажутся больше, как у щенка. Виляние хвостом не помогало. В анализ вошли всего 27 собак,
+    и при строгой поправке ни одна связь не остаётся значимой. К тому же люди могли видеть в этом взгляде
+    не щенка, а грусть.'
   evidence:
-    - "Dogs who exhibited facial expressions that enhance their neonatal appearance were preferentially selected by humans."
-    - "if Bonferroni corrections were applied, no variables would be deemed significant so these exploratory findings should be taken with caution"
-    - "Tail wagging was positively correlated indicating that dogs that tail wagged more were re-homed slower."
-  cover: {id: 4-75, paper: "#9dc7b8", mode: fit, crop: [0.0, 0.0, 1.0, 0.78]}
+  - Dogs who exhibited facial expressions that enhance their neonatal appearance were preferentially selected
+    by humans.
+  - if Bonferroni corrections were applied, no variables would be deemed significant so these exploratory
+    findings should be taken with caution
+  - Tail wagging was positively correlated indicating that dogs that tail wagged more were re-homed slower.
+  cover:
+    id: 4-75
+    paper: '#9dc7b8'
+    mode: fit
+    crop:
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.78
+  minutes: 15

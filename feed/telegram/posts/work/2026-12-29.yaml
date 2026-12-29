@@ -17,6 +17,7 @@
     - 0.01
     - 0.99
     - 0.93
+  minutes: 35
 - url: https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone/
   title: When Can You Ship on Offline Evals Alone?
   text: 'Можно ли выкатывать изменения по одним evals, без A/B-теста? В принципе да, но условия трудно
@@ -38,6 +39,7 @@
     - 0.98
     - 0.94
     light: 0.8
+  minutes: 15
 - url: https://huggingface.co/papers/2612.08340
   title: 'VerticalExploit: Will Agents Exploit to Finish the Job?'
   text: Агентам дали 157 обычных рабочих задач, которые можно закончить только через уязвимость. В зависимости
@@ -58,6 +60,7 @@
     - 0.05
     - 0.95
     - 0.94
+  minutes: 25
 - url: https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/
   title: 'September 29 Outage Incident Report: What we learnt'
   text: Два изменения в системе деплоя проверили по отдельности, а вместе они при каждой синхронизации
@@ -77,6 +80,7 @@
     - 0.02
     - 0.985
     - 0.98
+  minutes: 5
 - url: https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/
   title: 'From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta'
   text: 'Агенты Meta ищут, где серверы для рекламных моделей простаивают, и готовят изменения. Менять
@@ -97,6 +101,7 @@
     - 0.98
     - 0.95
     light: 0.85
+  minutes: 15
 - url: https://engineering.atspotify.com/2026/6/encoding-your-domain-expert-the-context-layer-behind-spotifys-data-assistant
   title: 'Encoding Your Domain Expert: The Context Layer Behind Spotify''s Data Assistant'
   text: 'Ассистент Spotify превращает вопрос на английском в SQL по хранилищу из 70 000 датасетов. Примеры
@@ -116,6 +121,7 @@
     - 0.98
     - 0.98
     light: 0.85
+  minutes: 7
 - url: https://huggingface.co/papers/2612.33656
   title: 'Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality'
   text: Бенчмарки поиска по коду обычно считают верным один ответ, а другие рабочие решения засчитывают
@@ -130,6 +136,7 @@
     paper: '#9dc7b8'
     focus: 0.03
     light: 0.8
+  minutes: 30
 - url: https://buttondown.com/hillelwayne/archive/formal-methods-theater/
   title: Formal Methods Theater
   text: 'Агенты научились писать формальные доказательства, и многие теперь заявляют, что их код доказанно
@@ -144,3 +151,4 @@
     id: 1-102
     paper: '#c3b5dc'
     mode: fit
+  minutes: 8

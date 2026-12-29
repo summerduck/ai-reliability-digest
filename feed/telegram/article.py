@@ -46,6 +46,21 @@ def text(url):
     return strip(get(url))
 
 
+WORDS_A_MINUTE = 200  # careful reading, partly in a second language
+TAIL = re.compile(r"^[#=\s\d.]*(references|bibliography|footnotes|acknowledge?ments?|appendix\b.{0,60}"
+                  r"|related (articles|posts)|author contributions|data availability.{0,20}"
+                  r"|supplementary (materials?|information))\W*$", re.IGNORECASE | re.MULTILINE)
+FOOTNOTES = re.compile(r"^1 [A-Z].*\n+(?=2 [A-Z])", re.MULTILINE)
+
+
+def minutes(source):
+    """Reading time without references and appendices, rounded because it is an estimate."""
+    ends = [m.start() for m in TAIL.finditer(source) if m.start() > len(source) * 0.3]
+    ends += [m.start() for m in FOOTNOTES.finditer(source) if m.start() > len(source) * 0.6]
+    n = len(source[: min(ends, default=len(source))].split()) / WORDS_A_MINUTE
+    return max(1, round(n)) if n < 10 else 5 * round(n / 5)
+
+
 if __name__ == "__main__":
     for url in sys.argv[1:]:
         t = text(url)

@@ -1,8 +1,10 @@
 """The gate between writing and sending: python3 check.py posts/work/2027-01-04.yaml [--drop]
 
 A post passes when its article opens, the title and the evidence quotes are really in it, and
-every number written in digits comes from it. --drop removes the posts that fail.
+every number written in digits comes from it. It also writes the reading time into the
+file. --drop removes the posts that fail.
 """
+import copy
 import re
 import sys
 from pathlib import Path
@@ -80,12 +82,14 @@ def problems(post, taken=()):
     bad += [f"quote not in the article: {q[:70]}" for q in post["evidence"] if plain(q) not in flat]
     if lost := unsupported(post["text"], source):
         bad.append(f"numbers not in the article: {lost}")
+    post["minutes"] = article.minutes(source)
     return bad
 
 
 def main(path, drop):
     path = Path(path)
     posts = yaml.safe_load(path.read_text()) or []
+    before = copy.deepcopy(posts)
     taken = feed.known_urls(skip=path)
     good = []
     for p in posts:
@@ -94,8 +98,9 @@ def main(path, drop):
         if not bad:
             good.append(p)
             taken.add(p["url"])
-    if drop and len(good) < len(posts):
-        path.write_text(yaml.safe_dump(good, allow_unicode=True, sort_keys=False, width=100))
+    keep = good if drop else posts
+    if keep != before:
+        path.write_text(yaml.safe_dump(keep, allow_unicode=True, sort_keys=False, width=100))
     return len(good), len(posts)
 
 

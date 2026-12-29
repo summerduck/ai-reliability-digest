@@ -38,7 +38,8 @@ The text says what was done, what came out of it, and the main caveat, so that t
 whether to open the article. Plain spoken Russian: short sentences, ordinary words, no English word
 where a Russian one exists. No headline phrases, no rhetorical build-up, no "не X, а Y" for effect, no
 triplets, no dashes for drama, no advice to the reader, no praise of the article. Explain a term when
-it first appears. Every number in digits must be in the article; do not calculate new ones. Say who
+it first appears. Every number in digits must be in the article; do not calculate new ones. Do not mention
+the reading time: `check.py` adds it as `minutes`. Say who
 measured when the author sells the thing being measured.
 
 Cover: a black engraving on coloured paper with an indirect, slightly funny link to the article, never
