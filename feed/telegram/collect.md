@@ -63,6 +63,10 @@ a literal illustration. No nudity, corpses, religious scenes or racial caricatur
 `focus` (0 top, 1 bottom) says which part survives the cut to 1280×800; `crop` is left, top, right,
 bottom and also removes captions; `mode: fit` keeps a small drawing whole; `light: 0.8` lightens a dark one.
 
+Posts go out in pairs, in the order of the file: 1 and 2 on one day, 3 and 4 on the next. The pair is there
+to give a choice, so its two articles differ in topic and mood, and one is short when the other is long.
+Never two on the same subject, and never two Belarusian ones, in one pair.
+
 ## Channel "work"
 
 For someone who builds products on ready models. Not for researchers who train them.

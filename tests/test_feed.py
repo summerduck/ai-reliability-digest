@@ -186,3 +186,28 @@ def test_quote_is_a_block_and_must_be_in_the_article(monkeypatch):
     monkeypatch.setattr(article, "text", lambda url: SOURCE)
     assert not check.problems(post(quote=QUOTE))
     assert "quote not in the article" in " ".join(check.problems(post(quote="nobody said this")))
+
+
+def test_two_posts_go_out_together(channel, monkeypatch):
+    monkeypatch.setitem(feed.CHANNELS["work"], "posts", 2)
+    feed.tick(TUESDAY)
+    feed.tick(TUESDAY.replace(minute=30))
+    assert ["example.com/1" in sent(channel)[0]["caption"], "example.com/2" in sent(channel)[1]["caption"],
+            len(sent(channel))] == [True, True, 2]
+
+
+def test_only_the_missing_post_of_a_pair_is_sent_again(channel, monkeypatch):
+    monkeypatch.setitem(feed.CHANNELS["work"], "posts", 2)
+    ok = feed.telegram
+
+    def second_fails(method, photo=None, **data):
+        if method == "sendPhoto" and "example.com/2" in data["caption"]:
+            raise feed.SendError("down")
+        return ok(method, photo, **data)
+
+    monkeypatch.setattr(feed, "telegram", second_fails)
+    assert feed.tick(TUESDAY)
+    monkeypatch.setattr(feed, "telegram", ok)
+    for _ in range(3):
+        assert not feed.tick(TUESDAY.replace(hour=14))
+    assert len(sent(channel)) == 2 and "example.com/2" in sent(channel)[1]["caption"]

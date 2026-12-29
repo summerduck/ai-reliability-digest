@@ -1,4 +1,4 @@
-"""Sends the channels' posts, one per slot.
+"""Sends the channels' posts: channels.yaml says when and how many at a time.
 
   python3 feed.py tick         read reactions, then send whatever is due (safe to run any time)
   python3 feed.py send life    send the channel's next post now, outside the schedule
@@ -140,7 +140,8 @@ def deliver(name, p):
     return m["message_id"]
 
 
-def send_next(name, s, slot):
+def send_next(name, s, slot, last=True):
+    """The slot counts as done only with its last post, so a break in between loses nothing."""
     c, waiting = s[name], queue(name, s)
     if not waiting:
         if not c["warned"]:
@@ -153,7 +154,7 @@ def send_next(name, s, slot):
     p, before = waiting[0], c["slot"]
     record = {"url": p["url"], "title": p["title"], "id": None, "slot": slot}
     c["sent"].append(record)
-    c.update(slot=slot, warned=False)
+    c.update(slot=slot if last else before, warned=False)
     save(s)
     publish(f"feed: claim {name} {slot}")
     try:
@@ -164,7 +165,7 @@ def send_next(name, s, slot):
         if c["tries"] < TRIES:
             c["slot"] = before  # the next tick tries again
         else:
-            c["tries"] = 0  # give up on this slot, keep the post for the next one
+            c.update(tries=0, slot=slot)  # give up on this slot, keep the post for the next one
         save(s)
         publish(f"feed: {name} {slot} was not sent")
         raise
@@ -204,13 +205,16 @@ def tick(now, dry=False):
             print("reactions:", e)
     for name in CHANNELS:
         slot = slot_due(name, now, s[name]["slot"])
+        left = CHANNELS[name].get("posts", 1) - sum(p.get("slot") == slot for p in s[name]["sent"])
         if not slot:
             print(name, "nothing due,", len(queue(name, s)), "waiting")
         elif dry:
-            print(name, slot, "->", *(p["title"] for p in queue(name, s)[:1]))
+            print(name, slot, "->", *(p["title"] for p in queue(name, s)[:left]))
         else:
             try:
-                send_next(name, s, slot)
+                for n in range(left, 0, -1):
+                    if send_next(name, s, slot, last=n == 1) is None:
+                        break
             except SendError as e:
                 failed = True
                 print(name, "failed:", e)
