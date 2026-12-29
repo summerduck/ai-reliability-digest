@@ -22,6 +22,99 @@
     - 1.0
     - 0.86
   minutes: 45
+- url: https://daily.jstor.org/emily-brontes-lost-second-novel/
+  title: Emily Brontë’s Lost Second Novel
+  text: В феврале 1848 года издатель написал Эмили Бронте, что с радостью займётся её вторым романом и
+    что спешить с ним не надо. Что стало с рукописью, неизвестно. Биограф Джульет Баркер считает, что
+    её уничтожила Шарлотта, чтобы не вредить репутации сестры. Доказательств этому нет, а некоторые исследователи
+    думают, что письмо предназначалось третьей сестре, Энн. Большая часть статьи о том, каким мог быть
+    роман, и это догадки по «Грозовому перевалу» и жизни семьи.
+  evidence:
+  - shall have great pleasure in making arrangements for your second novel
+  - Some scholars speculate that this letter was actually meant for Anne Brontë
+  - Whether Charlotte really did burn the manuscript of Emily’s second novel has never been proven or
+    confirmed
+  - she must have felt justified in destroying the manuscript
+  cover:
+    id: 12-267
+    paper: '#e2875f'
+    mode: fit
+    crop:
+    - 0.45
+    - 0.18
+    - 1.0
+    - 1.0
+  minutes: 10
+- url: https://publicdomainreview.org/essay/twilight-of-the-velocipede
+  title: Twilight of the Velocipede
+  text: До появления наборных машин газеты набирали руками, по одной букве. В Америке XIX века наборщики
+    соревновались в скорости, и посмотреть на это приходили тысячи людей. Джордж Аренсберг в 1870 году
+    набрал за час около 760 слов, хотя такая скорость считалась невозможной. В 1886 году в Бостоне три
+    женщины набирали быстрее всех мужчин, которые выступали накануне, но организаторы их результат не
+    признали. Это отрывок из книги об американских газетах, и заканчивается он в том же году, когда в
+    Нью-Йорке показали наборную машину линотип.
+  evidence:
+  - setting more than two thousand “ems” of solid minion type in a single hour (about 760 words, or 13
+    words a minute)
+  - breaking the 2,000 mark seemed like a physical impossibility
+  - two of the three women she defeated that day also set type faster than any of the men
+  - Reid orchestrated the first public demonstration of the Linotype on the composing room floor of the
+    Tribune
+  cover:
+    id: 3-292
+    paper: '#d9bd6a'
+    mode: fit
+    light: 0.4
+    crop:
+    - 0.03
+    - 0.03
+    - 0.97
+    - 0.95
+  minutes: 20
+- url: https://www.karonavitauta.org/kiravac-vecna
+  title: Кіраваць вечна. Сакрэты дыеты Ягайлы, Жыгімонта, Казіміра
+  text: Что ели и пили правители Великого княжества Литовского. Ягайло любил борщ, груши и сладости, а
+    от яблок у него была аллергия. Конфеты с шафраном считались лекарством и постной едой, поэтому их
+    можно было есть и в пост, а постных дней в году было около 200. Руками ели до XVII века и вытирали
+    их о длинную скатерть. Статья на белорусском. Часть историй это легенды и анекдоты, и автор сам об
+    этом говорит, а список книг дан в конце.
+  evidence:
+  - Не пераносіў яблыкі, на якія меў алергію, наўзамен ім ласаваўся салодкімі грушкамі.
+  - У годзе было блізу 200 посных дзён, і ў такія дні елі толькі раз у дзень
+  - Пальцамі на нашых землях елі, будзем шчырымі, да XVII стагоддзя
+  - Гэтыя смакоты прыроўнівалі да лекаў і лічылі поснай стравай.
+  cover:
+    id: 1-56
+    paper: '#e2875f'
+    crop:
+    - 0.03
+    - 0.03
+    - 0.97
+    - 0.92
+  minutes: 9
+- url: https://aeon.co/essays/where-do-children-s-earliest-memories-go
+  title: Where do children’s earliest memories go?
+  text: Взрослые почти не помнят себя до трёх-четырёх лет, и раньше думали, что у маленьких детей воспоминания
+    просто не образуются. Но в одном исследовании дети двух с половиной лет рассказывали о том, что было
+    полгода назад. Психолог Кэрол Питерсон спрашивала детей о самых ранних воспоминаниях, а через два
+    года спрашивала снова. Младшие многое забыли и даже говорили, что такого с ними не было, а дольше
+    держалось то, что вызвало сильные чувства. Эссе вышло в 2014 году, и заметную часть в нём занимает
+    история семьи автора.
+  evidence:
+  - children who were just 2.5 years old could describe events from as far as six months into their past
+  - 'Even when we prompted them about their earlier memories, they said: “No, that never happened to me,”'
+  - if the memory was a very emotional one, children were three times more likely to retain it two years
+    later
+  cover:
+    id: 4-72
+    paper: '#9dc7b8'
+    mode: fit
+    crop:
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.93
+  minutes: 20
 - url: https://aeon.co/essays/why-repetition-can-turn-almost-anything-into-music
   title: Why repetition can turn almost anything into music
   text: 'Если несколько раз подряд прокрутить кусочек обычной речи, а потом включить всю запись целиком,
@@ -45,6 +138,118 @@
     - 1.0
     - 0.97
   minutes: 15
+- url: https://daily.jstor.org/londons-railway-for-the-dead/
+  title: London’s Railway for the Dead
+  text: 'В середине XIX века на лондонских кладбищах не хватало места, и частная компания открыла большое
+    кладбище за городом. Гробы и провожающих туда возил поезд: у покойников были первый, второй и третий
+    класс, а билет для гроба продавали только в один конец. Епископу Лондонскому не нравилось, что на
+    похоронах зарабатывают и что достойные люди поедут вместе с грешниками. О самой дороге в статье немного,
+    больше о переполненных кладбищах и о моде на кладбища, похожие на парк. Есть неприятные подробности
+    о том, как могильщики освобождали место.'
+  evidence:
+  - The deceased rode first, second, or third class (to avoid posthumous intermingling of rich and poor).
+  - But naturally, all coffin tickets were one way only.
+  - He was concerned about the impropriety of a for-profit company dealing with the dead
+  - Gravediggers forced as many bodies into one grave as they could
+  cover:
+    id: 0-27
+    paper: '#c3b5dc'
+    focus: 0.45
+    light: 0.8
+    crop:
+    - 0.06
+    - 0.03
+    - 0.94
+    - 0.95
+  minutes: 8
+- url: https://www.quantamagazine.org/how-m-c-eschers-art-creates-bizarre-mathematical-worlds-20261118/
+  title: How M.C. Escher’s Art Creates Bizarre Mathematical Worlds
+  text: Мауриц Эшер плохо учился математике, но его гравюры потом разбирали математики. Он сам придумал
+    правила, по которым лист можно без зазоров заполнить рыбами, птицами и ящерицами. Позже он переписывался
+    с геометром Коксетером и по чертежу из его статьи сделал серию кругов, где фигуры мельчают к краю.
+    Другую работу, «Картинную галерею», двое математиков разобрали в 2003 году и заполнили пустое место,
+    которое Эшер оставил в центре. Это короткий рассказ и подборка работ с подписями к выставке в Нью-Йорке,
+    сама математика объяснена бегло.
+  evidence:
+  - Escher struggled with mathematics as a student, once remarking that he “never got a pass mark.”
+  - he developed his own system for tessellating space, finding ways to cover a print with irregular shapes
+  - Using what he had learned, Escher created his Circle Limit series.
+  - They also filled in the gap that Escher left in the center.
+  cover:
+    id: 5-54
+    paper: '#a9c3d9'
+    mode: fit
+  minutes: 15
+- url: https://doi.org/10.1177/2041669518821702
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6327345/
+  title: The Mona Lisa Illusion—Scientists See Her Looking at Them Though She Isn’t
+  text: Если человек на портрете смотрит прямо на художника, зрителю с любого места кажется, что смотрят
+    на него. Это называют эффектом Моны Лизы, но на самой Моне Лизе его не проверяли. Двадцать четыре
+    человека смотрели на неё на экране и отмечали на складной линейке, куда направлен её взгляд. Вышло,
+    что она смотрит мимо, примерно на 15 градусов правее зрителя. Сам эффект существует, просто не у неё.
+    Опыт делали с картинкой на мониторе, а не с картиной в Лувре.
+  evidence:
+  - The effect occurs reliably but was not tested with Mona Lisa herself.
+  - observers perceived a line of gaze with an angle of 15.4° to their right-hand side
+  - There is no doubt about the existence of the Mona Lisa effect—it just does not occur with Mona Lisa
+    herself.
+  cover:
+    id: 0-208
+    paper: '#e0a04a'
+    mode: fit
+    crop:
+    - 0.03
+    - 0.28
+    - 0.97
+    - 0.88
+  minutes: 7
+- url: https://daily.jstor.org/harry-potter-the-arthurian-romance/
+  title: Harry Potter, the Arthurian Romance
+  text: 'Две исследовательницы сравнили книги о Гарри Поттере со средневековыми французскими романами
+    о короле Артуре. Совпадений нашлось много: например, волшебная мантия, превращение в другого человека
+    и приключение под водой. Джинни, на которой женится Гарри, полностью зовут Джиневра, и это вариант
+    имени Гвиневра, жены Артура. Роулинг изучала в университете французскую литературу, но что сходство
+    идёт оттуда, это только предположение. Заметка короткая и пересказывает чужую работу.'
+  evidence:
+  - J.K. Rowling studied French and French literature at the University of Exeter, which might explain
+    the elements of medieval French romance
+  - Both stories involve a magic mantle, magically opening doors, and an extraordinary underwater adventure.
+  - Like Arthur, Harry is fated to marry a girl named Ginevra (a derivation of Guinevere).
+  cover:
+    id: 5-308
+    paper: '#a8c39a'
+    focus: 0.55
+    crop:
+    - 0.03
+    - 0.02
+    - 0.97
+    - 0.98
+  minutes: 5
+- url: https://daily.jstor.org/how-coffee-went-from-a-mystical-sacrament-to-an-everyday-drink/
+  title: How Coffee Went from a Mystical Sacrament to an Everyday Drink
+  text: В Эфиопии кофе был частью общих обрядов, а на охоте помогал терпеть голод. Народ хайя в Танзании
+    считал в кофейных зёрнах цену скота, а в Йемене кофе пили суфии, мусульманские мистики, во время ночных
+    песнопений. Кофейни беспокоили и часть мусульманского духовенства, и некоторых европейских правителей,
+    потому что люди там собирались и разговаривали. Во Франции в 1789 году в кофейнях и правда готовили
+    революцию. Заметка короткая, это пересказ работы Стивена Топика, и несколько веков в ней пройдены
+    очень быстро.
+  evidence:
+  - locals used it as a sacrament in communal ceremonies and to keep up energy and blunt hunger during
+    hunting treks
+  - pricing livestock and other commodities in terms of coffee beans
+  - Sufi Muslims in Yemen particularly prized the drink, which became part of their nighttime chanting
+    rituals.
+  - coffeehouses served as headquarters for the planning of revolutions in 1789 France
+  cover:
+    id: 6-3
+    paper: '#dccfb9'
+    crop:
+    - 0.03
+    - 0.03
+    - 0.97
+    - 0.93
+    focus: 0.4
+  minutes: 5
 - url: https://doi.org/10.1186/s40494-021-00503-6
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC8550019/
   title: 'Scratching the surface: the use of sheepskin parchment to deter textual erasure in early modern
@@ -72,6 +277,94 @@
     - 0.98
     - 0.98
   minutes: 15
+- url: https://www.karonavitauta.org/investycyya-radzivila-belaruski-rok
+  title: Інвестыцыя Радзівіла ў беларускі рок
+  text: В 1986 году студент нашёл на чердаке соседской хаты слуцкий пояс XVIII века, длиной четыре метра.
+    Такие пояса носила шляхта. Он починил находку, и пояс купил музей Максима Богдановича, больше чем
+    за тысячу рублей. Деньги отдали группе «Мроя», и музыканты купили на них свои инструменты. Позже из
+    «Мроі» выросла группа NRM. Заметка совсем короткая и на белорусском. Радзивилл в заголовке потому,
+    что производство поясов в Слуцке, как пишет автор, возобновил он.
+  evidence:
+  - У 1986 годзе ў вёсцы Мікелеўшчына на Мастоўшчыне на гарышчы старой суседскай хаты студэнт
+  - Пояс там набываюць за значную на той савецкі час - больш за тысячу рублёў
+  - Музыкі набываюць за перададзеныя Генікам Лойкам грошы ўласныя інструменты
+  - перад ім - чатырохметровы старажытны наш слуцкі пояс
+  cover:
+    id: 2-52
+    paper: '#c3b5dc'
+    crop:
+    - 0.03
+    - 0.03
+    - 0.97
+    - 0.93
+  minutes: 3
+- url: https://daily.jstor.org/victorian-microscope-enchanted-world/
+  title: Under Victorian Microscopes, an Enchanted World
+  text: 'В викторианской Британии микроскопы подешевели, и смотреть в них стало модным занятием. То, что
+    люди там видели, они часто описывали словами из сказок: например, скопление простейших один натуралист
+    назвал деревом из страны фей. Влияние шло и в другую сторону. Раньше фей представляли ростом с ребёнка,
+    а в XIX веке они стали крошечными, и историк Лора Форсберг связывает это с открытиями под микроскопом.
+    Согласия при этом не было: на микроскоп ссылались и те, кто верил в фей, и те, кто не верил.'
+  evidence:
+  - As they became more powerful and more affordable, microscopy became an increasingly popular hobby.
+  - Henry Slack described a group of protozoa as “a tree from fairy-land, in which every leaf has a sentient
+    life.”
+  - they tended to be thought of as being about the size of a small child
+  - the microscope itself was used to argue both for and against the existence of fairies
+  cover:
+    id: 8-318
+    paper: '#d98a94'
+    focus: 0.62
+    light: 0.7
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.98
+  minutes: 9
+- url: https://arxiv.org/abs/2407.10301
+  title: Does Burrows’ Delta really confirm that Rowling and Galbraith are the same author?
+  text: 'В 2013 году вышел детектив Роберта Гэлбрейта, и вскоре выяснилось, что его написала Джоан Роулинг.
+    На этой истории теперь показывают, как программа узнаёт писателя по частоте слов. Автор статьи придирается
+    к учебному примеру: из трёх писателей, с которыми там сравнивают Роулинг, детективы пишет только один,
+    а двое других — Толкин и Льюис. Для новой проверки взяты современные детективы и фэнтези. Роулинг
+    осталась самым вероятным кандидатом, но среди детективов ответ вышел неуверенным: подозрительно близко
+    оказался Грэм Макрей Бернет.'
+  evidence:
+  - C.S. Lewis and J.R.R. Tolkien are writers from another era
+  - Rowling remains the most likely candidate for the authorship of Galbraith’s novel
+  - Graeme Macrae Burnet shows suspiciously high figures, suggesting he could also be a potential author
+  cover:
+    id: 3-110
+    paper: '#c3b5dc'
+    focus: 0.6
+    crop:
+    - 0.0
+    - 0.0
+    - 1.0
+    - 1.0
+  minutes: 15
+- url: https://www.quantamagazine.org/what-is-entropy-a-measure-of-just-how-little-we-really-know-20241213/
+  title: What Is Entropy? A Measure of Just How Little We Really Know.
+  text: 'Энтропию обычно объясняют как меру беспорядка. Статья идёт от книги Сади Карно о паровой машине
+    1824 года к современному взгляду: энтропия показывает, чего наблюдатель не знает о системе. Если два
+    газа никак не отличить друг от друга, для нас при их смешивании ничего не меняется, а когда способ
+    найдётся, из того же смешивания можно получить работу. Физики уже собрали в лабораториях крошечные
+    двигатели, которые работают за счёт сведений о частице. Что значит энтропия для одного электрона,
+    пока неясно, и вторая половина статьи труднее первой.'
+  evidence:
+  - Entropy is seen not as a property intrinsic to a system but as one that’s relative to an observer
+    who interacts with that system.
+  - If an experimenter can’t discriminate gases A and B, they are in effect the same gas.
+  - a number of FQxI grantees have developed functioning engines in the lab in which information is used
+    to power a mechanical device
+  - “If you have a single electron like we have in our experiments, what does it mean, entropy?” Ares
+    said.
+  cover:
+    id: 5-56
+    paper: '#e0a04a'
+    mode: fit
+  minutes: 30
 - url: https://publicdomainreview.org/essay/the-cats-meat-man
   title: 'The Cat’s Meat Man: Feeding Felines in Victorian London'
   text: 'В викторианском Лондоне торговцы возили по улицам тележки с кониной и потрохами для кошек. Генри
@@ -87,7 +380,7 @@
   - The front room of the ground floor of number 29 doubled as a cat’s meat shop.
   cover:
     id: 4-100
-    paper: '#e0a04a'
+    paper: '#c3b5dc'
     focus: 0.3
     crop:
     - 0.02
@@ -95,29 +388,45 @@
     - 0.98
     - 0.9
   minutes: 15
-- url: https://doi.org/10.1177/2041669518821702
-  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6327345/
-  title: The Mona Lisa Illusion—Scientists See Her Looking at Them Though She Isn’t
-  text: Если человек на портрете смотрит прямо на художника, зрителю с любого места кажется, что смотрят
-    на него. Это называют эффектом Моны Лизы, но на самой Моне Лизе его не проверяли. Двадцать четыре
-    человека смотрели на неё на экране и отмечали на складной линейке, куда направлен её взгляд. Вышло,
-    что она смотрит мимо, примерно на 15 градусов правее зрителя. Сам эффект существует, просто не у неё.
-    Опыт делали с картинкой на мониторе, а не с картиной в Лувре.
+- url: https://daily.jstor.org/the-fairytale-language-of-the-brothers-grimm/
+  title: The Fairytale Language of the Brothers Grimm
+  text: 'Братья Гримм уверяли, что записали сказки точно так, как услышали. На деле многие они взяли из
+    книг или у знакомых своего круга, а потом правили, больше всего Вильгельм. Имена Гензель и Гретель
+    выбрали, потому что они звучали по-народному, а сначала сказка называлась «Братец и сестрица». Из
+    интереса к старому языку вырос и закон Гримма: он описывает, как звуки в германских языках разошлись
+    с родственными, например «п» в латинском pater и «ф» в немецком Vater. Заметил это не Гримм первым,
+    но подробное объяснение дал он.'
   evidence:
-  - The effect occurs reliably but was not tested with Mona Lisa herself.
-  - observers perceived a line of gaze with an angle of 15.4° to their right-hand side
-  - There is no doubt about the existence of the Mona Lisa effect—it just does not occur with Mona Lisa
-    herself.
+  - We have added nothing of our own, have embellished no incident or feature of the story
+  - many of their sources were either literary or gathered from eager acquaintances of their own class
+  - initially, the tale was known as “The Little Brother and the Little Sister.”
+  - Though he was not the first to observe the phenomenon, it was Grimm’s linguistics research that explained
   cover:
-    id: 0-208
-    paper: '#e0a04a'
+    id: 2-264
+    paper: '#a9c3d9'
     mode: fit
+  minutes: 15
+- url: https://www.karonavitauta.org/naistareisy-dzeyucy-ratusny-gadzinnik-eropy-znaxodzicca-belarusi-dakazana
+  title: Найстарэйшы дзеючы ратушны гадзіннік Еўропы знаходзіцца ў Беларусі. Даказана
+  text: 'На башне костёла в Гродно идут часы, которые раньше висели на ратуше. Первое упоминание о них
+    относится к 1541 году, и заводят их до сих пор вручную. В статье их сравнивают с часами в Страсбурге,
+    Солсбери и Праге: там механизмы меняли, переделывали или снимали с башни. Ещё рассказывают о часовщиках
+    княжества, которых называли зэкгармистрами. Статья на белорусском. В заголовке стоит «доказано», но
+    сам текст осторожнее: часы «считаются» самыми старыми из известных.'
+  evidence:
+  - узгадваецца ў архіўных дакумантах 25 ліпеня 1541 года
+  - Яго старадаўні механізм захаваў сваю першапачатковую канструкцыю, як і раней заводзіцца ўручную
+  - лічыцца найстарэйшым з вядомых дзеючых аўтэнтычных вежавых ратушных гадзіннікаў Еўропы
+  - У Вялікім Княстве Літоўскім гадзіншчыкаў называлі "зэкгармістрамі".
+  cover:
+    id: 8-293
+    paper: '#9dc7b8'
     crop:
     - 0.03
-    - 0.28
+    - 0.03
     - 0.97
-    - 0.88
-  minutes: 7
+    - 0.93
+  minutes: 6
 - url: https://publicdomainreview.org/essay/filling-in-the-blanks-a-prehistory-of-the-adult-coloring-craze
   title: 'Filling in the Blanks: A Prehistory of the Adult Coloring Craze'
   text: В 2015 году продали 12 миллионов раскрасок для взрослых. Два историка показывают, что печатные
@@ -142,74 +451,6 @@
     - 0.98
     - 0.98
   minutes: 15
-- url: https://arxiv.org/abs/2407.10301
-  title: Does Burrows’ Delta really confirm that Rowling and Galbraith are the same author?
-  text: 'В 2013 году вышел детектив Роберта Гэлбрейта, и вскоре выяснилось, что его написала Джоан Роулинг.
-    На этой истории теперь показывают, как программа узнаёт писателя по частоте слов. Автор статьи придирается
-    к учебному примеру: из трёх писателей, с которыми там сравнивают Роулинг, детективы пишет только один,
-    а двое других — Толкин и Льюис. Для новой проверки взяты современные детективы и фэнтези. Роулинг
-    осталась самым вероятным кандидатом, но среди детективов ответ вышел неуверенным: подозрительно близко
-    оказался Грэм Макрей Бернет.'
-  evidence:
-  - C.S. Lewis and J.R.R. Tolkien are writers from another era
-  - Rowling remains the most likely candidate for the authorship of Galbraith’s novel
-  - Graeme Macrae Burnet shows suspiciously high figures, suggesting he could also be a potential author
-  cover:
-    id: 3-110
-    paper: '#c3b5dc'
-    focus: 0.6
-    crop:
-    - 0.0
-    - 0.0
-    - 1.0
-    - 1.0
-  minutes: 15
-- url: https://arzamas.academy/mag/1448-pets
-  title: 'Чтение на 15 минут: «Домашние любимцы в Средние века»'
-  text: Отрывок из книги Кэтлин Уокер-Микл о том, как держали домашних животных в Средние века и немного
-    позже. У Петрарки был большой пёс, который боялся зайцев и скрёбся в дверь, если хозяин заспался.
-    Комнатных собачек обычно кормили хлебом и молоком, а двум обезьянкам епископа Даремского давали миндаль
-    с серебряной ложки. При французском короле Генрихе III в поездке 1586 года видели 1000 собачек, но
-    пишет об этом Агриппа д’Обинье, который эту страсть осуждал. Речь почти всё время о богатых домах.
-    О еде для кошек записей мало.
-  evidence:
-  - «кротка как ягненок» по отношению к овцам, козам и козлятам и боится зайцев
-  - держал двух избалованных домашних обезьянок, которых кормили очищенным миндалем с серебряной ложки
-  - когда король совершал в 1586 году поездку в Лион, при нем видели 1000 собачек
-  - В расчетных книгах мало отдельных записей об особой пище для домашних кошек
-  cover:
-    id: 2-268
-    paper: '#d98a94'
-    focus: 0.35
-    crop:
-    - 0.0
-    - 0.0
-    - 1.0
-    - 0.96
-  minutes: 15
-- url: https://doi.org/10.3389/fpsyg.2020.595788
-  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7744678/
-  title: 'A Dash of Virtual Milk: Altering Product Color in Virtual Reality Influences Flavor Perception
-    of Cold-Brew Coffee'
-  text: 32 человека пили чёрный колд-брю в очках виртуальной реальности. Когда кофе в очках выглядел светлым,
-    будто с молоком, он казался им более сливочным, хотя молока там не было. Слаще или вкуснее он от этого
-    не становился. Участники почти все молодые мужчины из одного университета, и каждую порцию пробовали
-    по 30 мл, так что на утреннюю чашку это напрямую не переносится.
-  evidence:
-  - the light brown coffee rated to be creamier than dark brown coffee
-  - beverage color did not influence perceived sweetness or liking
-  - Thirty-two participants (5 women, 27 men) aged 18–38 years
-  cover:
-    id: 0-213
-    paper: '#dccfb9'
-    focus: 0.6
-    crop:
-    - 0.02
-    - 0.02
-    - 0.98
-    - 0.98
-    light: 0.8
-  minutes: 25
 - url: https://doi.org/10.1098/rsos.150081
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC4453253/
   title: 'The evolution of popular music: USA 1960–2010'
@@ -234,6 +475,29 @@
     - 1.0
     - 0.86
   minutes: 25
+- url: https://arzamas.academy/mag/1448-pets
+  title: 'Чтение на 15 минут: «Домашние любимцы в Средние века»'
+  text: Отрывок из книги Кэтлин Уокер-Микл о том, как держали домашних животных в Средние века и немного
+    позже. У Петрарки был большой пёс, который боялся зайцев и скрёбся в дверь, если хозяин заспался.
+    Комнатных собачек обычно кормили хлебом и молоком, а двум обезьянкам епископа Даремского давали миндаль
+    с серебряной ложки. При французском короле Генрихе III в поездке 1586 года видели 1000 собачек, но
+    пишет об этом Агриппа д’Обинье, который эту страсть осуждал. Речь почти всё время о богатых домах.
+    О еде для кошек записей мало.
+  evidence:
+  - «кротка как ягненок» по отношению к овцам, козам и козлятам и боится зайцев
+  - держал двух избалованных домашних обезьянок, которых кормили очищенным миндалем с серебряной ложки
+  - когда король совершал в 1586 году поездку в Лион, при нем видели 1000 собачек
+  - В расчетных книгах мало отдельных записей об особой пище для домашних кошек
+  cover:
+    id: 2-268
+    paper: '#d98a94'
+    focus: 0.35
+    crop:
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.96
+  minutes: 15
 - url: https://doi.org/10.1038/s41467-021-21326-w
   source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7925573/
   title: Unlocking history through automated virtual unfolding of sealed documents imaged by X-ray microtomography
@@ -257,6 +521,46 @@
     - 0.03
     - 0.965
     - 0.94
+    light: 0.8
+  minutes: 25
+- url: https://www.karonavitauta.org/ilvinaya-dolya
+  title: Ільвіная доля. Звярыныя забавы беларускіх уладароў
+  text: 'В Средние века правители заводили львов, чтобы показать своё богатство. Ягайло несколько лет
+    просил их у Флоренции, а ему отказывали: львы любят тепло, а зимы в его землях суровые. В конце концов
+    ему продали самца и самку, но ночью они так рычали, что их выселили из замка. Витовт получил льва
+    от крестоносцев и в ответ подарил четырёх туров. Есть и история про карету, которую в Несвиже тянули
+    восемь медведей. Статья на белорусском. Некоторые истории в ней, похоже, легенды.'
+  evidence:
+  - тасканцы згадзіліся прадаць Ягайлу ільвоў - самца і саміцу
+  - Але вельмі хутка іх вывелі па-за замак, бо ўночы занадта рычэлі і не давалі спаць.
+  - падарыў магістру на наступны год чатыры, рэдкіх ужо на той час, туры
+  - калі да замку пад’ехала карэта, якую цягнулі не коні, а васьмёра мядзьведзяў
+  cover:
+    id: 1-175
+    paper: '#d9bd6a'
+    mode: fit
+  minutes: 10
+- url: https://doi.org/10.3389/fpsyg.2020.595788
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7744678/
+  title: 'A Dash of Virtual Milk: Altering Product Color in Virtual Reality Influences Flavor Perception
+    of Cold-Brew Coffee'
+  text: 32 человека пили чёрный колд-брю в очках виртуальной реальности. Когда кофе в очках выглядел светлым,
+    будто с молоком, он казался им более сливочным, хотя молока там не было. Слаще или вкуснее он от этого
+    не становился. Участники почти все молодые мужчины из одного университета, и каждую порцию пробовали
+    по 30 мл, так что на утреннюю чашку это напрямую не переносится.
+  evidence:
+  - the light brown coffee rated to be creamier than dark brown coffee
+  - beverage color did not influence perceived sweetness or liking
+  - Thirty-two participants (5 women, 27 men) aged 18–38 years
+  cover:
+    id: 0-213
+    paper: '#dccfb9'
+    focus: 0.6
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.98
     light: 0.8
   minutes: 25
 - url: https://doi.org/10.1371/journal.pone.0082686

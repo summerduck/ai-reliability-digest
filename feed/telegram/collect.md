@@ -75,7 +75,10 @@ Curious reading for the evening. At most two posts on one topic.
 - One or two a week: physics and space, a big question explained rather than news about one object.
 - Now and then: music and sound, coffee and food. Dogs at most once in two weeks, only a really good piece.
 - Belarus and the Grand Duchy of Lithuania: only articles written in Belarusian, about history, not
-  politics. If there is none, skip the topic. The post itself is still in Russian.
+  politics, and no arrests, shootings or uprisings. About one a week, mostly from karonavitauta.org (the
+  reader's favourite; its www. pages /temy and /epoxi list the articles), also nashaniva.com,
+  budzma.org and novychas.online. The post itself is still in Russian and says the article is in
+  Belarusian. These sites retell legends as facts: say so when an article does.
 - Not wanted: travel guides and sights, lists of "words that explain a culture", religious omens, news
   about a single planet or moon, art history of one painter.
 - Reading time: up to 20 minutes. From 20 to 30 only for something unusually interesting, at most two.
