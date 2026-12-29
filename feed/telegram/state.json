@@ -1,7 +1,7 @@
 {
  "updates": 574356675,
  "work": {
-  "slot": "",
+  "slot": "2026-12-29 12:41",
   "tries": 0,
   "warned": false,
   "sent": [
@@ -23,6 +23,12 @@
     "id": 11,
     "slot": "trial",
     "reactions": {}
+   },
+   {
+    "url": "https://martinfowler.com/articles/durable-execution-agents.html",
+    "title": "Long-horizon agents and durable execution",
+    "id": null,
+    "slot": "2026-12-29 12:41"
    }
   ]
  },
