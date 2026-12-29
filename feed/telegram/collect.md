@@ -69,9 +69,15 @@ For someone who builds products on ready models. Not for researchers who train t
 
 Curious reading for the evening. At most two posts on one topic.
 
-- Everyday life in English history; Belarus, the Grand Duchy of Lithuania and their languages; books and
-  their authors (Austen, the Brontës, Potter, The Witcher); music theory and production; dogs; coffee and
-  food; psychology of perception; drawing and design; old and e-ink devices; one thing from nowhere.
+- Most of the week: books and writers (the Brontës, Austen, Potter, fairy tales, how language works);
+  everyday life in English history, best when it is about one odd, concrete thing; memory and perception,
+  mathematics in art; how some trade or object used to work (typesetting, coffee, instruments).
+- One or two a week: physics and space, a big question explained rather than news about one object.
+- Now and then: music and sound, coffee and food. Dogs at most once in two weeks, only a really good piece.
+- Belarus and the Grand Duchy of Lithuania: only articles written in Belarusian, about history, not
+  politics. If there is none, skip the topic. The post itself is still in Russian.
+- Not wanted: travel guides and sights, lists of "words that explain a culture", religious omens, news
+  about a single planet or moon, art history of one painter.
 - Reading time: up to 20 minutes. From 20 to 30 only for something unusually interesting, at most two.
 - Essays and studies of any age. A mix of both, at least half not academic papers.
 - Never: other people's success stories, war and current politics, productivity or self-improvement
