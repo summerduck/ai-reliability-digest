@@ -89,6 +89,8 @@ def caption(p, page=None):
         about.append(READ[language(p["text"])].format(p["minutes"]))
     about = "".join("\n" + line for line in about)
     quote = f'\n\n<blockquote>{e(p["quote"].strip())}</blockquote>' if p.get("quote") else ""
+    if p.get("quote_ru"):
+        quote += f'\n<i>{e(p["quote_ru"].strip())}</i>'
     short = ""
     if page:
         short = SHORT[language(p["text"])].format(max(1, round(retell.length(p) / article.WORDS_A_MINUTE)))
