@@ -51,7 +51,7 @@
   ]
  },
  "life": {
-  "slot": "",
+  "slot": "2026-12-30 07:40",
   "tries": 0,
   "warned": false,
   "sent": [
@@ -114,6 +114,12 @@
     "url": "https://daily.jstor.org/emily-brontes-lost-second-novel/",
     "title": "Emily Brontë’s Lost Second Novel",
     "id": 7,
+    "slot": "2026-12-30 07:40"
+   },
+   {
+    "url": "https://publicdomainreview.org/essay/twilight-of-the-velocipede",
+    "title": "Twilight of the Velocipede",
+    "id": null,
     "slot": "2026-12-30 07:40"
    }
   ]
