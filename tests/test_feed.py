@@ -268,3 +268,11 @@ def test_post_goes_out_when_the_page_cannot_be_made(channel, monkeypatch):
     (feed.D / "posts" / "work" / "a.yaml").write_text(yaml.safe_dump([retold()]))
     assert not feed.tick(TUESDAY)
     assert "telegra.ph" not in sent(channel)[0]["caption"]
+
+
+def test_work_posts_say_who_published_them(monkeypatch):
+    monkeypatch.setattr(article, "text", lambda url: SOURCE)
+    assert "no `by`" in " ".join(check.problems(post(), by_needed=True))
+    p = post(by="R&D at Example")
+    assert not check.problems(p, by_needed=True)
+    assert "</b>\nR&amp;D at Example\nAbout" in feed.caption(p)

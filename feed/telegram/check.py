@@ -90,10 +90,12 @@ def retelling(post, source, flat):
     return bad
 
 
-def problems(post, taken=(), longest=60):
+def problems(post, taken=(), longest=60, by_needed=False):
     bad = shape(post)
     if bad:
         return bad
+    if by_needed and not post.get("by"):
+        bad.append("no `by`: say who published the article")
     want = feed.language(" ".join([post["title"], *post["evidence"]]))
     if (got := feed.language(post["text"])) != want:
         bad.append(f"the article is in {want}, the text is in {got}")
@@ -128,12 +130,13 @@ def main(path, drop):
     posts = yaml.safe_load(path.read_text()) or []
     before = copy.deepcopy(posts)
     taken = feed.known_urls(skip=path)
-    longest = feed.CHANNELS.get(path.resolve().parent.name, {}).get("longest", 60)
+    channel = path.resolve().parent.name
+    longest = feed.CHANNELS.get(channel, {}).get("longest", 60)
     with ThreadPoolExecutor(4) as pool:  # article.text keeps what it has read; problems() reports failures
         [pool.submit(article.text, p.get("source") or p["url"]) for p in posts if p.get("url")]
     good = []
     for p in posts:
-        bad = problems(p, taken, longest)
+        bad = problems(p, taken, longest, by_needed=channel == "work")
         print("ok  " if not bad else "FAIL", p.get("title"), *(f"\n       {b}" for b in bad))
         if not bad:
             good.append(p)

@@ -84,13 +84,16 @@ def language(s):
 
 def caption(p, page=None):
     e = html.escape
-    time = "\n" + READ[language(p["text"])].format(p["minutes"]) if p.get("minutes") else ""
+    about = [e(p["by"])] if p.get("by") else []
+    if p.get("minutes"):
+        about.append(READ[language(p["text"])].format(p["minutes"]))
+    about = "".join("\n" + line for line in about)
     quote = f'\n\n<blockquote>{e(p["quote"].strip())}</blockquote>' if p.get("quote") else ""
     short = ""
     if page:
         short = SHORT[language(p["text"])].format(max(1, round(retell.length(p) / article.WORDS_A_MINUTE)))
         short = f'\n\n<a href="{e(page)}">{short}</a>'
-    return (f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>{time}\n\n{e(p["text"].strip())}'
+    return (f'<b><a href="{e(p["url"])}">{e(p["title"])}</a></b>{about}\n\n{e(p["text"].strip())}'
             f'{quote}{short}')
 
 

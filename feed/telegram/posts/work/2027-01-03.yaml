@@ -1,5 +1,6 @@
 - url: https://www.anthropic.com/engineering/migrating-api-to-rust
   title: Migrating our Messages API to Rust
+  by: Anthropic Engineering
   text: 'What happens when Claude rewrites a production API from Python to Rust?
 
 
@@ -24,6 +25,7 @@
   minutes: 20
 - url: https://www.anthropic.com/research/components-of-agent-memory
   title: The components of agent memory
+  by: Anthropic Research
   text: 'Does an agent do better if it keeps a wiki of its own notes?
 
 
