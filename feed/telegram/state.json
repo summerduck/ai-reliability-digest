@@ -1,7 +1,7 @@
 {
  "updates": 574356675,
  "work": {
-  "slot": "2026-12-29 12:41",
+  "slot": "2026-12-30 07:40",
   "tries": 0,
   "warned": false,
   "sent": [
@@ -40,6 +40,12 @@
     "url": "https://huggingface.co/papers/2612.08340",
     "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
     "id": 23,
+    "slot": "2026-12-30 07:40"
+   },
+   {
+    "url": "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/",
+    "title": "September 29 Outage Incident Report: What we learnt",
+    "id": null,
     "slot": "2026-12-30 07:40"
    }
   ]
