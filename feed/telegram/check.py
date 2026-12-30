@@ -52,8 +52,6 @@ def shape(post):
     size = len(post["text"]) + len(post.get("quote", ""))
     if not 100 <= size <= 450:
         bad.append(f"text and quote are {size} characters, want 100-450")
-    if post.get("quote_ru") and (not post.get("quote") or feed.language(post["quote_ru"]) != "ru"):
-        bad.append("quote_ru is the Russian translation of `quote`")
     if len(feed.caption(post, post.get("retelling") and "https://telegra.ph/" + "x" * 200)) > 1024:
         bad.append("caption is over Telegram's 1024")
     if len(post["evidence"]) < 2 or any(len(q) < 40 for q in post["evidence"]):

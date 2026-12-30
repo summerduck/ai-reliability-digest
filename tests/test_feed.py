@@ -276,10 +276,3 @@ def test_work_posts_say_who_published_them(monkeypatch):
     p = post(by="R&D at Example")
     assert not check.problems(p, by_needed=True)
     assert "</b>\nR&amp;D at Example\nAbout" in feed.caption(p)
-
-
-def test_hard_quote_has_a_russian_translation():
-    p = post(quote="x < y", quote_ru="икс < игрек")
-    assert feed.caption(p).endswith("<blockquote>x &lt; y</blockquote>\n<i>икс &lt; игрек</i>")
-    assert not check.shape(p)
-    assert check.shape(post(quote="x", quote_ru="still English")) and check.shape(post(quote_ru="без цитаты"))
