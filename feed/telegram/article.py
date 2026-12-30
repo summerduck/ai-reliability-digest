@@ -1,4 +1,7 @@
-"""Full text of an article: python3 article.py URL  saves it under .articles/ and prints the path."""
+"""Full text of an article: python3 article.py URL  saves it under .articles/ and prints the path.
+
+python3 article.py videos  lists the latest videos of the channels in VIDEOS with the links from their descriptions.
+"""
 import functools
 import hashlib
 import html
@@ -48,6 +51,26 @@ def text(url):
     return strip(get(url))
 
 
+VIDEOS = {"Two Minute Papers": "UCbfYPyITQ-7l4upoX8nvctg"}  # YouTube channel ids
+VIDEO = re.compile(r"https://(?:www\.youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})")
+
+
+@functools.cache
+def videos():
+    """{id: (title, links in the description)} of the last fifteen or so videos of each channel.
+    YouTube gives servers no transcripts, so what a video says is known only from the paper it links to."""
+    found = {}
+    for channel in VIDEOS.values():
+        feed = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel}")
+        for entry in feed.split("<entry>")[1:]:
+            def part(tag, entry=entry):
+                m = re.search(rf"<{tag}>(.*?)</{tag}>", entry, re.DOTALL)
+                return html.unescape(m[1]).strip() if m else ""
+            links = re.findall(r"https?://[^\s)>\]]+", part("media:description"))
+            found[part("yt:videoId")] = part("media:title"), [x.rstrip(".,") for x in links]
+    return found
+
+
 WORDS_A_MINUTE = 200  # careful reading, partly in a second language
 TAIL = re.compile(r"^[#=\s\d.]*(references|bibliography|footnotes|acknowledge?ments?|appendix\b.{0,60}"
                   r"|related (articles|posts)|author contributions|data availability.{0,20}"
@@ -64,6 +87,10 @@ def minutes(source):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["videos"]:
+        for key, (title, links) in videos().items():
+            print(f"https://www.youtube.com/watch?v={key}  {title}", *links, sep="\n    ")
+        sys.exit()
     for url in sys.argv[1:]:
         t = text(url)
         D.mkdir(exist_ok=True)

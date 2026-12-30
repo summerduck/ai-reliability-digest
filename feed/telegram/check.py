@@ -90,6 +90,23 @@ def retelling(post, source, flat):
     return bad
 
 
+def video(post, key):
+    """A video stands on the paper its description links to: that paper is the post's `source`."""
+    title, links = article.videos().get(key, ("", []))
+    if not title:
+        return ["the video is not among the latest ones of the channels in article.VIDEOS"]
+    bad = [] if plain(title) == plain(post["title"]) else ["the title is not the video's title"]
+    if not post.get("source") or paper(post["source"]) not in {paper(x) for x in links}:
+        bad.append("source is not a link from the video's description")
+    return bad
+
+
+def paper(url):
+    """The same address for arxiv.org and huggingface.co pages of one paper."""
+    m = re.search(r"(?:huggingface\.co/papers|arxiv\.org/(?:abs|pdf|html))/(\d{4}\.\d{4,5})", url)
+    return m[1] if m else url.rstrip("/")
+
+
 def problems(post, taken=(), longest=60, by_needed=False):
     bad = shape(post)
     if bad:
@@ -101,21 +118,26 @@ def problems(post, taken=(), longest=60, by_needed=False):
         bad.append(f"the article is in {want}, the text is in {got}")
     if post["url"] in taken:
         bad.append("already in the channel or the queue")
+    clip = article.VIDEO.match(post["url"])
     try:
+        if clip:
+            bad += video(post, clip[1])
         source = article.text(post.get("source") or post["url"])
     except Exception as e:  # noqa: BLE001 - any failure to read means the post cannot be checked
         return [*bad, f"cannot read the article: {e}"]
     if len(source.split()) < MIN_WORDS:
         bad.append(f"only {len(source.split())} words of the article are readable")
     flat = plain(source)
-    if post.get("source") and plain(post["url"].split("doi.org/")[-1]) not in flat:
+    if not clip and post.get("source") and plain(post["url"].split("doi.org/")[-1]) not in flat:
         bad.append("url and source are not the same article: the source does not name the url's DOI")
-    if plain(post["title"]) not in flat:
+    if not clip and plain(post["title"]) not in flat:
         bad.append("the title is not in the article")
     bad += [f"quote not in the article: {q[:70]}" for q in [*post["evidence"], post.get("quote", "")]
             if plain(q) not in flat]
     if lost := unsupported(post["text"], source):
         bad.append(f"numbers not in the article: {lost}")
+    if clip:
+        return bad  # the length of a video is not known here
     post["minutes"] = article.minutes(source)
     if post.get("retelling"):
         bad += retelling(post, source, flat)

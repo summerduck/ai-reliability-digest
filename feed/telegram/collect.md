@@ -118,6 +118,13 @@ For someone who builds products on ready models. Not for researchers who train t
   hamel.dev, eugeneyan.com, blog.langchain.com, qdrant.tech, huggingface.co/papers, netflixtechblog.com,
   blog.cloudflare.com, github.blog, dropbox.tech, slack.engineering, engineering.fb.com,
   engineering.atspotify.com, martinfowler.com, hillelwayne.com, danluu.com. Search beyond them too. At most two posts from one site.
+- Feedough's newsletter (feedough.co/archive): at most one issue a week, and only one that works through a
+  study or real data. Skip its tool tips, ways to earn with AI, career and "AI will destroy" pieces.
+- Videos are welcome, at most two a week, from Two Minute Papers. `python3 feed/telegram/article.py videos`
+  lists the latest ones with the links from their descriptions. YouTube does not show us what is said, so:
+  `url` is the video, `title` its own title, `source` the paper or official page from the description (not a
+  sponsor or a tweet), `by: "Two Minute Papers"`. Read the source with `article.py` and take the text and the
+  evidence only from it. Leave out a video whose source cannot be read. The titles are loud; the text is not.
 
 ## Channel "life"
 

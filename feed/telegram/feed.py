@@ -72,6 +72,7 @@ def slot_due(name, now, last):
 
 SHORT = {"en": "Short version with pictures, about {} min", "be": "Коратка і з малюнкамі, каля {} хв",
          "ru": "Коротко и с картинками, около {} мин"}
+VIDEO = {"en": "Video", "be": "Відэа", "ru": "Видео"}
 READ = {"en": "About {} min to read", "be": "Чытаць каля {} хв", "ru": "Читать около {} мин"}
 
 
@@ -85,7 +86,9 @@ def language(s):
 def caption(p, page=None):
     e = html.escape
     about = [e(p["by"])] if p.get("by") else []
-    if p.get("minutes"):
+    if article.VIDEO.match(p["url"]):
+        about.append(VIDEO[language(p["text"])])
+    elif p.get("minutes"):
         about.append(READ[language(p["text"])].format(p["minutes"]))
     about = "".join("\n" + line for line in about)
     quote = f'\n\n<blockquote>{e(p["quote"].strip())}</blockquote>' if p.get("quote") else ""

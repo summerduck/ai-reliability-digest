@@ -276,3 +276,16 @@ def test_work_posts_say_who_published_them(monkeypatch):
     p = post(by="R&D at Example")
     assert not check.problems(p, by_needed=True)
     assert "</b>\nR&amp;D at Example\nAbout" in feed.caption(p)
+
+
+def test_video_stands_on_the_paper_in_its_description(monkeypatch):
+    links = ["https://sponsor.com", "https://arxiv.org/abs/2612.00001"]
+    monkeypatch.setattr(article, "videos", lambda: {"abcdefghijk": ("Loud Title", links)})
+    monkeypatch.setattr(article, "text", lambda url: SOURCE)
+    p = post(url="https://www.youtube.com/watch?v=abcdefghijk", title="Loud Title", by="Two Minute Papers",
+             source="https://huggingface.co/papers/2612.00001")
+    assert not check.problems(p, by_needed=True)
+    assert "\nTwo Minute Papers\nVideo\n" in feed.caption(p)
+    assert "description" in " ".join(check.problems({**p, "source": "https://other.com/x"}))
+    assert "video's title" in " ".join(check.problems({**p, "title": "Other"}))
+    assert "not among" in " ".join(check.problems({**p, "url": "https://youtu.be/kkkkkkkkkkk"}))
