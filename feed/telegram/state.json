@@ -59,6 +59,12 @@
     "title": "Encoding Your Domain Expert: The Context Layer Behind Spotify's Data Assistant",
     "id": 26,
     "slot": "2026-12-31 07:40"
+   },
+   {
+    "url": "https://huggingface.co/papers/2612.33656",
+    "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+    "id": null,
+    "slot": "2027-01-01 07:40"
    }
   ]
  },
