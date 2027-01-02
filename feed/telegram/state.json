@@ -75,7 +75,7 @@
   ]
  },
  "life": {
-  "slot": "2027-01-01 07:40",
+  "slot": "2027-01-02 07:40",
   "tries": 0,
   "warned": false,
   "sent": [
@@ -175,6 +175,12 @@
     "title": "London’s Railway for the Dead",
     "id": 12,
     "slot": "2027-01-01 07:40"
+   },
+   {
+    "url": "https://www.quantamagazine.org/how-m-c-eschers-art-creates-bizarre-mathematical-worlds-20261118/",
+    "title": "How M.C. Escher’s Art Creates Bizarre Mathematical Worlds",
+    "id": null,
+    "slot": "2027-01-02 07:40"
    }
   ]
  }
