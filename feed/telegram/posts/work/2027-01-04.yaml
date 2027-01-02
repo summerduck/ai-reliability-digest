@@ -1,0 +1,117 @@
+- url: https://blog.cloudflare.com/crawler-waste-freshness/
+  title: So much crawling goes to waste. We looked at how to make it smarter.
+  by: Cloudflare Blog
+  text: 'How often does a crawler download something it already has?
+
+
+    About one time in three. Cloudflare counted this in its own network logs. A crawler cannot tell whether
+    a page has changed until it asks for the page again.'
+  evidence:
+  - In November 2026, 32 of every 100 requests got an answer the crawler already had.
+  - It shows that when a crawler comes back, it can’t tell beforehand whether the page has changed.
+  - The numbers cover named crawlers on every site using Cloudflare, from our request logs for November
+    16-29, 2026
+  cover:
+    id: 5-11
+    paper: '#d9bd6a'
+    focus: 0.2
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.98
+  minutes: 15
+- url: https://huggingface.co/papers/2612.10354
+  title: nanolize Code with Agents
+  by: NVIDIA, MIT and HKU, paper on arXiv
+  text: 'Can an agent make a codebase much smaller without breaking it?
+
+
+    In the authors'' own test on nine Python projects, the code shrank by 45.3% on average and passed
+    all 715 checks. The agent that writes the code never sees the tests, which makes it harder to cheat.'
+  evidence:
+  - nanolize shrinks every repository by 36.0% to 59.2% (45.3% on average) while passing all 715 frozen
+    behavior checks
+  - an _author_ agent writes new code without ever seeing test files
+  - writing code directly against tests invites shortcuts
+  cover:
+    id: 6-281
+    paper: '#d98a94'
+    focus: 0.3
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.95
+  minutes: 30
+- url: https://dropbox.tech/machine-learning/how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox
+  title: How two engineer side projects became the agent taking action inside Dropbox
+  by: Dropbox Tech
+  text: 'What has to be in place before an agent may change people''s files?
+
+
+    At Dropbox the permission checks run outside the agent''s workspace, so it cannot give itself more
+    access. Each file version the agent makes is linked to a conversation, so its work can be undone without
+    touching unrelated files.'
+  evidence:
+  - Keeping access checks outside the VM means the agent can’t grant itself broader access to files or
+    services.
+  - Dropbox records which conversation produced each version of a file the agent changes.
+  - that record identifies the changes belonging to the conversation, leaving unrelated files alone
+  cover:
+    id: 3-270
+    paper: '#9dc7b8'
+    focus: 0.5
+    crop:
+    - 0.01
+    - 0.01
+    - 0.99
+    - 0.97
+  minutes: 10
+- url: https://huggingface.co/papers/2612.41291
+  title: '3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements'
+  by: The Chinese University of Hong Kong and others, paper on arXiv
+  text: 'If a coding agent gets your last request right, are the earlier ones still fine?
+
+
+    Often not. Of 53 games that passed every test for the last request, 25 failed a test for an earlier
+    one. The authors replayed 20 such failures, and in most of them the feature had not been broken later:
+    it had never worked.'
+  evidence:
+  - Of the 53 that passed every final-turn test, 25 failed at least one earlier test.
+  - None of the 20 replays confirmed a regression.
+  - We replayed 20 of 33 failed model–test pairs from 18 of 25 deliveries
+  cover:
+    id: 1-100
+    paper: '#c3b5dc'
+    focus: 0.35
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.98
+  minutes: 35
+- url: https://blog.cloudflare.com/new-security-audit-skill/
+  title: 'Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed'
+  by: Cloudflare Blog
+  text: 'Can an agent find the security bugs that people have already found the hard way?
+
+
+    Cloudflare ran its own audit tool on old code from 10 of its repositories, each with one known bug.
+    It found seven, and the critical part of an eighth, for about $19 a repository.'
+  evidence:
+  - We took 10 real bugs from 10 of our own repos, found by bug bounty hunters, pen testers, and our own
+    security teams and since fixed.
+  - One run found seven, found the critical part of an eighth, and missed two.
+  - That run cost $190 across all 10 repos, about $19 a repo
+  cover:
+    id: 5-66
+    paper: '#e0a04a'
+    focus: 0.6
+    crop:
+    - 0.02
+    - 0.02
+    - 0.98
+    - 0.97
+    light: 0.8
+  minutes: 10
