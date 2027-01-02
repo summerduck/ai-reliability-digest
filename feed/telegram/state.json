@@ -1,5 +1,5 @@
 {
- "updates": 574356676,
+ "updates": 574356677,
  "work": {
   "slot": "2027-01-01 07:40",
   "tries": 0,
@@ -153,7 +153,10 @@
     "url": "https://www.karonavitauta.org/kiravac-vecna",
     "title": "Кіраваць вечна. Сакрэты дыеты Ягайлы, Жыгімонта, Казіміра",
     "id": 9,
-    "slot": "2026-12-31 07:40"
+    "slot": "2026-12-31 07:40",
+    "reactions": {
+     "👍": 1
+    }
    },
    {
     "url": "https://aeon.co/essays/where-do-children-s-earliest-memories-go",
