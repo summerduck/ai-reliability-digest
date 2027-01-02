@@ -5,7 +5,7 @@ Two channels with a few articles a day, each with a short summary in the languag
 | | work | life |
 |---|---|---|
 | About | building on ready AI models, software engineering | history, books, music, dogs, coffee, perception |
-| Posts, London time | two on weekdays by 8:00 | two every day by 8:00 |
+| Posts, London time | one on weekdays by 8:00 | one every day by 8:00 |
 
 - `Feed collect` (Saturday, retry on Sunday): Claude finds, reads and writes the posts by the rules in `collect.md`.
   `check.py` then opens every article again and drops posts whose title, quotes or numbers are not in it.

@@ -1,19 +1,19 @@
-# Slots are London time, a little before 8:00 so that the posts are there by then. "posts" is how many go out together in one slot, so that there is a choice.
+# Slots are London time, a little before 8:00 so that the posts are there by then. "posts" is how many go out together in one slot, normally one.
 # "collect" is how many posts a weekly run aims for;
 # it runs only when fewer than "below" unsent posts are left.
 # "longest" is the reading time in minutes above which an article is refused.
 work:
   chat: -1005918410094
   slots: {weekday: ["07:40"], weekend: []}
-  posts: 2
+  posts: 1
   longest: 60
-  collect: 10
-  below: 10
+  collect: 5
+  below: 5
 life:
   chat: -1005677168192
   name: "Хорошая статья, спасибо"
   slots: {weekday: ["07:40"], weekend: ["07:40"]}
-  posts: 2
+  posts: 1
   longest: 30
-  collect: 14
-  below: 14
+  collect: 7
+  below: 7

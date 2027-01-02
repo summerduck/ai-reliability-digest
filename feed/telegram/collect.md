@@ -68,9 +68,8 @@ a literal illustration. No nudity, corpses, religious scenes or racial caricatur
 `focus` (0 top, 1 bottom) says which part survives the cut to 1280×800; `crop` is left, top, right,
 bottom and also removes captions; `mode: fit` keeps a small drawing whole; `light: 0.8` lightens a dark one.
 
-Posts go out in pairs, in the order of the file: 1 and 2 on one day, 3 and 4 on the next. The pair is there
-to give a choice, so its two articles differ in topic and mood, and one is short when the other is long.
-Never two on the same subject, and never two Belarusian ones, in one pair.
+One post goes out a day, in the order of the file. Neighbours differ in topic and mood, and a long article
+is followed by a short one. Never two Belarusian ones in a row.
 
 ## A retelling
 
@@ -84,7 +83,7 @@ article yourself. Write one when all of this is true:
   documents, objects, a clear chart. `python3 feed/telegram/retell.py figures URL` lists them by file name
   and draws them on `feed/telegram/pictures/sheet.png`. Look at it.
 
-Never retell an essay or a well-written article: how it is written is the point. At most three a week.
+Never retell an essay or a well-written article: how it is written is the point. At most two a week.
 
 ```yaml
   retelling:
@@ -107,11 +106,11 @@ are not in the paper, and keep "probably" where the authors have it. The languag
 
 For someone who builds products on ready models. Not for researchers who train them.
 
-- Of ten posts, about four on building (agents, RAG, context, tools), two on evals and quality, two on
-  software engineering (architecture, reliability, incidents), two on company cases.
+- Of five posts, about two on building (agents, RAG, context, tools), one on evals and quality, one on
+  software engineering (architecture, reliability, incidents), one company case.
 - Pieces with data, an experiment, code or a real incident, from about the last two months. Older ones
   only when they stand out.
-- Reading time: mostly up to 30 minutes. Up to an hour for at most two that are really worth it.
+- Reading time: mostly up to 30 minutes. Up to an hour for at most one that is really worth it.
 - No test automation. No announcements, product promotion, lists of tips, funding news or summaries of
   other people's work.
 - Places to look: simonwillison.net, anthropic.com/engineering, latent.space, seangoedecke.com,
@@ -120,7 +119,7 @@ For someone who builds products on ready models. Not for researchers who train t
   engineering.atspotify.com, martinfowler.com, hillelwayne.com, danluu.com. Search beyond them too. At most two posts from one site.
 - Feedough's newsletter (feedough.co/archive): at most one issue a week, and only one that works through a
   study or real data. Skip its tool tips, ways to earn with AI, career and "AI will destroy" pieces.
-- Videos are welcome, at most two a week, from Two Minute Papers. `python3 feed/telegram/article.py videos`
+- Videos are welcome, at most one a week, from Two Minute Papers. `python3 feed/telegram/article.py videos`
   lists the latest ones with the links from their descriptions. YouTube does not show us what is said, so:
   `url` is the video, `title` its own title, `source` the paper or official page from the description (not a
   sponsor or a tweet), `by: "Two Minute Papers"`. Read the source with `article.py` and take the text and the
@@ -141,7 +140,7 @@ Curious reading for the evening. At most two posts on one topic.
   /epoxi list the articles) and nashaniva.com, also budzma.org and novychas.online. These sites retell legends as facts: say so when an article does.
 - Not wanted: travel guides and sights, lists of "words that explain a culture", religious omens, news
   about a single planet or moon, art history of one painter.
-- Reading time: up to 20 minutes. From 20 to 30 only for something unusually interesting, at most two.
+- Reading time: up to 20 minutes. From 20 to 30 only for something unusually interesting, at most one.
   A paper with a retelling may be longer.
 - Essays and studies of any age. A mix of both, at least half not academic papers.
 - Never: other people's success stories, war (Belarusian history aside) and current politics, productivity or self-improvement
